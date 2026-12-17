@@ -77,6 +77,54 @@
                 </button>
             </div>
         </section>
+
+        <section class="rooms" aria-labelledby="rooms-title">
+            <div class="container">
+                <h2 class="section-title" id="rooms-title" lang="en">Rooms</h2>
+                <div class="rooms__tabs" lang="en">
+                    <button type="button" aria-pressed="true" disabled>HOTEL</button>
+                    <button type="button" aria-pressed="false" disabled>RESORT</button>
+                </div>
+
+                <div class="rooms__gallery">
+                    <figure class="rooms__item rooms__item--previous">
+                        <img src="img/rooms/hotel/accessible-deluxe.jpg" alt="창가에 침대가 놓인 객실" loading="lazy">
+                        <figcaption lang="en">Accessible Deluxe</figcaption>
+                    </figure>
+                    <figure class="rooms__item rooms__item--current">
+                        <img src="img/rooms/hotel/deluxe.jpg" alt="바다가 보이는 창가에 안락의자와 테이블이 놓인 객실" loading="lazy">
+                        <figcaption lang="en">Deluxe</figcaption>
+                    </figure>
+                    <figure class="rooms__item rooms__item--next">
+                        <img src="img/rooms/hotel/deluxe-family.jpg" alt="나란히 놓인 침대와 창가 휴식 공간" loading="lazy">
+                        <figcaption lang="en">Deluxe Family</figcaption>
+                    </figure>
+                </div>
+
+                <div class="rooms__controls">
+                    <button class="rooms__arrow" type="button" aria-label="이전 객실" disabled>
+                        <svg width="48" height="24" viewBox="0 0 48 24" aria-hidden="true">
+                            <path d="M43 12H5m7-7-7 7 7 7"/>
+                        </svg>
+                    </button>
+                    <div class="rooms__pagination">
+                        01 / 04
+                        <span class="rooms__track" aria-hidden="true"></span>
+                    </div>
+                    <button class="rooms__arrow rooms__arrow--next" type="button" aria-label="다음 객실" disabled>
+                        <svg width="48" height="24" viewBox="0 0 48 24" aria-hidden="true">
+                            <path d="M43 12H5m7-7-7 7 7 7"/>
+                        </svg>
+                    </button>
+                </div>
+                <button class="button--underline rooms__more" type="button" aria-label="디럭스 객실 자세히 보기" disabled>
+                    VIEW MORE
+                    <svg viewBox="0 0 32 24" aria-hidden="true">
+                        <path d="M1 12H31m-7-7 7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
     </main>
 </body>
 </html>

@@ -156,3 +156,217 @@
         margin-top: 13px;
     }
 }
+
+/* Rooms */
+.rooms {
+    padding-block: 100px 101px;
+    background: url("../img/decor/stone-wall.png") center 86.65% / 100% 47.97% no-repeat;
+    color: var(--color-navy);
+    text-align: center;
+    letter-spacing: normal;
+}
+
+.rooms__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-block: 60px 54px;
+}
+
+.rooms__tabs button {
+    width: 112px;
+    min-height: 44px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #e5e5e5;
+    color: #888;
+    font-size: var(--size-button);
+    letter-spacing: 0.03em;
+}
+
+.rooms__tabs [aria-pressed="true"] {
+    border-color: currentColor;
+    color: var(--color-navy);
+    font-weight: 500;
+}
+
+/* 같은 그리드 셀에서 세 객실의 위치와 겹침을 제어 */
+.rooms__gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.rooms__item {
+    grid-area: 1 / 1;
+    width: 27.778%;
+    margin-top: 6.528%;
+    font: 500 1.875rem/1.2 var(--font-display);
+}
+
+.rooms__item img {
+    width: 100%;
+    aspect-ratio: 400 / 352;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.rooms__item--next {
+    justify-self: end;
+}
+
+.rooms__item--current {
+    justify-self: center;
+    z-index: 1;
+    width: 47.222%;
+    margin-top: 0;
+    font-size: 2.5rem;
+}
+
+.rooms__item--current img {
+    aspect-ratio: 680 / 540;
+    margin-bottom: 24px;
+}
+
+.rooms__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 676px;
+    margin: 28px auto;
+}
+
+.rooms__arrow {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+}
+
+.rooms__arrow--next svg {
+    transform: rotate(180deg);
+}
+
+.rooms svg {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+}
+
+.rooms__pagination {
+    width: 240px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.rooms__track {
+    display: block;
+    height: 2px;
+    margin-top: 12px;
+    background: linear-gradient(to right, var(--color-ocean) 25%, #d4dfe4 25%);
+}
+
+.rooms__more {
+    vertical-align: top;
+}
+
+@media (max-width: 1024px) {
+    .rooms {
+        padding-block: 80px 100px;
+        background-size: auto 400px;
+        background-position: center bottom 72px;
+    }
+
+    .rooms__tabs {
+        margin-block: 40px 48px;
+    }
+
+    .rooms__tabs button {
+        width: 104px;
+    }
+
+    .rooms__item {
+        width: 31.78%;
+        margin-top: 3.39%;
+        font-size: 1.5rem;
+    }
+
+    .rooms__item img {
+        aspect-ratio: 300 / 256;
+        margin-bottom: 51px;
+    }
+
+    .rooms__item--current {
+        width: 50.847%;
+        margin-top: 0;
+        font-size: 1.875rem;
+    }
+
+    .rooms__item--current img {
+        aspect-ratio: 3 / 2;
+        margin-bottom: 20px;
+    }
+
+    .rooms__controls {
+        max-width: 568px;
+        margin-block: 24px;
+    }
+
+    .rooms__arrow {
+        width: 48px;
+        height: 48px;
+    }
+
+    .rooms__arrow svg {
+        width: 44px;
+    }
+}
+
+@media (width < 768px) {
+    .rooms {
+        padding-block: 40px;
+        background: none;
+    }
+
+    .rooms__tabs {
+        margin-block: 30px 32px;
+    }
+
+    .rooms__tabs button {
+        width: 96px;
+    }
+
+    /* 다음 사진은 갤러리 안에서만 일부 노출 */
+    .rooms__gallery {
+        grid-template-columns: repeat(2, 85.714%);
+        gap: 16px;
+        overflow: clip;
+    }
+
+    .rooms__item--previous,
+    .rooms__item--next figcaption,
+    .rooms__arrow {
+        display: none;
+    }
+
+    .rooms__item {
+        grid-area: auto;
+        width: 100%;
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    .rooms__item img {
+        aspect-ratio: 300 / 220;
+        margin-bottom: 14px;
+    }
+
+    .rooms__controls {
+        max-width: none;
+        margin-block: 17px 20px;
+    }
+
+    .rooms__pagination {
+        width: 100%;
+        font-size: 0.75rem;
+    }
+}
