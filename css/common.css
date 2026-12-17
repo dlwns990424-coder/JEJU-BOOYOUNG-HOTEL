@@ -1,0 +1,141 @@
+/* 로컬 웹폰트 */
+@font-face {
+    font-family: "Pretendard";
+    src: url("../fonts/pretendard/pretendard-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../fonts/cormorant-garamond/latin-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../fonts/cormorant-garamond/latin-500.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
+/* 공통 디자인 기준 */
+:root {
+    --color-navy: #173b50;
+    --color-ocean: #287e9f;
+    --color-mist: #f2f7f9;
+    --color-charcoal: #262d33;
+    --color-white: #fff;
+    --color-sand: #d9cbb8;
+
+    --font-body: "Pretendard", "Malgun Gothic", sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --size-body: 1rem;
+    --size-section-title: 4rem;
+    --size-button: 1rem;
+
+    --content-max: 1440px;
+    --page-margin: 40px;
+    --grid-gap: 24px;
+}
+
+body {
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font: 400 var(--size-body)/1.6 var(--font-body);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.container {
+    width: min(var(--content-max), 100% - 2 * var(--page-margin));
+    margin-inline: auto;
+}
+
+.section-title {
+    color: var(--color-navy);
+    font: 500 var(--size-section-title)/1.2 var(--font-display);
+    letter-spacing: normal;
+}
+
+/* VIEW MORE */
+.button--underline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 10rem;
+    min-height: 3rem;
+    padding-block: 5px 18px;
+    border-bottom: 1px solid currentColor;
+    color: var(--color-navy);
+    font: 500 var(--size-button)/1.4 var(--font-body);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.button--underline svg {
+    width: 2em;
+    height: 24px;
+}
+
+/* 키보드 접근성 */
+:focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-white);
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 1000;
+    inset: 8px auto auto 8px;
+    padding: 0.75rem 1rem;
+    background: var(--color-navy);
+    color: var(--color-white);
+    transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* 태블릿 이하 */
+@media (max-width: 1024px) {
+    :root {
+        --size-section-title: 3rem;
+        --size-button: 0.9375rem;
+    }
+
+    .button--underline {
+        min-width: 9.375rem;
+    }
+}
+
+/* 모바일 */
+@media (width < 768px) {
+    :root {
+        --page-margin: 20px;
+        --grid-gap: 16px;
+        --size-body: 0.9375rem;
+        --size-section-title: 2.25rem;
+        --size-button: 0.875rem;
+    }
+
+    .button--underline {
+        min-width: 8.75rem;
+        min-height: 2.75rem;
+        padding-bottom: 14px;
+    }
+}
