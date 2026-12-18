@@ -28,6 +28,13 @@
     --color-charcoal: #262d33;
     --color-white: #fff;
     --color-sand: #d9cbb8;
+    --color-track: #d4dfe4;
+    --color-tab-inactive: #767676;
+    --color-tab-border: #e5e5e5;
+    --color-text-secondary: #666;
+    --color-footer-bg: #2c343f;
+    --color-footer-text: #b9c2cb;
+    --color-footer-label: #d6dce2;
 
     --font-body: "Pretendard", "Malgun Gothic", sans-serif;
     --font-display: "Cormorant Garamond", Georgia, serif;

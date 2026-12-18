@@ -10,6 +10,16 @@
     line-height: 1.4;
 }
 
+/* 메뉴가 줄바꿈되어도 헤더 아래에서 음영이 자연스럽게 사라진다. */
+.header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -80px;
+    z-index: -1;
+    background: linear-gradient(rgb(0 0 0 / 12%) calc(100% - 80px), transparent);
+    pointer-events: none;
+}
+
 .header__top {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -165,9 +175,8 @@
 /* Footer */
 .footer {
     container: footer / inline-size;
-    --footer-label: #d6dce2;
-    background: #2c343f url("../img/footer/footer-bg.jpg") center / cover no-repeat;
-    color: #b9c2cb;
+    background: var(--color-footer-bg) url("../img/footer/footer-bg.jpg") center / cover no-repeat;
+    color: var(--color-footer-text);
     font-size: 0.8125rem;
 }
 
@@ -200,7 +209,7 @@
 .footer__links {
     display: flex;
     flex-wrap: wrap;
-    color: var(--footer-label);
+    color: var(--color-footer-label);
     list-style: none;
 }
 
@@ -231,7 +240,7 @@
     justify-content: space-between;
     min-height: 48px;
     border-bottom: 1px solid var(--color-white);
-    color: var(--footer-label);
+    color: var(--color-footer-label);
     font-size: 0.875rem;
     font-weight: 500;
     opacity: 1;

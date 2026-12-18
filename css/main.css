@@ -73,7 +73,7 @@
     width: 240px;
     height: 2px;
     margin-top: 12px;
-    background: #d4dfe4;
+    background: var(--color-track);
 }
 
 .main-visual__track::before {
@@ -166,21 +166,26 @@
 }
 
 /* Rooms */
-.rooms {
+.rooms,
+.location {
     position: relative;
     isolation: isolate;
+}
+
+.rooms {
     padding-block: 100px 101px;
     color: var(--color-navy);
     text-align: center;
     letter-spacing: normal;
 }
 
-.rooms::before {
+.rooms::before,
+.location::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url("../img/decor/stone-wall.png") center 86.65% / 100% 47.97% no-repeat;
+    background: url("../img/decor/stone-wall.png") center calc(86.65% + var(--stone-offset, 0px)) / 100% auto no-repeat;
     opacity: 0.2;
 }
 
@@ -196,8 +201,8 @@
     width: 112px;
     min-height: 44px;
     padding-bottom: 4px;
-    border-bottom: 2px solid #e5e5e5;
-    color: #888;
+    border-bottom: 2px solid var(--color-tab-border);
+    color: var(--color-tab-inactive);
     font-size: var(--size-button);
     letter-spacing: 0.03em;
 }
@@ -281,7 +286,7 @@
     display: block;
     height: 2px;
     margin-top: 12px;
-    background: linear-gradient(to right, var(--color-ocean) 25%, #d4dfe4 25%);
+    background: linear-gradient(to right, var(--color-ocean) 25%, var(--color-track) 25%);
 }
 
 .rooms__more {
@@ -293,9 +298,10 @@
         padding-block: 80px 100px;
     }
 
-    .rooms::before {
+    .rooms::before,
+    .location::before {
         background-size: auto 400px;
-        background-position: center bottom 72px;
+        background-position: center bottom calc(72px - var(--stone-offset, 0px));
     }
 
     .rooms__tabs {
@@ -348,7 +354,8 @@
         padding-block: 40px;
     }
 
-    .rooms::before {
+    .rooms::before,
+    .location::before {
         content: none;
     }
 
@@ -623,7 +630,7 @@
 .offer-card__period {
     position: relative;
     margin-top: auto;
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 0.875rem;
 }
 
@@ -642,7 +649,7 @@
 
 .offers__track {
     height: 2px;
-    background: linear-gradient(to right, var(--color-ocean) calc(100% / 3), #d4dfe4 calc(100% / 3));
+    background: linear-gradient(to right, var(--color-ocean) calc(100% / 3), var(--color-track) calc(100% / 3));
 }
 
 .offers__arrow {
@@ -787,6 +794,7 @@
 
 /* Location */
 .location {
+    --stone-offset: 50px;
     padding-block: 100px;
 }
 
