@@ -136,10 +136,6 @@
 
 /* 모바일: 공통 이미지 위에 페이지 표시만 노출 */
 @media (width < 768px) {
-    .main-visual {
-        max-height: none;
-    }
-
     .main-visual__arrow {
         display: none;
     }

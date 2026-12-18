@@ -34,10 +34,25 @@
 }
 
 .header__utility {
+    align-items: center;
     justify-self: end;
     justify-content: flex-end;
     gap: 8px clamp(10px, 5vw - 42px, 20px);
     letter-spacing: 0.01em;
+}
+
+.header__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+    opacity: 1;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .gnb__list {
@@ -76,8 +91,7 @@
         grid-column: 1;
     }
 
-    .gnb,
-    .header__language {
+    .gnb {
         display: none;
     }
 
@@ -112,6 +126,12 @@
     }
 
     .header__utility {
+        grid-area: 1 / 1;
+        justify-self: start;
+        margin: 0 0 0 -10px;
+    }
+
+    .header__utility > li:not(.header__reservation) {
         display: none;
     }
 }
