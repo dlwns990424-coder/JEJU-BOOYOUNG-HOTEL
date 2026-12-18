@@ -19,7 +19,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(rgb(0 0 0 / 24%), transparent 50.48%, rgb(0 0 0 / 24%));
+    background: linear-gradient(rgb(0 0 0 / 30%), transparent 50.48%, rgb(0 0 0 / 38%));
 }
 
 /* 데스크톱은 화살표와 페이지 표시를 각각 배치 */
@@ -41,6 +41,7 @@
 }
 
 .main-visual__arrow svg {
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 65%));
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
@@ -52,6 +53,7 @@
 }
 
 .main-visual__pagination {
+    text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
     position: absolute;
     left: 50%;
     bottom: min(99px, 9.17%);
@@ -89,7 +91,7 @@
     }
 
     .main-visual__slide::after {
-        background: linear-gradient(rgb(0 0 0 / 20%), transparent 33.17%, rgb(0 0 0 / 16%) 82.21%);
+        background: linear-gradient(rgb(0 0 0 / 25%), transparent 33.17%, rgb(0 0 0 / 35%) 90%);
     }
 
     .main-visual__controls {
@@ -153,6 +155,17 @@
 
     .main-visual__track {
         margin-top: 13px;
+    }
+}
+
+/* 낮은 가로 화면에서도 진행바가 첫 화면 안에 보이도록 조정 */
+@media (orientation: landscape) and (max-height: 400px) and (max-width: 1024px) {
+    .main-visual {
+        min-height: 240px;
+    }
+
+    .main-visual__controls {
+        bottom: 24px;
     }
 }
 

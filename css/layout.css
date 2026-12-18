@@ -49,6 +49,22 @@
     display: none;
 }
 
+/* 좁은 데스크톱: 1200px까지 로고와 메뉴 크기를 점진적으로 복원 */
+@media (1024px < width < 1200px) {
+    .header__logo {
+        width: clamp(270px, 25vw, 300px);
+    }
+
+    .header__utility {
+        font-size: clamp(0.875rem, 1.35vw, 1rem);
+    }
+
+    .gnb__list {
+        font-size: clamp(0.9375rem, 1.35vw, 1rem);
+        column-gap: clamp(24px, 2.5vw, 30px);
+    }
+}
+
 /* 태블릿: 로고와 메뉴를 한 줄에 배치 */
 @media (max-width: 1024px) {
     .header__top {
