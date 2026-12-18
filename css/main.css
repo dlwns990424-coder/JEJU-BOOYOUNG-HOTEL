@@ -159,11 +159,21 @@
 
 /* Rooms */
 .rooms {
+    position: relative;
+    isolation: isolate;
     padding-block: 100px 101px;
-    background: url("../img/decor/stone-wall.png") center 86.65% / 100% 47.97% no-repeat;
     color: var(--color-navy);
     text-align: center;
     letter-spacing: normal;
+}
+
+.rooms::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("../img/decor/stone-wall.png") center 86.65% / 100% 47.97% no-repeat;
+    opacity: 0.2;
 }
 
 .rooms__tabs {
@@ -272,6 +282,9 @@
 @media (max-width: 1024px) {
     .rooms {
         padding-block: 80px 100px;
+    }
+
+    .rooms::before {
         background-size: auto 400px;
         background-position: center bottom 72px;
     }
@@ -324,7 +337,10 @@
 @media (width < 768px) {
     .rooms {
         padding-block: 40px;
-        background: none;
+    }
+
+    .rooms::before {
+        content: none;
     }
 
     .rooms__tabs {
