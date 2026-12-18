@@ -522,3 +522,245 @@
         text-wrap: balance;
     }
 }
+
+/* Special Offers */
+.offers {
+    padding-block: 100px;
+    background: var(--color-mist);
+    text-align: center;
+}
+
+.offers__description {
+    display: none;
+}
+
+.offers__viewport {
+    margin-top: 60px;
+    overflow: clip;
+}
+
+.offers__list {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    text-align: left;
+}
+
+.offers__item {
+    flex: 0 0 calc((100% - 60px) / 3);
+    min-width: 0;
+}
+
+.offer-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-white);
+}
+
+/* 원본 안내지의 상단 사진만 노출 */
+.offer-card__image {
+    position: relative;
+    aspect-ratio: 460 / 320;
+    overflow: clip;
+}
+
+.offer-card__image img {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 101%;
+    max-width: none;
+}
+
+.offers__item:nth-child(2) img {
+    width: 115%;
+}
+
+.offers__item:nth-child(3) img {
+    width: 106%;
+}
+
+.offer-card__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 16px 18px;
+}
+
+.offer-card__title {
+    color: var(--color-navy);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.offer-card__period {
+    position: relative;
+    margin-top: auto;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.offers__controls {
+    display: grid;
+    grid-template-columns: 1fr 56px 56px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+    color: var(--color-navy);
+}
+
+.offers__track {
+    grid-area: 1 / 1;
+    margin-right: 32px;
+    height: 2px;
+    background: linear-gradient(to right, var(--color-ocean) calc(100% / 3), #d4dfe4 calc(100% / 3));
+}
+
+.offers__arrow {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 100%;
+}
+
+.offers__arrow--next svg {
+    transform: rotate(180deg);
+}
+
+.offers svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.offers .button--underline {
+    vertical-align: top;
+}
+
+@media (max-width: 1024px) {
+    .offers {
+        padding-block: 70px 60px;
+    }
+
+    .offers__description {
+        display: block;
+        margin-top: 20px;
+        font-size: 1.0625rem;
+        text-wrap: balance;
+    }
+
+    .offers__viewport {
+        margin-top: 48px;
+    }
+
+    .offers__list {
+        gap: 40px;
+    }
+
+    .offers__item {
+        flex-basis: calc((100% - 144px) / 2);
+    }
+
+    .offer-card__image {
+        aspect-ratio: 400 / 250;
+    }
+
+    .offers__item .offer-card__image img {
+        width: 115%;
+        margin-top: -5%;
+    }
+
+    .offers__item:first-child img {
+        margin-top: -14%;
+    }
+
+    .offer-card__content {
+        padding: 16px 20px 17px;
+    }
+
+    .offer-card__title {
+        font-size: 1.375rem;
+    }
+
+    .offers__controls {
+        grid-template-columns: 48px 1fr 48px;
+        gap: 32px;
+        margin-block: 32px 28px;
+    }
+
+    .offers__track {
+        grid-column: 2;
+        margin-right: 0;
+    }
+
+    .offers__arrow svg {
+        width: 44px;
+    }
+}
+
+@media (width < 768px) {
+    .offers {
+        padding-block: 40px;
+    }
+
+    .offers__description {
+        margin-top: 10px;
+        font-size: 1rem;
+    }
+
+    /* 다음 카드가 화면 오른쪽 끝까지 보이도록 확장 */
+    .offers__viewport {
+        margin-top: 24px;
+        margin-right: calc(-1 * var(--page-margin));
+    }
+
+    .offers__list {
+        gap: 16px;
+    }
+
+    .offers__item {
+        flex-basis: min(400px, 78.3784%);
+    }
+
+    .offer-card__image {
+        aspect-ratio: 290 / 180;
+    }
+
+    .offers__item .offer-card__image img {
+        width: 103%;
+        margin-top: 0;
+    }
+
+    .offers__item:first-child img {
+        margin-top: -4%;
+    }
+
+    .offer-card__content {
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .offer-card__title {
+        font-size: 1.25rem;
+    }
+
+    .offer-card__period {
+        font-size: 0.8125rem;
+    }
+
+    .offers__controls {
+        display: block;
+        margin-block: 24px;
+    }
+
+    .offers__arrow {
+        display: none;
+    }
+
+    .offers__track {
+        display: block;
+    }
+}
