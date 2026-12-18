@@ -98,3 +98,144 @@
         display: none;
     }
 }
+
+/* Footer */
+.footer {
+    background: #2c343f url("../img/footer/footer-bg.jpg") center / cover no-repeat;
+    color: #e4e9ed;
+    font-size: 0.8125rem;
+}
+
+.footer__inner {
+    display: grid;
+    grid-template-areas:
+        "logo info controls"
+        "logo copyright controls";
+    grid-template-columns: 300px minmax(0, 1fr) 220px;
+    align-content: center;
+    gap: 14px 20px;
+    min-height: 213px;
+    padding-block: 20px;
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer__logo {
+    grid-area: logo;
+    align-self: center;
+}
+
+.footer__info {
+    grid-area: info;
+}
+
+.footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--color-white);
+    list-style: none;
+}
+
+.footer__links li + li::before {
+    content: "·";
+    margin-inline: 0.25em;
+}
+
+.footer__address {
+    margin-top: 14px;
+    font-style: normal;
+}
+
+.footer__controls {
+    grid-area: controls;
+    align-self: center;
+    display: grid;
+    gap: 12px;
+}
+
+.footer__select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    border-bottom: 1px solid currentColor;
+    color: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.footer__select svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.footer__copyright {
+    grid-area: copyright;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.footer__copyright span {
+    display: inline-block;
+}
+
+@media (max-width: 1024px) {
+    .footer__inner {
+        grid-template-columns: minmax(140px, 32%) minmax(320px, 1fr) min(22%, 200px);
+        min-height: 193px;
+        row-gap: 10px;
+    }
+
+    .footer__logo {
+        max-width: 169px;
+    }
+
+    .footer__address {
+        margin-top: 10px;
+    }
+}
+
+@media (width < 768px) {
+    .footer {
+        background-image: none;
+    }
+
+    .footer__inner {
+        grid-template-areas: "logo" "info" "controls" "copyright";
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+    }
+
+    .footer__logo {
+        display: grid;
+        align-items: center;
+        min-height: 67px;
+    }
+
+    .footer__address {
+        margin-top: 20px;
+    }
+
+    .footer__address span {
+        display: block;
+    }
+
+    .footer__controls,
+    .footer__copyright {
+        margin-top: 20px;
+    }
+
+    .footer__controls {
+        grid-template-columns: minmax(0, 18fr) minmax(0, 15fr);
+        gap: 20px;
+    }
+
+    .footer__select {
+        min-height: 44px;
+    }
+}
