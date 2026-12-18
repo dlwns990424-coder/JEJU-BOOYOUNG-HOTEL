@@ -355,6 +355,11 @@
         content: none;
     }
 
+    /* 넓은 모바일에서도 객실 사진과 진행바의 양 끝을 맞춘다. */
+    .rooms .container {
+        max-width: 560px;
+    }
+
     .rooms__tabs {
         margin-block: 30px 32px;
     }
@@ -507,6 +512,8 @@
     }
 
     .experience__list {
+        max-width: 520px;
+        margin-inline: auto;
         margin-top: 30px;
     }
 
