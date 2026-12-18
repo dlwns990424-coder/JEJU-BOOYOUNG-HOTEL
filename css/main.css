@@ -386,3 +386,139 @@
         font-size: 0.75rem;
     }
 }
+
+/* Experience */
+.experience {
+    padding-block: 100px 108px;
+}
+
+.experience .section-title {
+    text-align: center;
+}
+
+.experience__list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 60px;
+}
+
+.experience__item {
+    width: 50%;
+    --image-ratio: 720 / 685;
+}
+
+.experience__item:first-child {
+    margin-bottom: 8px;
+}
+
+.experience__item:nth-child(even) {
+    align-self: flex-end;
+    width: 45.8333%;
+    --image-ratio: 660 / 685;
+}
+
+.experience__image {
+    width: 100%;
+    aspect-ratio: var(--image-ratio);
+    object-fit: cover;
+}
+
+.experience__item:first-child .experience__image {
+    object-position: center bottom;
+}
+
+.experience__title {
+    margin-top: 24px;
+    color: var(--color-navy);
+    font: 500 2.5rem/1.2 var(--font-display);
+    letter-spacing: normal;
+}
+
+.experience__description {
+    margin-block: 20px;
+}
+
+.experience .button--underline {
+    vertical-align: top;
+}
+
+.experience .button--underline svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+@media (width > 1024px) {
+    .experience__item + .experience__item .experience__title {
+        margin-top: 56px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .experience {
+        padding-block: 80px;
+    }
+
+    .experience__list {
+        margin-top: 40px;
+    }
+
+    .experience__item {
+        width: 55.085%;
+        --image-ratio: 520 / 400;
+    }
+
+    /* 왼쪽 다이닝 버튼 옆에서 오른쪽 수영장 사진이 시작된다. */
+    .experience__item:first-child {
+        margin-bottom: -40px;
+    }
+
+    .experience__item:nth-child(even) {
+        width: 50.847%;
+        --image-ratio: 480 / 400;
+        margin-bottom: 110px;
+    }
+
+    .experience__title {
+        font-size: 2rem;
+    }
+
+    .experience__description {
+        margin-block: 16px 28px;
+    }
+}
+
+@media (width < 768px) {
+    .experience {
+        padding-block: 40px;
+        text-align: center;
+    }
+
+    .experience__list {
+        margin-top: 30px;
+    }
+
+    .experience__item,
+    .experience__item:nth-child(even) {
+        width: 100%;
+        --image-ratio: 350 / 240;
+    }
+
+    .experience__item:first-child {
+        margin-bottom: 70px;
+    }
+
+    .experience__item:nth-child(even) {
+        margin-bottom: 100px;
+    }
+
+    .experience__title {
+        margin-top: 20px;
+        font-size: 1.75rem;
+    }
+
+    .experience__description {
+        margin-block: 12px 24px;
+        text-wrap: balance;
+    }
+}
