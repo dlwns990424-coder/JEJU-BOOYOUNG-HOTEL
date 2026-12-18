@@ -470,6 +470,12 @@
     letter-spacing: normal;
 }
 
+.experience__description,
+.offers__description,
+.offer-card__title + p {
+    color: var(--color-description);
+}
+
 .experience__description {
     margin-block: 20px;
 }
@@ -482,12 +488,6 @@
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
-}
-
-@media (width > 1024px) {
-    .experience__item + .experience__item .experience__title {
-        margin-top: 56px;
-    }
 }
 
 @media (max-width: 1024px) {
@@ -531,6 +531,7 @@
     }
 
     .experience__list {
+        row-gap: 80px;
         max-width: 520px;
         margin-inline: auto;
         margin-top: 30px;
@@ -542,12 +543,9 @@
         --image-ratio: 350 / 240;
     }
 
-    .experience__item:first-child {
-        margin-bottom: 70px;
-    }
-
+    .experience__item:first-child,
     .experience__item:nth-child(even) {
-        margin-bottom: 100px;
+        margin-bottom: 0;
     }
 
     .experience__title {
