@@ -101,8 +101,9 @@
 
 /* Footer */
 .footer {
+    --footer-label: #d6dce2;
     background: #2c343f url("../img/footer/footer-bg.jpg") center / cover no-repeat;
-    color: #e4e9ed;
+    color: #b9c2cb;
     font-size: 0.8125rem;
 }
 
@@ -135,7 +136,7 @@
 .footer__links {
     display: flex;
     flex-wrap: wrap;
-    color: var(--color-white);
+    color: var(--footer-label);
     list-style: none;
 }
 
@@ -152,17 +153,16 @@
 .footer__controls {
     grid-area: controls;
     align-self: center;
-    display: grid;
-    gap: 12px;
 }
 
 .footer__select {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     min-height: 48px;
-    border-bottom: 1px solid currentColor;
-    color: var(--color-white);
+    border-bottom: 1px solid var(--color-white);
+    color: var(--footer-label);
     font-size: 0.875rem;
     font-weight: 500;
     opacity: 1;
@@ -170,7 +170,7 @@
 
 .footer__select svg {
     fill: none;
-    stroke: currentColor;
+    stroke: var(--color-white);
     stroke-width: 1.5;
 }
 
@@ -230,12 +230,8 @@
         margin-top: 20px;
     }
 
-    .footer__controls {
-        grid-template-columns: minmax(0, 18fr) minmax(0, 15fr);
-        gap: 20px;
-    }
-
     .footer__select {
+        max-width: 180px;
         min-height: 44px;
     }
 }
