@@ -196,6 +196,7 @@
 }
 
 .rooms__tabs button {
+    min-width: max-content;
     width: 112px;
     min-height: 44px;
     padding-bottom: 4px;
@@ -406,7 +407,15 @@
 
 /* Experience */
 .experience {
+    container: experience / inline-size;
     padding-block: 100px 108px;
+}
+
+/* 작은 화면에서 확대된 영문 제목의 마지막 글자가 떨어지지 않게 한다. */
+@container experience (width < calc(10rem + 40px)) {
+    .experience .section-title {
+        letter-spacing: -0.045em;
+    }
 }
 
 .experience .section-title {
@@ -622,6 +631,10 @@
     font-size: 0.875rem;
 }
 
+.offer-card__period time {
+    display: inline-block;
+}
+
 .offers__controls {
     display: grid;
     grid-template-columns: 56px 1fr 56px;
@@ -824,15 +837,16 @@
 }
 
 .location__map {
+    container: map / inline-size;
     grid-area: map;
     position: relative;
     min-width: 0;
-    height: 350px;
+    --map-height: 350px;
 }
 
 .location__map img {
     width: 100%;
-    height: 100%;
+    height: var(--map-height);
 }
 
 .location__map figcaption {
@@ -841,6 +855,15 @@
     color: var(--color-navy);
     text-align: right;
     font-size: 0.6875rem;
+}
+
+@container map (width < 14rem) {
+    .location__map figcaption {
+        position: static;
+        margin-top: 8px;
+        text-align: center;
+        text-wrap: balance;
+    }
 }
 
 .location__directions {
@@ -883,7 +906,7 @@
     }
 
     .location__map {
-        height: 300px;
+        --map-height: 300px;
     }
 
     .location__directions {
@@ -919,7 +942,7 @@
     }
 
     .location__map {
-        height: clamp(220px, 40vw, 300px);
+        --map-height: clamp(220px, 40vw, 300px);
     }
 
     .location__directions {

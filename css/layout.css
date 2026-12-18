@@ -1,5 +1,6 @@
 /* 메인 비주얼 위에 겹치는 투명 헤더 */
 .header {
+    container: header / inline-size;
     position: absolute;
     inset: 0 0 auto;
     z-index: 10;
@@ -115,8 +116,35 @@
     }
 }
 
+/* 글자 확대 시 메뉴가 로고 옆에 들어갈 공간을 확보한다. */
+@media (768px <= width <= 1024px) {
+    @container header (width < calc(460px + 14rem)) {
+        .header__logo {
+            width: 180px;
+        }
+
+        .header__utility {
+            column-gap: 12px;
+        }
+    }
+}
+
+@media (width > 1024px) {
+    @container header (width < calc(410px + 38rem)) {
+        .header__top {
+            grid-template-columns: auto 1fr;
+            column-gap: 20px;
+        }
+
+        .header__logo {
+            grid-column: 1;
+        }
+    }
+}
+
 /* Footer */
 .footer {
+    container: footer / inline-size;
     --footer-label: #d6dce2;
     background: #2c343f url("../img/footer/footer-bg.jpg") center / cover no-repeat;
     color: #b9c2cb;
@@ -164,6 +192,11 @@
 .footer__address {
     margin-top: 14px;
     font-style: normal;
+}
+
+.footer__number,
+.footer__address a {
+    display: inline-block;
 }
 
 .footer__controls {
@@ -237,7 +270,7 @@
         margin-top: 20px;
     }
 
-    .footer__address span {
+    .footer__address > span {
         display: block;
     }
 
@@ -247,7 +280,39 @@
     }
 
     .footer__select {
-        max-width: 180px;
+        max-width: max(180px, 7rem);
         min-height: 44px;
+    }
+}
+
+/* 글자가 커져 세 열이 좁아지면 정보 아래로 선택 버튼을 내린다. */
+@media (width >= 768px) {
+    @container footer (width < 44rem) {
+        .footer__inner {
+            grid-template-columns: 169px minmax(0, 1fr);
+            grid-template-areas:
+                "logo info"
+                "logo controls"
+                "logo copyright";
+        }
+
+        .footer__controls {
+            max-width: 220px;
+        }
+
+        .footer__address > span {
+            display: block;
+        }
+    }
+}
+
+/* 확대 시 정책 메뉴가 여러 줄에 걸리면 구분점 대신 여백 사용 */
+@container footer (width < 19rem) or ((width >= 768px) and (width < 27rem)) {
+    .footer__links {
+        column-gap: 0.6em;
+    }
+
+    .footer__links li + li::before {
+        content: none;
     }
 }
