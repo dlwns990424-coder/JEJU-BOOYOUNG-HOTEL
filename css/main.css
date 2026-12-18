@@ -756,3 +756,154 @@
         display: block;
     }
 }
+
+/* Location */
+.location {
+    padding-block: 100px;
+}
+
+.location .section-title {
+    text-align: center;
+}
+
+/* 위아래 빈 행으로 호텔 정보와 링크를 지도 높이 중앙에 배치 */
+.location__layout {
+    display: grid;
+    grid-template-columns: 7fr 10fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+        ". map"
+        "info map"
+        "directions map"
+        ". map";
+    column-gap: 5.5556%;
+    margin-top: 60px;
+}
+
+.location__info {
+    grid-area: info;
+}
+
+.location__name {
+    color: var(--color-navy);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.location__address {
+    margin-top: 20px;
+    font-size: 1rem;
+    font-style: normal;
+}
+
+.location__address a {
+    display: inline-block;
+    margin-top: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.location__map {
+    grid-area: map;
+    position: relative;
+    min-width: 0;
+    height: 350px;
+}
+
+.location__map img {
+    width: 100%;
+    height: 100%;
+}
+
+.location__map figcaption {
+    position: absolute;
+    inset: auto 12px 6px;
+    color: var(--color-navy);
+    text-align: right;
+    font-size: 0.6875rem;
+}
+
+.location__directions {
+    grid-area: directions;
+    justify-self: start;
+    margin-top: 32px;
+}
+
+.location__directions svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+@media (max-width: 1024px) {
+    .location {
+        padding-block: 60px 120px;
+    }
+
+    .location__layout {
+        grid-template-columns: 360fr 536fr;
+        column-gap: 5.085%;
+        margin-top: 48px;
+    }
+
+    .location__name {
+        font-size: 1.375rem;
+    }
+
+    .location__name span {
+        display: block;
+    }
+
+    .location__address {
+        margin-top: 28px;
+    }
+
+    .location__address a {
+        margin-top: 10px;
+    }
+
+    .location__map {
+        height: 300px;
+    }
+
+    .location__directions {
+        margin-top: 18px;
+    }
+}
+
+@media (width < 768px) {
+    .location {
+        padding-block: 40px;
+        text-align: center;
+    }
+
+    .location__layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "info" "map" "directions";
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .location__name {
+        font-size: 1.25rem;
+    }
+
+    .location__address {
+        margin-top: 20px;
+    }
+
+    .location__address a,
+    .location__directions {
+        margin-top: 0;
+    }
+
+    .location__map {
+        height: clamp(220px, 40vw, 300px);
+    }
+
+    .location__directions {
+        justify-self: center;
+    }
+}
