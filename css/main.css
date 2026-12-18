@@ -154,6 +154,13 @@
     }
 }
 
+/* 비주얼의 최소 높이보다 낮은 PC 창에서도 진행바 아래 24px을 확보한다. */
+@media (width > 1024px) and (height < 400px) {
+    .main-visual__pagination {
+        bottom: max(9.17%, 100% - 100svh + 24px);
+    }
+}
+
 /* 낮은 가로 화면에서도 진행바가 첫 화면 안에 보이도록 조정 */
 @media (orientation: landscape) and (max-height: 400px) and (max-width: 1024px) {
     .main-visual {
