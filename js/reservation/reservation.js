@@ -1,4 +1,5 @@
 import { createReservationState, propertyNames } from './state.js';
+import { initProperty } from './property.js';
 import { calculateNights, formatDate } from './utils.js';
 
 // 값만 교체해 영문 라벨, 스크린 리더용 설명, 아이콘을 유지한다.
@@ -44,10 +45,28 @@ export function initReservation(root) {
         close();
     }
 
-    function cancel() {
+    function cancel(restoreFocus = true) {
         state.cancel();
-        close();
+        close(restoreFocus);
     }
 
-    return { open, apply, cancel };
+    // 바깥을 누르거나 Tab으로 이동하면 새로 선택한 요소의 포커스를 유지한다.
+    function dismissOutside(event) {
+        if (!active) return;
+        const { trigger, panel } = active;
+        if (!trigger.contains(event.target) && !panel.contains(event.target)) {
+            cancel(false);
+        }
+    }
+
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('keydown', (event) => {
+        if (active && event.key === 'Escape') {
+            event.preventDefault();
+            cancel();
+        }
+    });
+
+    initProperty(root.querySelector('[data-property-group]'), { open, apply, cancel });
 }

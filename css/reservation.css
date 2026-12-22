@@ -39,7 +39,7 @@
     text-align: left;
 }
 
-.reservation__field + .reservation__field::before {
+.reservation__field:not(:first-child)::before {
     content: "";
     position: absolute;
     left: 0;
@@ -96,7 +96,81 @@
     color: var(--color-white);
 }
 
-/* 기능 연결 후 활성화되는 상태 */
+/* 숙소 목록은 첫 번째 열의 너비를 따르고 예약 바 위로 열린다. */
+.reservation__property-group {
+    position: relative;
+    min-width: 0;
+}
+
+.reservation__property {
+    width: 100%;
+    height: 100%;
+}
+
+.reservation__property img {
+    transition: transform var(--transition-base) var(--ease-default);
+}
+
+.reservation__property[aria-expanded="true"] img {
+    transform: rotate(180deg);
+}
+
+.reservation__property-list {
+    position: absolute;
+    z-index: 11;
+    inset: auto 0 calc(100% + 12px);
+    background: var(--color-white);
+    box-shadow: 0 4px 20px rgb(23 59 80 / 12%);
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    transition-behavior: allow-discrete;
+    transition-property: opacity, transform, display;
+}
+
+.reservation__property-list[hidden] {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+@starting-style {
+    .reservation__property-list:not([hidden]) {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.reservation__property-list [role="option"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 8px 24px;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.reservation__property-list [role="option"] + [role="option"] {
+    border-top: 1px solid var(--color-track);
+}
+
+.reservation__property-list [aria-selected="true"],
+.reservation__property-list [role="option"]:focus-visible {
+    background: var(--color-mist);
+    color: var(--color-navy);
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.reservation__property-list [aria-selected="true"]::after {
+    content: "✓" / "";
+    color: var(--color-ocean);
+    font-size: 1.25rem;
+}
+
+/* 예약 버튼 공통 상태 */
 .reservation button:enabled {
     transition: background-color var(--transition-base) var(--ease-default);
 }
@@ -111,6 +185,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .reservation__property-list [role="option"]:hover {
+        background: var(--color-mist);
+        color: var(--color-navy);
+    }
+
     .reservation button:enabled:hover {
         background: var(--highlight, var(--color-mist));
     }
@@ -121,6 +200,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .reservation__property img,
+    .reservation__property-list,
+    .reservation__property-list [role="option"],
     .reservation button:enabled {
         transition: none;
     }
@@ -144,6 +226,11 @@
 
 /* 태블릿은 조건 세 개 아래에 검색 버튼 배치 */
 @media (max-width: 1024px) {
+    .reservation__property-list [role="option"] {
+        min-height: 56px;
+        padding-inline: 20px;
+    }
+
     .reservation {
         --field-padding: calc(4.6875vw - 20px);
         --divider-height: 36px;
