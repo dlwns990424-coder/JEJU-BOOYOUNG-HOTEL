@@ -1,1 +1,6 @@
-// 메인 페이지에서 사용할 기능별 모듈을 불러와 초기화하는 진입점입니다.
+import { initReservation } from './reservation/reservation.js';
+
+const reservation = document.querySelector('[data-reservation]');
+if (reservation) {
+    initReservation(reservation);
+}
