@@ -15,7 +15,7 @@
     line-height: 1.5;
 }
 
-.reservation-calendar:modal {
+.reservation-calendar.is-modal {
     position: fixed;
     inset: 0;
     margin: auto;
@@ -130,7 +130,7 @@
 .calendar__day.is-check-in::before { left: 50%; }
 .calendar__day.is-check-out::before { right: 50%; }
 .calendar__day.is-in-range { color: var(--color-navy); }
-.calendar__day:disabled { color: #aabac3; }
+.calendar__day.is-past { color: #aabac3; }
 
 .calendar__day span {
     position: relative;
@@ -209,6 +209,78 @@
     min-height: 48px;
     background: var(--color-navy);
     color: var(--color-white);
+}
+
+/* 달력 탐색 상태 */
+.reservation__dates[aria-expanded="true"] {
+    background: var(--color-mist);
+}
+
+.reservation-calendar :is(.calendar__close, .calendar__prev, .calendar__next) {
+    border-radius: 50%;
+}
+
+.calendar__prev:disabled img {
+    opacity: 0.35;
+}
+
+.reservation-calendar :is(.calendar__prev, .calendar__next):active:enabled {
+    --highlight: var(--range-color);
+}
+
+.reservation-calendar button:disabled {
+    cursor: default;
+}
+
+.calendar__apply:disabled {
+    background: var(--color-track);
+    color: var(--color-description);
+}
+
+html:has(.reservation-calendar:modal) {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reservation-calendar,
+    .reservation-calendar::backdrop {
+        transition: opacity var(--transition-fast), translate var(--transition-fast),
+                    display var(--transition-fast) allow-discrete, overlay var(--transition-fast) allow-discrete;
+        opacity: 0;
+    }
+
+    .reservation-calendar:not([open]) {
+        pointer-events: none;
+    }
+
+    .reservation-calendar:not([open], .is-modal) {
+        translate: 0 6px;
+    }
+
+    .reservation-calendar[open],
+    .reservation-calendar[open]::backdrop {
+        opacity: 1;
+    }
+
+    @starting-style {
+        .reservation-calendar[open],
+        .reservation-calendar[open]::backdrop {
+            opacity: 0;
+        }
+
+        .reservation-calendar[open]:not(:modal) {
+            translate: 0 6px;
+        }
+    }
+
+    .calendar__month {
+        animation: calendar-fade var(--transition-fast) var(--ease-default);
+    }
+}
+
+@keyframes calendar-fade {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
 }
 
 @media (max-width: 1024px) {

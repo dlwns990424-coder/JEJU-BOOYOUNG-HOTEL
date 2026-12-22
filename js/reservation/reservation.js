@@ -17,20 +17,20 @@ export function initReservation(root) {
     const state = createReservationState();
     let active = null;
     render(root, state.current);
-    initCalendar(root.querySelector('[data-calendar]'), state);
 
     // 다른 선택창으로 이동할 때는 이전 버튼으로 포커스를 돌리지 않는다.
     function close(restoreFocus = true) {
         if (!active) return;
         const { trigger, panel } = active;
         active = null;
-        panel.hidden = true;
+        if (panel instanceof HTMLDialogElement) panel.close();
+        else panel.hidden = true;
         trigger.setAttribute('aria-expanded', 'false');
         if (restoreFocus) trigger.focus();
     }
 
     // 실제 선택창이 연결될 때만 호출한다. 한 번에 한 조건만 편집한다.
-    function open(trigger, panel) {
+    function open(trigger, panel, modal = false) {
         if (active) {
             state.cancel();
             close(false);
@@ -38,7 +38,12 @@ export function initReservation(root) {
         active = { trigger, panel };
         trigger.setAttribute('aria-controls', panel.id);
         trigger.setAttribute('aria-expanded', 'true');
-        panel.hidden = false;
+        if (panel instanceof HTMLDialogElement) {
+            if (modal) panel.showModal();
+            else panel.show();
+        } else {
+            panel.hidden = false;
+        }
         return state.begin();
     }
 
@@ -71,4 +76,5 @@ export function initReservation(root) {
     });
 
     initProperty(root.querySelector('[data-property-group]'), { open, apply, cancel });
+    initCalendar(root, state, { open, cancel });
 }
