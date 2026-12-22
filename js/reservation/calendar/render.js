@@ -20,11 +20,13 @@ function createDay(cell) {
     const { date, day, isPast, isToday } = cell;
     const button = document.createElement('button');
     button.type = 'button';
+    button.tabIndex = -1;
     button.className = 'calendar__day';
     button.dataset.date = date;
     button.disabled = isPast;
     button.classList.toggle('is-past', isPast);
-    button.dataset.label = `${date} ${formatDate(date).slice(-3)}`;
+    const [year, month] = date.split('-');
+    button.dataset.label = `${year}년 ${Number(month)}월 ${day}일 ${formatDate(date).at(-2)}요일`;
     if (isToday) {
         button.classList.add('is-today');
         button.setAttribute('aria-current', 'date');

@@ -4,7 +4,7 @@
     --date-size: max(36px, 1.75rem);
     position: absolute;
     inset: auto auto calc(100% + 16px) clamp(0px, 37.5% - 400px, 100% - 800px);
-    width: 800px;
+    width: min(100%, max(800px, 30rem));
     margin: 0;
     padding: 0 32px 25px;
     border: 0;
@@ -21,6 +21,16 @@
     margin: auto;
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 80px 8px;
+}
+
+/* 낮은 창에서 날짜를 스크롤해도 닫기 버튼은 화면에 남긴다. */
+.reservation-calendar.is-modal .calendar__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--color-white);
 }
 
 .reservation-calendar::backdrop {
@@ -57,7 +67,8 @@
 
 .calendar__close {
     margin-right: -16px;
-    font-size: 1.75rem;
+    font-size: min(1.75rem, 40px);
+    line-height: 1;
     font-weight: 400;
 }
 
@@ -116,6 +127,7 @@
     place-items: center;
     color: var(--color-charcoal);
     font-weight: 400;
+    line-height: 1.2;
     --highlight: transparent;
 }
 
@@ -174,11 +186,14 @@
 .calendar__day:focus-visible span {
     outline: 2px solid var(--color-navy);
     outline-offset: 1px;
+    box-shadow: 0 0 0 1px var(--color-white);
 }
 
 /* 날짜 요약 및 하단 버튼 */
 .calendar__footer {
     justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 12px;
     border-top: 1px solid var(--color-track);
     padding-top: 23px;
 }
@@ -211,10 +226,12 @@
 
 .calendar__actions {
     gap: 24px;
+    margin-left: auto;
 }
 
 .calendar__reset {
     min-height: 48px;
+    white-space: nowrap;
     padding-inline: 24px;
     color: var(--color-description);
     font-size: 0.9375rem;
@@ -222,7 +239,7 @@
 
 .calendar__apply {
     --highlight: var(--color-ocean);
-    width: 120px;
+    width: max(120px, 4rem);
     min-height: 48px;
     background: var(--color-navy);
     color: var(--color-white);
@@ -292,10 +309,6 @@ html:has(.reservation-calendar:modal) {
         opacity: 0;
     }
 
-    .reservation-calendar:not([open]) {
-        pointer-events: none;
-    }
-
     .reservation-calendar:not([open], .is-modal) {
         translate: 0 6px;
     }
@@ -328,7 +341,7 @@ html:has(.reservation-calendar:modal) {
 
 @media (max-width: 1024px) {
     .reservation-calendar {
-        width: min(448px, 100% - 32px);
+        width: min(max(448px, 19rem), 100% - 32px);
         padding: 0 28px 24px;
     }
 
@@ -352,7 +365,8 @@ html:has(.reservation-calendar:modal) {
 
     .calendar__actions {
         display: grid;
-        grid-template-columns: 114px 1fr;
+        margin-left: 0;
+        grid-template-columns: max(114px, 5rem) 1fr;
         gap: 10px;
     }
 
@@ -364,3 +378,6 @@ html:has(.reservation-calendar:modal) {
 
     .calendar__apply { width: 100%; }
 }
+
+/* 닫힘 전환 중에도 아래의 예약 바를 가로막지 않는다. */
+.reservation-calendar:not([open]) { pointer-events: none; }
