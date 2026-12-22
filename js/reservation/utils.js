@@ -13,7 +13,7 @@ export function getToday(now = new Date()) {
 }
 
 // 날짜끼리 계산할 때는 UTC 자정을 사용해 일광 절약 시간의 영향을 피한다.
-function parseDate(value) {
+export function parseDate(value) {
     const date = new Date(`${value}T00:00:00Z`);
     if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
         throw new RangeError('유효한 YYYY-MM-DD 날짜가 필요합니다.');
