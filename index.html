@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/reservation.css">
+    <link rel="stylesheet" href="css/calendar.css">
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -115,6 +116,31 @@
                     객실 예약하기
                     <img src="img/reservation/arrow.svg" width="28" height="24" alt="">
                 </button>
+                <dialog class="reservation-calendar" data-calendar aria-labelledby="calendar-title">
+                    <div class="calendar__header">
+                        <h3 id="calendar-title">숙박 일정 선택</h3>
+                        <button type="button" class="calendar__close" aria-label="달력 닫기" disabled>×</button>
+                    </div>
+                    <div class="calendar__body">
+                        <button type="button" class="calendar__prev" aria-label="이전 달" disabled>
+                            <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                        </button>
+                        <div class="calendar__months" data-months></div>
+                        <button type="button" class="calendar__next" aria-label="다음 달" disabled>
+                            <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                        </button>
+                    </div>
+                    <div class="calendar__footer">
+                        <p class="calendar__summary">
+                            <span data-calendar-range></span>
+                            <span class="calendar__nights" data-calendar-nights></span>
+                        </p>
+                        <div class="calendar__actions">
+                            <button type="button" class="calendar__reset" disabled>초기화</button>
+                            <button type="button" class="calendar__apply" disabled>적용</button>
+                        </div>
+                    </div>
+                </dialog>
             </div>
         </section>
 

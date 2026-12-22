@@ -1,5 +1,6 @@
 import { createReservationState, propertyNames } from './state.js';
 import { initProperty } from './property.js';
+import { initCalendar } from './calendar/calendar.js';
 import { calculateNights, formatDate } from './utils.js';
 
 // 값만 교체해 영문 라벨, 스크린 리더용 설명, 아이콘을 유지한다.
@@ -16,6 +17,7 @@ export function initReservation(root) {
     const state = createReservationState();
     let active = null;
     render(root, state.current);
+    initCalendar(root.querySelector('[data-calendar]'), state);
 
     // 다른 선택창으로 이동할 때는 이전 버튼으로 포커스를 돌리지 않는다.
     function close(restoreFocus = true) {

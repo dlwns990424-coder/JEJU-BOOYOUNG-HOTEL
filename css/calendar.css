@@ -1,0 +1,249 @@
+/* 숙박 일정 버튼의 중심은 예약 바 너비의 37.5% 지점이다. */
+.reservation-calendar {
+    --range-color: #dceef4;
+    --date-size: max(36px, 1.75rem);
+    position: absolute;
+    inset: auto auto calc(100% + 16px) clamp(0px, 37.5% - 400px, 100% - 800px);
+    width: 800px;
+    margin: 0;
+    padding: 0 32px 25px;
+    border: 0;
+    background: var(--color-white);
+    color: var(--color-navy);
+    box-shadow: 0 4px 20px rgb(23 59 80 / 12%);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.reservation-calendar:modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+.reservation-calendar::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+
+.calendar__header,
+.calendar__footer,
+.calendar__summary,
+.calendar__actions {
+    display: flex;
+    align-items: center;
+}
+
+.calendar__header {
+    justify-content: space-between;
+    min-height: 72px;
+}
+
+.calendar__header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.calendar__close,
+.calendar__prev,
+.calendar__next {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+}
+
+.calendar__close {
+    margin-right: -16px;
+    font-size: 1.75rem;
+    font-weight: 400;
+}
+
+.calendar__body {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.calendar__prev,
+.calendar__next {
+    position: absolute;
+    top: 0;
+}
+
+.calendar__prev { left: 0; }
+.calendar__next { right: 0; }
+.calendar__prev img { transform: rotate(90deg); }
+.calendar__next img { transform: rotate(-90deg); }
+
+.calendar__months {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+    text-align: center;
+}
+
+.calendar__month h4 {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    font-size: 1.125rem;
+}
+
+.calendar__weekdays,
+.calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* 마지막 주 전체가 빈칸인 달도 6행 높이를 확보한다. */
+.calendar__days {
+    grid-auto-rows: minmax(max(44px, var(--date-size)), auto);
+}
+
+.calendar__weekdays {
+    min-height: 32px;
+    align-items: center;
+    color: var(--color-description);
+    font-size: 0.8125rem;
+}
+
+/* 셀 높이는 44px, 선택 원과 연결선 높이는 36px */
+.calendar__day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--color-charcoal);
+    font-weight: 400;
+    --highlight: transparent;
+}
+
+.calendar__day:is(.is-check-in, .is-in-range, .is-check-out)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: var(--date-size);
+    background: var(--range-color);
+}
+
+.calendar__day.is-check-in::before { left: 50%; }
+.calendar__day.is-check-out::before { right: 50%; }
+.calendar__day.is-in-range { color: var(--color-navy); }
+.calendar__day:disabled { color: #aabac3; }
+
+.calendar__day span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--date-size);
+    height: var(--date-size);
+    border-radius: 50%;
+}
+
+.calendar__day.is-today span {
+    box-shadow: inset 0 0 0 1px var(--color-ocean);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .calendar__day:enabled:hover span {
+        background: var(--color-mist);
+    }
+}
+
+.calendar__day:is(.is-check-in, .is-check-out) span {
+    background: var(--color-navy);
+    color: var(--color-white);
+}
+
+.calendar__day:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.calendar__day:focus-visible span {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 1px;
+}
+
+/* 날짜 요약 및 하단 버튼 */
+.calendar__footer {
+    justify-content: space-between;
+    border-top: 1px solid var(--color-track);
+    padding-top: 23px;
+}
+
+.calendar__summary {
+    gap: 32px;
+    white-space: pre-wrap;
+}
+
+.calendar__summary [data-calendar-range] {
+    min-width: 180px;
+}
+
+.calendar__nights {
+    min-width: 50px;
+    padding: 4px 8px;
+    border-radius: 2rem;
+    background: var(--color-mist);
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+}
+
+.calendar__actions {
+    gap: 24px;
+}
+
+.calendar__reset {
+    min-height: 48px;
+    padding-inline: 24px;
+    color: var(--color-description);
+    font-size: 0.9375rem;
+}
+
+.calendar__apply {
+    --highlight: var(--color-ocean);
+    width: 120px;
+    min-height: 48px;
+    background: var(--color-navy);
+    color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+    .reservation-calendar {
+        width: min(448px, 100% - 32px);
+        padding: 0 28px 24px;
+    }
+
+    .calendar__header {
+        min-height: 64px;
+        padding-top: 10px;
+    }
+
+    .calendar__close { margin-right: -12px; }
+    .calendar__body { margin-bottom: 8px; }
+    .calendar__months { grid-template-columns: 1fr; }
+
+    .calendar__footer {
+        display: grid;
+        justify-content: stretch;
+        gap: 14px;
+        padding-top: 15px;
+    }
+
+    .calendar__actions {
+        display: grid;
+        grid-template-columns: 114px 1fr;
+        gap: 10px;
+    }
+
+    .calendar__reset {
+        border: 1px solid var(--color-track);
+        color: var(--color-navy);
+        font-size: 1rem;
+    }
+
+    .calendar__apply { width: 100%; }
+}
