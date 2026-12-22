@@ -3,7 +3,7 @@ import { selectDate, getPreviewRange } from './selection.js';
 import { addMonths, getMonthStart } from './dates.js';
 import { getToday } from '../utils.js';
 
-export function initCalendar(root, state, { open, cancel }) {
+export function initCalendar(root, state, { open, apply, cancel }) {
     const calendar = root.querySelector('[data-calendar]');
     const trigger = root.querySelector('[aria-controls="stay-calendar"]');
     const prev = calendar.querySelector('.calendar__prev');
@@ -54,6 +54,20 @@ export function initCalendar(root, state, { open, cancel }) {
         draft = open(trigger, calendar, modal);
         refresh();
     });
+
+    // 현재 보고 있는 월과 예약 바는 유지하고 달력 안의 날짜만 비운다.
+    function resetSelection() {
+        draft.checkIn = null;
+        draft.checkOut = null;
+        hoverDate = null;
+        renderSelection(calendar, draft);
+        // 초기화 버튼이 비활성화되므로 다음 선택을 시작할 날짜로 이동한다.
+        months.querySelector('[data-date]:enabled')?.focus();
+    }
+
+    calendar.querySelector('.calendar__reset').addEventListener('click', resetSelection);
+    // 공통 적용 함수가 예약 바를 갱신하고 달력을 닫은 뒤 포커스를 돌려준다.
+    calendar.querySelector('.calendar__apply').addEventListener('click', apply);
 
     // 월 이동으로 날짜 버튼이 교체되어도 상위 요소의 이벤트는 유지된다.
     months.addEventListener('click', event => {

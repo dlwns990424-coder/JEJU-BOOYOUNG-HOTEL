@@ -76,5 +76,5 @@ export function initReservation(root) {
     });
 
     initProperty(root.querySelector('[data-property-group]'), { open, apply, cancel });
-    initCalendar(root, state, { open, cancel });
+    initCalendar(root, state, { open, apply, cancel });
 }

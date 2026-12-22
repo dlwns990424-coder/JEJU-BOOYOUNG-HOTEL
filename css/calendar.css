@@ -254,6 +254,32 @@
     color: var(--color-description);
 }
 
+.calendar__actions .calendar__reset:disabled {
+    background: var(--color-mist);
+    color: var(--color-description);
+    opacity: 0.65;
+}
+
+.calendar__actions .calendar__reset:enabled:active {
+    background: var(--color-track);
+}
+
+.calendar__actions .calendar__apply:enabled:active {
+    background: #102f42;
+}
+
+.calendar__actions .calendar__apply:focus-visible {
+    outline-color: var(--color-white);
+    outline-offset: -5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .calendar__actions .calendar__reset:enabled:hover {
+        border-color: var(--color-ocean);
+        color: var(--color-navy);
+    }
+}
+
 html:has(.reservation-calendar:modal) {
     overflow: hidden;
 }

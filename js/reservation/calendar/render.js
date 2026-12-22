@@ -78,12 +78,18 @@ export function renderSelection(calendar, values) {
         button.setAttribute('aria-label', status ? `${label} ${status}` : label);
     }
 
-    calendar.querySelector('[data-calendar-range]').textContent =
-        `${formatDate(checkIn)}   —   ${complete ? formatDate(checkOut) : '날짜 선택'}`;
+    // 초기화 직후에는 빈 날짜를 변환하지 않고 다음 선택을 안내한다.
+    const startText = checkIn ? formatDate(checkIn) : '날짜 선택';
+    const endText = complete ? formatDate(checkOut) : '날짜 선택';
+    calendar.querySelector('[data-calendar-range]').textContent = `${startText}   —   ${endText}`;
     const nights = calendar.querySelector('[data-calendar-nights]');
     nights.hidden = !complete;
     nights.textContent = complete ? `${calculateNights(checkIn, checkOut)}박` : '';
-    calendar.querySelector('.calendar__hint').hidden = complete;
+    const hint = calendar.querySelector('.calendar__hint');
+    hint.hidden = complete;
+    hint.textContent = checkIn ? '체크아웃 날짜를 선택해 주세요.' : '체크인 날짜를 선택해 주세요.';
+    calendar.querySelector('.calendar__reset').disabled = !checkIn;
+    calendar.querySelector('.calendar__apply').disabled = !complete;
 }
 
 // 탐색 중인 월과 확정된 숙박 일정을 분리해 월 이동 시 예약 요약을 유지한다.
