@@ -46,6 +46,11 @@
     --content-max: 1440px;
     --page-margin: 40px;
     --grid-gap: 24px;
+
+    --transition-fast: 0.2s;
+    --transition-base: 0.3s;
+    --transition-slow: 0.6s;
+    --ease-default: ease;
 }
 
 body {
@@ -68,7 +73,7 @@ body {
     letter-spacing: normal;
 }
 
-/* VIEW MORE */
+/* 밑줄 버튼 */
 .button--underline {
     display: inline-flex;
     align-items: center;
@@ -87,6 +92,43 @@ body {
 .button--underline svg {
     width: 2em;
     height: 24px;
+}
+
+/* 연결된 링크와 활성 버튼에만 상호작용 적용 */
+.button--underline:where(a[href], button:enabled) {
+    transition: color var(--transition-base) var(--ease-default);
+}
+
+.button--underline:where(a[href], button:enabled) svg {
+    transition: transform var(--transition-base) var(--ease-default);
+    transform: var(--arrow-shift, none);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .button--underline:where(a[href], button:enabled):hover {
+        color: var(--color-ocean);
+        --arrow-shift: translate(3px, -3px);
+    }
+}
+
+.button--underline:where(a[href], button:enabled):focus-visible {
+    color: var(--color-ocean);
+    outline-offset: 5px;
+    box-shadow: 0 0 0 5px var(--color-white);
+    --arrow-shift: translate(3px, -3px);
+}
+
+.button--underline:where(a[href], button:enabled):active {
+    color: var(--color-ocean);
+    transition-duration: var(--transition-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button--underline:where(a[href], button:enabled),
+    .button--underline:where(a[href], button:enabled) svg {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* 키보드 접근성 */
