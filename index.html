@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/reservation.css">
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -72,6 +73,42 @@
                 <img src="img/visual/pc/visual-01.jpg" width="1672" height="941"
                      fetchpriority="high" alt="야자수 사이로 제주 바다가 보이는 야외 수영장">
             </picture>
+
+            <div class="reservation" role="group" aria-label="객실 예약">
+                <div class="reservation__bar">
+                    <button class="reservation__field reservation__property" type="button" disabled>
+                        <span class="reservation__value">
+                            <span class="reservation__label" lang="en">PROPERTY</span>
+                            <span class="visually-hidden">숙소</span>부영호텔
+                        </span>
+                        <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                    </button>
+                    <button class="reservation__field reservation__dates" type="button" disabled>
+                        <span class="reservation__value">
+                            <span class="reservation__label" lang="en">CHECK-IN</span>
+                            <span class="visually-hidden">체크인</span>01.19 (화)
+                        </span>
+                        <span class="reservation__nights">3박</span>
+                        <span class="reservation__value">
+                            <span class="reservation__label" lang="en">CHECK-OUT</span>
+                            <span class="visually-hidden">체크아웃</span>01.22 (금)
+                        </span>
+                    </button>
+                    <button class="reservation__field reservation__guests" type="button" disabled>
+                        <span class="reservation__value">
+                            <span class="reservation__label" lang="en">ROOMS &amp; GUESTS</span>
+                            객실 1 · 성인 2 · 아동 0
+                        </span>
+                        <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                    </button>
+                    <button class="reservation__search" type="button" disabled>객실 검색</button>
+                </div>
+                <button class="reservation__mobile" type="button" disabled>
+                    <img src="img/reservation/calendar.svg" width="24" height="24" alt="">
+                    객실 예약하기
+                    <img src="img/reservation/arrow.svg" width="28" height="24" alt="">
+                </button>
+            </div>
         </section>
 
         <section class="rooms" aria-labelledby="rooms-title">

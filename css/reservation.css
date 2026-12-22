@@ -1,0 +1,205 @@
+/* 메인 비주얼 하단 예약 영역 */
+.reservation {
+    --field-padding: clamp(16px, 6.25vw - 48px, 32px);
+    --divider-height: 44px;
+    position: absolute;
+    inset: auto 0 64px;
+    width: min(1200px, 100% - 2 * var(--page-margin));
+    margin-inline: auto;
+    background: var(--color-white);
+    color: var(--color-navy);
+    box-shadow: 0 8px 24px rgb(23 59 80 / 10%);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.625rem;
+}
+
+.reservation__bar {
+    display: grid;
+    grid-template-columns: 22fr 46fr 32fr 20fr;
+    grid-template-rows: minmax(112px, auto);
+}
+
+.reservation__mobile {
+    display: none;
+}
+
+.reservation button {
+    min-width: 0;
+    opacity: 1;
+}
+
+.reservation__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px calc(var(--field-padding) - 4px) 10px var(--field-padding);
+    text-align: left;
+}
+
+.reservation__field + .reservation__field::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: var(--divider-height);
+    background: var(--color-track);
+}
+
+.reservation__field img {
+    flex: none;
+}
+
+.reservation__label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-description);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.06em;
+}
+
+.reservation__guests {
+    font-size: 1rem;
+    line-height: 1.5rem;
+}
+
+/* 체크인과 체크아웃은 하나의 일정 선택 버튼 */
+.reservation__dates {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding-inline: calc(var(--field-padding) + 8px);
+}
+
+.reservation__dates .reservation__value:last-child {
+    justify-self: end;
+    min-width: min(100%, 7.375rem);
+}
+
+.reservation__nights {
+    min-width: 52px;
+    margin-right: clamp(0px, 8vw - 82px, 20px);
+    margin-top: 26px;
+    padding: 4px 6px;
+    border-radius: 2rem;
+    background: var(--color-mist);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    text-align: center;
+}
+
+.reservation__search {
+    --highlight: var(--color-ocean);
+    background: var(--color-navy);
+    color: var(--color-white);
+}
+
+/* 기능 연결 후 활성화되는 상태 */
+.reservation button:enabled {
+    transition: background-color var(--transition-base) var(--ease-default);
+}
+
+.reservation button:enabled:is(:focus-visible, :active) {
+    background: var(--highlight, var(--color-mist));
+    z-index: 1;
+}
+
+.reservation__field:enabled:is(:focus-visible, :active) img {
+    filter: brightness(2) saturate(0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .reservation button:enabled:hover {
+        background: var(--highlight, var(--color-mist));
+    }
+
+    .reservation__field:enabled:hover img {
+        filter: brightness(2) saturate(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reservation button:enabled {
+        transition: none;
+    }
+}
+
+/* 낮은 PC 창에서 글자를 확대하면 헤더 아래 공간을 확보한다. */
+@media (width > 1024px) and (max-height: 480px) {
+    .reservation {
+        bottom: clamp(8px, 128px - 4rem, 64px);
+    }
+
+    .reservation__field {
+        padding-block: 4px;
+        line-height: 1.2;
+    }
+
+    .reservation__label {
+        line-height: 1.2;
+    }
+}
+
+/* 태블릿은 조건 세 개 아래에 검색 버튼 배치 */
+@media (max-width: 1024px) {
+    .reservation {
+        --field-padding: calc(4.6875vw - 20px);
+        --divider-height: 36px;
+        bottom: 40px;
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    .reservation__bar {
+        grid-template-columns: calc(21.09375vw - 2px) calc(46.875vw - 60px) 1fr;
+        grid-template-rows: minmax(92px, auto) minmax(56px, auto);
+    }
+
+    .reservation__label {
+        margin-bottom: 6px;
+    }
+
+    .reservation__dates {
+        padding-inline: calc(7.8125vw - 44px);
+    }
+
+    .reservation__dates .reservation__value:last-child {
+        min-width: min(100%, 7.03125vw + 30px);
+    }
+
+    .reservation__nights {
+        margin-right: 0;
+    }
+
+    .reservation__search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 850px) {
+    .reservation__field {
+        font-size: 0.9375rem;
+    }
+}
+
+/* 모바일은 예약 시트를 여는 버튼만 표시 */
+@media (width < 768px) {
+    .reservation {
+        bottom: 32px;
+    }
+
+    .reservation__bar {
+        display: none;
+    }
+
+    .reservation__mobile {
+        display: grid;
+        grid-template-columns: 28px 1fr 28px;
+        align-items: center;
+        width: 100%;
+        min-height: 60px;
+        padding: 8px 20px;
+    }
+}
