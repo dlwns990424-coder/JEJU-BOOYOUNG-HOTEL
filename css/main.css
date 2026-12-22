@@ -8,167 +8,38 @@
     color: var(--color-white);
 }
 
-.main-visual__slide,
-.main-visual__slide img {
+.main-visual__media {
+    position: absolute;
+    inset: 0;
+}
+
+.main-visual__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.main-visual__slide::after {
+.main-visual__media::after {
+    pointer-events: none;
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(rgb(0 0 0 / 30%), transparent 50.48%, rgb(0 0 0 / 38%));
 }
 
-/* 데스크톱은 화살표와 페이지 표시를 각각 배치 */
-.main-visual__controls {
-    position: absolute;
-    inset: 0 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.main-visual__arrow {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    color: inherit;
-    opacity: 1;
-}
-
-.main-visual__arrow svg {
-    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 65%));
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linejoin: round;
-}
-
-.main-visual__arrow--next svg {
-    transform: rotate(180deg);
-}
-
-.main-visual__pagination {
-    text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
-    position: absolute;
-    left: 50%;
-    bottom: min(99px, 9.17%);
-    transform: translateX(-50%);
-    text-align: center;
-    font-size: 0.8125rem;
-    letter-spacing: normal;
-    line-height: 1.4;
-}
-
-.main-visual__total-compact {
-    display: none;
-}
-
-.main-visual__track {
-    display: block;
-    width: 240px;
-    height: 2px;
-    margin-top: 12px;
-    background: var(--color-track);
-}
-
-.main-visual__track::before {
-    content: "";
-    display: block;
-    width: 25%;
-    height: 100%;
-    background: var(--color-navy);
-}
-
-/* 태블릿: 하단 중앙에 컨트롤을 모아 배치 */
 @media (max-width: 1024px) {
     .main-visual {
         max-height: 750px;
     }
 
-    .main-visual__slide::after {
+    .main-visual__media::after {
         background: linear-gradient(rgb(0 0 0 / 25%), transparent 33.17%, rgb(0 0 0 / 35%) 90%);
     }
-
-    .main-visual__controls {
-        inset: auto 0 50px;
-        margin-inline: auto;
-        width: 300px;
-        height: 52px;
-        align-items: flex-start;
-    }
-
-    .main-visual__arrow {
-        width: 48px;
-        height: 48px;
-    }
-
-    .main-visual__arrow svg {
-        width: 44px;
-    }
-
-    .main-visual__pagination {
-        bottom: 0;
-    }
-
-    .main-visual__total-desktop {
-        display: none;
-    }
-
-    .main-visual__total-compact {
-        display: inline;
-    }
-
-    .main-visual__track {
-        width: 96px;
-        background: var(--color-white);
-    }
-
-    .main-visual__track::before {
-        width: calc(100% / 3);
-        background: var(--color-ocean);
-    }
 }
 
-/* 모바일: 공통 이미지 위에 페이지 표시만 노출 */
-@media (width < 768px) {
-    .main-visual__arrow {
-        display: none;
-    }
-
-    .main-visual__controls {
-        width: 160px;
-        height: 32px;
-    }
-
-    .main-visual__pagination {
-        font-size: 0.75rem;
-    }
-
-    .main-visual__track {
-        margin-top: 13px;
-    }
-}
-
-/* 비주얼의 최소 높이보다 낮은 PC 창에서도 진행바 아래 24px을 확보한다. */
-@media (width > 1024px) and (height < 400px) {
-    .main-visual__pagination {
-        bottom: max(9.17%, 100% - 100svh + 24px);
-    }
-}
-
-/* 낮은 가로 화면에서도 진행바가 첫 화면 안에 보이도록 조정 */
 @media (orientation: landscape) and (max-height: 400px) and (max-width: 1024px) {
     .main-visual {
         min-height: 240px;
-    }
-
-    .main-visual__controls {
-        bottom: 24px;
     }
 }
 
