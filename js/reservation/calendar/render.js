@@ -1,5 +1,6 @@
 import { addMonths, getCalendarDays, getMonthStart } from './dates.js';
 import { calculateNights, formatDate, getToday } from '../utils.js';
+import { isInRange, isRangeComplete } from './selection.js';
 
 function createWeekdays() {
     const row = document.createElement('div');
@@ -13,7 +14,7 @@ function createWeekdays() {
 }
 
 // 빈칸에는 버튼을 만들지 않는다. 날짜 셀과 원형 숫자를 분리해 구간 배경을 연결한다.
-function createDay(cell, { checkIn, checkOut }) {
+function createDay(cell) {
     if (!cell) return document.createElement('span');
 
     const { date, day, isPast, isToday } = cell;
@@ -21,25 +22,13 @@ function createDay(cell, { checkIn, checkOut }) {
     button.type = 'button';
     button.className = 'calendar__day';
     button.dataset.date = date;
-    // 날짜 선택 기능을 연결하기 전까지 탐색용 날짜는 모두 비활성화한다.
-    button.disabled = true;
+    button.disabled = isPast;
     button.classList.toggle('is-past', isPast);
-    const label = [date, formatDate(date).slice(-3)];
+    button.dataset.label = `${date} ${formatDate(date).slice(-3)}`;
     if (isToday) {
         button.classList.add('is-today');
         button.setAttribute('aria-current', 'date');
     }
-    if (date === checkIn) {
-        button.classList.add('is-check-in');
-        label.push('체크인');
-    } else if (date === checkOut) {
-        button.classList.add('is-check-out');
-        label.push('체크아웃');
-    } else if (date > checkIn && date < checkOut) {
-        button.classList.add('is-in-range');
-        label.push('숙박 기간');
-    }
-    button.setAttribute('aria-label', label.join(' '));
     const number = document.createElement('span');
     number.textContent = day;
     button.append(number);
@@ -47,7 +36,7 @@ function createDay(cell, { checkIn, checkOut }) {
 }
 
 // 매월 같은 7열 6행을 사용해 양쪽 달력의 요일과 주차를 맞춘다.
-function createMonth(start, values, today) {
+function createMonth(start, today) {
     const month = document.createElement('div');
     month.className = 'calendar__month';
     const title = document.createElement('h4');
@@ -55,17 +44,46 @@ function createMonth(start, values, today) {
     const days = document.createElement('div');
     days.className = 'calendar__days';
     for (const cell of getCalendarDays(start, today)) {
-        days.append(createDay(cell, values));
+        days.append(createDay(cell));
     }
     month.append(title, createWeekdays(), days);
     return month;
 }
 
-function renderSummary(calendar, { checkIn, checkOut }) {
+// 미리보기에서는 체크인부터 마우스가 가리키는 날짜까지만 색을 연결한다.
+export function renderPreview(months, range) {
+    for (const button of months.querySelectorAll('[data-date]')) {
+        const { date } = button.dataset;
+        button.classList.toggle('is-preview-start', date === range?.checkIn);
+        button.classList.toggle('is-preview-end', date === range?.checkOut);
+        button.classList.toggle('is-preview', Boolean(range && isInRange(date, range)));
+    }
+}
+
+// 기존 버튼을 유지해 선택할 때마다 포커스와 월 전환 애니메이션이 초기화되지 않게 한다.
+export function renderSelection(calendar, values) {
+    const { checkIn, checkOut } = values;
+    const complete = isRangeComplete(values);
+    renderPreview(calendar, null);
+    for (const button of calendar.querySelectorAll('[data-date]')) {
+        const { date, label } = button.dataset;
+        const start = date === checkIn;
+        const end = date === checkOut;
+        const middle = isInRange(date, values);
+        button.classList.toggle('is-check-in', start);
+        button.classList.toggle('is-check-out', end);
+        button.classList.toggle('is-in-range', middle);
+        button.classList.toggle('is-single', start && !complete);
+        const status = start ? '체크인' : end ? '체크아웃' : middle ? '숙박 기간' : '';
+        button.setAttribute('aria-label', status ? `${label} ${status}` : label);
+    }
+
     calendar.querySelector('[data-calendar-range]').textContent =
-        `${formatDate(checkIn)}   —   ${formatDate(checkOut)}`;
-    calendar.querySelector('[data-calendar-nights]').textContent =
-        `${calculateNights(checkIn, checkOut)}박`;
+        `${formatDate(checkIn)}   —   ${complete ? formatDate(checkOut) : '날짜 선택'}`;
+    const nights = calendar.querySelector('[data-calendar-nights]');
+    nights.hidden = !complete;
+    nights.textContent = complete ? `${calculateNights(checkIn, checkOut)}박` : '';
+    calendar.querySelector('.calendar__hint').hidden = complete;
 }
 
 // 탐색 중인 월과 확정된 숙박 일정을 분리해 월 이동 시 예약 요약을 유지한다.
@@ -73,10 +91,10 @@ export function renderCalendar(calendar, values, monthCount, start = getMonthSta
     const today = getToday();
     const months = document.createDocumentFragment();
     for (let index = 0; index < monthCount; index++) {
-        months.append(createMonth(addMonths(start, index), values, today));
+        months.append(createMonth(addMonths(start, index), today));
     }
     calendar.querySelector('[data-months]').replaceChildren(months);
     calendar.querySelector('[data-month-status]').textContent =
         Array.from(calendar.querySelectorAll('h4'), title => title.textContent).join(', ');
-    renderSummary(calendar, values);
+    renderSelection(calendar, values);
 }

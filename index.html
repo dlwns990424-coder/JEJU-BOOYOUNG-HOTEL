@@ -133,9 +133,10 @@
                     </div>
                     <span class="visually-hidden" data-month-status aria-live="polite" aria-atomic="true"></span>
                     <div class="calendar__footer">
-                        <p class="calendar__summary">
+                        <p class="calendar__summary" aria-live="polite" aria-atomic="true">
                             <span data-calendar-range></span>
                             <span class="calendar__nights" data-calendar-nights></span>
+                            <span class="calendar__hint" hidden>체크아웃 날짜를 선택해 주세요.</span>
                         </p>
                         <div class="calendar__actions">
                             <button type="button" class="calendar__reset" disabled>초기화</button>

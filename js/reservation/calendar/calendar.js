@@ -1,4 +1,5 @@
-import { renderCalendar } from './render.js';
+import { renderCalendar, renderSelection, renderPreview } from './render.js';
+import { selectDate, getPreviewRange } from './selection.js';
 import { addMonths, getMonthStart } from './dates.js';
 import { getToday } from '../utils.js';
 
@@ -10,6 +11,10 @@ export function initCalendar(root, state, { open, cancel }) {
     const header = document.querySelector('.header');
     const desktop = window.matchMedia('(width > 1024px)');
     const mobile = window.matchMedia('(width < 768px)');
+    const months = calendar.querySelector('[data-months]');
+    const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+    let draft;
+    let hoverDate = null;
     let visibleMonth;
 
     // 태블릿이거나 헤더와 예약 바 사이에 달력과 여백이 들어가지 않으면 모달로 연다.
@@ -24,7 +29,8 @@ export function initCalendar(root, state, { open, cancel }) {
         const currentMonth = getMonthStart(getToday());
         if (visibleMonth < currentMonth) visibleMonth = currentMonth;
         const count = desktop.matches ? 2 : 1;
-        renderCalendar(calendar, state.current, count, visibleMonth);
+        hoverDate = null;
+        renderCalendar(calendar, draft, count, visibleMonth);
         const moveFocus = document.activeElement === prev && visibleMonth === currentMonth;
         prev.disabled = visibleMonth === currentMonth;
         if (moveFocus) next.focus();
@@ -42,12 +48,36 @@ export function initCalendar(root, state, { open, cancel }) {
             return;
         }
         visibleMonth = getMonthStart(state.current.checkIn);
-        refresh();
         const modal = needsModal();
         // 닫힘 전환이 끝날 때까지 모달의 중앙 위치를 유지한다.
         calendar.classList.toggle('is-modal', modal);
-        open(trigger, calendar, modal);
+        draft = open(trigger, calendar, modal);
+        refresh();
     });
+
+    // 월 이동으로 날짜 버튼이 교체되어도 상위 요소의 이벤트는 유지된다.
+    months.addEventListener('click', event => {
+        const button = event.target.closest('button[data-date]:enabled');
+        if (!button || !calendar.open) return;
+        Object.assign(draft, selectDate(draft, button.dataset.date));
+        hoverDate = null;
+        renderSelection(calendar, draft);
+    });
+
+    // 포인터가 빈칸이나 달력 밖으로 이동하면 예상 범위만 지운다.
+    function preview(date) {
+        const range = getPreviewRange(draft, date);
+        const end = range?.checkOut ?? null;
+        if (hoverDate === end) return;
+        hoverDate = end;
+        renderPreview(months, range);
+    }
+
+    months.addEventListener('pointerover', event => {
+        if (!calendar.open || event.pointerType !== 'mouse' || !canHover.matches) return;
+        preview(event.target.closest('button[data-date]:enabled')?.dataset.date);
+    });
+    months.addEventListener('pointerleave', () => preview(null));
     prev.addEventListener('click', () => changeMonth(-1));
     next.addEventListener('click', () => changeMonth(1));
     calendar.querySelector('.calendar__close').addEventListener('click', () => cancel());

@@ -119,7 +119,7 @@
     --highlight: transparent;
 }
 
-.calendar__day:is(.is-check-in, .is-in-range, .is-check-out)::before {
+.calendar__day:is(.is-check-in, .is-in-range, .is-check-out, .is-preview, .is-preview-end)::before {
     content: "";
     position: absolute;
     inset-inline: 0;
@@ -128,7 +128,11 @@
 }
 
 .calendar__day.is-check-in::before { left: 50%; }
-.calendar__day.is-check-out::before { right: 50%; }
+.calendar__day:is(.is-check-out, .is-preview-end)::before { right: 50%; }
+.calendar__day.is-single:not(.is-preview-start)::before { content: none; }
+.calendar__day:is(.is-preview-start, .is-preview, .is-preview-end)::before {
+    background: var(--color-mist);
+}
 .calendar__day.is-in-range { color: var(--color-navy); }
 .calendar__day.is-past { color: #aabac3; }
 
@@ -146,9 +150,15 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .calendar__day:enabled:hover span {
+    .calendar__day:enabled:hover:not(.is-check-in, .is-check-out, .is-preview-end) span {
         background: var(--color-mist);
     }
+}
+
+.calendar__day.is-preview-end span {
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-ocean);
+    color: var(--color-navy);
 }
 
 .calendar__day:is(.is-check-in, .is-check-out) span {
@@ -174,8 +184,15 @@
 }
 
 .calendar__summary {
-    gap: 32px;
+    gap: 4px 32px;
+    flex-wrap: wrap;
+    min-height: 30px;
     white-space: pre-wrap;
+}
+
+.calendar__hint {
+    font-size: 0.8125rem;
+    color: var(--color-ocean);
 }
 
 .calendar__summary [data-calendar-range] {
@@ -304,6 +321,8 @@ html:has(.reservation-calendar:modal) {
         gap: 14px;
         padding-top: 15px;
     }
+
+    .calendar__summary { column-gap: 20px; }
 
     .calendar__actions {
         display: grid;
