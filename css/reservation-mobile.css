@@ -159,8 +159,12 @@
         padding: 12px 20px calc(32px + env(safe-area-inset-bottom));
     }
 
-    .reservation-sheet:has(.sheet-calendar:not([hidden])) > :not(.sheet-calendar) {
-        display: none;
+    .reservation-sheet.is-switching {
+        overflow: hidden;
+    }
+
+    .reservation-sheet.is-switching button:not(.reservation-sheet__close, .calendar__close) {
+        pointer-events: none;
     }
 
     .sheet-calendar {

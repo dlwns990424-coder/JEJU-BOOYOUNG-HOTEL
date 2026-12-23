@@ -1,4 +1,5 @@
 import { renderCalendar } from './calendar/render.js';
+import { calculateNights, formatDate } from './utils.js';
 
 export function initMobileReservation(root, cancel, state) {
     const mobile = matchMedia('(width < 768px)');
@@ -7,10 +8,66 @@ export function initMobileReservation(root, cancel, state) {
     const closeButton = sheet.querySelector('.reservation-sheet__close');
     const propertyList = sheet.querySelector('#sheet-property-list');
     const calendar = sheet.querySelector('.sheet-calendar');
+    const main = sheet.querySelector('.reservation-sheet__main');
+    const dates = main.querySelector('.reservation-sheet__dates');
+    const back = calendar.querySelector('.sheet-calendar__back');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let transition = null;
 
     // 모바일 예약 시트를 열 때 확정된 체크인 날짜가 속한 한 달만 그린다.
     function renderMobileCalendar() {
+        const { checkIn, checkOut } = state.current;
+        dates.querySelector('[data-start]').textContent = formatDate(checkIn);
+        dates.querySelector('[data-end]').textContent = formatDate(checkOut);
+        dates.querySelector('.reservation-sheet__nights').textContent =
+            `${calculateNights(checkIn, checkOut)}박`;
         renderCalendar(calendar, state.current, 1);
+    }
+
+    // 같은 대화상자에서 현재 화면과 접근성 제목을 함께 교체한다.
+    function showView(view) {
+        main.hidden = view !== main;
+        calendar.hidden = view !== calendar;
+        sheet.setAttribute('aria-labelledby', view.querySelector('h3').id);
+        sheet.scrollTop = 0;
+    }
+
+    // 전체 닫기나 태블릿 전환 뒤에 이전 애니메이션이 포커스를 옮기지 않도록 한다.
+    function stopTransition() {
+        transition?.forEach(animation => animation.cancel());
+        transition = null;
+        sheet.classList.remove('is-switching');
+    }
+
+    // 시트의 실제 높이를 전환 전후에 측정한다. 애니메이션이 끝나면 CSS가 높이를 결정한다.
+    async function switchView(next, focusTarget) {
+        if (!sheet.open || transition || !next.hidden || sheet.classList.contains('is-closing')) return;
+        if (!propertyList.hidden) cancel(false);
+        const current = main.hidden ? calendar : main;
+        const from = sheet.offsetHeight;
+        const animations = [];
+        transition = animations;
+        const animate = !reducedMotion.matches;
+        if (animate) {
+            sheet.classList.add('is-switching');
+            const fade = current.animate({ opacity: [1, 0] }, { duration: 150, easing: 'ease' });
+            animations.push(fade);
+            await Promise.allSettled([fade.finished]);
+            if (transition !== animations) return;
+        }
+
+        showView(next);
+        if (animate) {
+            const to = sheet.offsetHeight;
+            animations.push(
+                sheet.animate({ height: [from + 'px', to + 'px'] }, { duration: 300, easing: 'ease' }),
+                next.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease' })
+            );
+            await Promise.allSettled(animations.map(animation => animation.finished));
+            if (transition !== animations) return;
+        }
+        stopTransition();
+        focusTarget.focus({ preventScroll: true });
     }
 
     // 다시 열 때는 이전에 스크롤한 위치와 관계없이 제목부터 보여 준다.
@@ -23,8 +80,10 @@ export function initMobileReservation(root, cancel, state) {
 
     // 태블릿으로 전환하면 숨겨진 모바일 버튼으로 포커스를 보내지 않는다.
     function finishClose() {
+        stopTransition();
         if (!propertyList.hidden) cancel(false);
         sheet.close();
+        showView(main);
         sheet.classList.remove('is-closing');
         if (mobile.matches) trigger.focus({ preventScroll: true });
     }
@@ -32,6 +91,7 @@ export function initMobileReservation(root, cancel, state) {
     // 퇴장 중에도 모달과 스크롤 잠금을 유지한다. 모션 감소 설정에서는 즉시 닫힌다.
     async function closeSheet() {
         if (!sheet.open || sheet.classList.contains('is-closing')) return;
+        stopTransition();
         sheet.classList.add('is-closing');
         const transitions = sheet.getAnimations().map(animation => animation.finished);
         await Promise.allSettled(transitions);
@@ -39,11 +99,16 @@ export function initMobileReservation(root, cancel, state) {
     }
 
     trigger.addEventListener('click', openSheet);
+    dates.disabled = false;
+    dates.addEventListener('click', () => switchView(calendar, back));
+    back.addEventListener('click', () => switchView(main, dates));
+    calendar.querySelector('.calendar__close').addEventListener('click', closeSheet);
     closeButton.addEventListener('click', closeSheet);
     sheet.addEventListener('cancel', event => {
         event.preventDefault();
         // 기기의 뒤로 가기 등으로 취소하면 펼친 목록부터 닫는다.
         if (!propertyList.hidden) return cancel();
+        if (!calendar.hidden) return switchView(main, dates);
         closeSheet();
     });
 
