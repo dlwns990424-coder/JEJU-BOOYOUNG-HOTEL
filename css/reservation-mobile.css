@@ -168,6 +168,7 @@
     }
 
     .sheet-calendar {
+        container: stay / inline-size;
         --date-size: max(36px, 1.75rem);
         --range-color: #dceef4;
         font-size: 1rem;
@@ -184,7 +185,11 @@
     .sheet-calendar__header h3 {
         margin-left: 8px;
         font-size: 1.25rem;
+        text-align: center;
+        text-wrap: balance;
     }
+
+    .sheet-calendar__header button { flex: none; }
 
     .sheet-calendar__back {
         display: grid;
@@ -222,7 +227,15 @@
         color: var(--color-description);
     }
 
+    /* 날짜 원과 기간 배경을 한 칸 안에 맞추고 포커스 테두리 여백을 남긴다. */
+    .sheet-calendar .calendar__days {
+        container-type: inline-size;
+    }
+
     .sheet-calendar .calendar__day {
+        --date-size: min(max(36px, 1.75rem), 100cqi / 7 - 5px);
+        font-size: min(1rem, 9.5cqi);
+        scroll-margin-block: 6px;
         touch-action: manipulation;
     }
 
@@ -243,6 +256,37 @@
     .sheet-calendar .calendar__actions button {
         min-height: 56px;
         padding-inline: 8px;
+    }
+
+    /* 글자가 커져 세 열이 좁아지면 숙박 일수를 두 날짜 아래로 옮긴다. */
+    @container stay (width < 16em) {
+        .sheet-calendar__summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            padding-inline: 0;
+            text-align: center;
+        }
+
+        .sheet-calendar__summary > div:last-child {
+            grid-column: 2;
+            justify-self: stretch;
+        }
+
+        .sheet-calendar .calendar__nights {
+            order: 1;
+            grid-column: 1 / -1;
+            justify-self: center;
+            transform: none;
+        }
+
+        .sheet-calendar .calendar__month h4 {
+            padding-inline: 44px;
+            min-height: 44px;
+        }
+
+        .sheet-calendar .calendar__actions {
+            grid-template-columns: 1fr 1fr;
+        }
     }
 }
 

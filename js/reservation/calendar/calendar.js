@@ -1,7 +1,8 @@
 import { renderCalendar, renderSelection, renderPreview } from './render.js';
 import { selectDate, getPreviewRange } from './selection.js';
 import { addMonths, getMonthStart } from './dates.js';
-import { addDays, getToday } from '../utils.js';
+import { getToday } from '../utils.js';
+import { initDayFocus } from './focus.js';
 
 export function initCalendar(root, state, { open, apply, cancel }) {
     const calendar = root.querySelector('[data-calendar]');
@@ -25,23 +26,7 @@ export function initCalendar(root, state, { open, apply, cancel }) {
         return space < calendar.scrollHeight + 16;
     }
 
-    // 선택값과 별개로 날짜 한 개만 Tab 순서에 둔다.
-    function setTabStop(button) {
-        const previous = months.querySelector('[tabindex="0"]');
-        if (previous) previous.tabIndex = -1;
-        if (button) button.tabIndex = 0;
-    }
-
-    function findDay(date) {
-        return months.querySelector(`[data-date="${date}"]:enabled`);
-    }
-
-    function focusDay(button) {
-        if (!button) return;
-        setTabStop(button);
-        button.focus({ preventScroll: true });
-        button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+    const { setTabStop, findDay, focusDay } = initDayFocus(months, changeMonth, () => preview(null));
 
     // 첫 달이 한국 기준 현재 월보다 앞서지 않도록 한다.
     function refresh(preferredDate = draft.checkIn) {
@@ -105,22 +90,6 @@ export function initCalendar(root, state, { open, apply, cancel }) {
         Object.assign(draft, selectDate(draft, button.dataset.date));
         hoverDate = null;
         renderSelection(calendar, draft);
-    });
-
-    // 방향키로 하루 또는 일주일씩 탐색한다. 화면 밖의 날짜로 넘어갈 때만 월을 바꾼다.
-    const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-    months.addEventListener('keydown', event => {
-        const date = event.target.dataset.date;
-        if (!date || !Object.hasOwn(steps, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
-        event.preventDefault();
-        preview(null);
-        const target = addDays(date, steps[event.key]);
-        if (target < getToday()) return;
-        if (!findDay(target)) {
-            visibleMonth = addMonths(visibleMonth, steps[event.key] < 0 ? -1 : 1);
-            refresh(target);
-        }
-        focusDay(findDay(target));
     });
 
     // 포인터가 빈칸이나 달력 밖으로 이동하면 예상 범위만 지운다.
