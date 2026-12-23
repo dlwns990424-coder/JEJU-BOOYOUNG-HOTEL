@@ -1,6 +1,7 @@
 /* 모바일 객실 예약 시트 */
 @media (width < 768px) {
     .reservation-sheet {
+        --sheet-gutter: clamp(16px, 8vw - 7.2px, 24px);
         position: fixed;
         inset: auto 0 0;
         width: 100%;
@@ -8,7 +9,7 @@
         max-height: calc(100vh - 16px);
         max-height: calc(100dvh - 16px);
         margin: 0;
-        padding: 12px clamp(16px, 8vw - 7.2px, 24px) calc(52px + env(safe-area-inset-bottom));
+        padding: 12px var(--sheet-gutter) calc(52px + env(safe-area-inset-bottom));
         overflow-y: auto;
         overscroll-behavior: contain;
         border: 0;
@@ -163,7 +164,7 @@
         overflow: hidden;
     }
 
-    .reservation-sheet.is-switching button:not(.reservation-sheet__close, .calendar__close) {
+    .reservation-sheet.is-switching button:not(.reservation-sheet__close, .sheet-detail__close) {
         pointer-events: none;
     }
 
@@ -175,31 +176,78 @@
         line-height: 1.5;
     }
 
-    .sheet-calendar__header {
+    .sheet-detail__header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin: -3px -4px 0 -12px;
     }
 
-    .sheet-calendar__header h3 {
+    .sheet-detail__header h3 {
         margin-left: 8px;
         font-size: 1.25rem;
         text-align: center;
         text-wrap: balance;
     }
 
-    .sheet-calendar__header button { flex: none; }
+    .sheet-detail__header button { flex: none; }
 
-    .sheet-calendar__back {
+    .sheet-detail__back,
+    .sheet-detail__close {
         display: grid;
         place-items: center;
         width: 44px;
         height: 44px;
     }
 
-    .sheet-calendar__back img { transform: rotate(90deg); }
-    .sheet-calendar .calendar__close { margin: 0; }
+    .sheet-detail__back img { transform: rotate(90deg); }
+    .sheet-detail__close {
+        font-size: min(1.75rem, 40px);
+        line-height: 1;
+        font-weight: 400;
+    }
+
+    /* 객실 및 인원은 공통 수량 버튼을 유지하고 모바일 행 간격만 넓힌다. */
+    .reservation-sheet:has(.sheet-guests:not([hidden])) {
+        padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .sheet-guests {
+        line-height: 1.5;
+    }
+
+    .sheet-guests .sheet-detail__header {
+        margin: -3px -8px 20px calc(8px - var(--sheet-gutter));
+    }
+
+    .sheet-guests .guest-panel__row {
+        min-height: 72px;
+    }
+
+    .sheet-guests .guest-panel__row button {
+        touch-action: manipulation;
+    }
+
+    .sheet-guests .guest-panel__row button span {
+        border-color: #7893a1;
+        font-size: min(1.375rem, 30px);
+        line-height: 1;
+    }
+
+    .sheet-guests .guest-panel__row [aria-disabled="true"] span {
+        border-color: var(--color-track);
+        color: #aabac3;
+    }
+
+    .sheet-guests .guest-panel__actions {
+        grid-template-columns: max(99px, 4rem) 1fr;
+        margin-top: 34px;
+        min-height: 56px;
+    }
+
+    .sheet-guests .guest-panel__reset {
+        color: var(--color-navy);
+    }
 
     .sheet-calendar__summary {
         display: grid;

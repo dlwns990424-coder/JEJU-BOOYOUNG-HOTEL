@@ -14,7 +14,9 @@ function render(root, values) {
     root.querySelector('[data-check-in]').textContent = formatDate(checkIn);
     root.querySelector('[data-check-out]').textContent = formatDate(checkOut);
     root.querySelector('[data-nights]').textContent = `${calculateNights(checkIn, checkOut)}박`;
-    root.querySelector('[data-guests]').textContent = `객실 ${rooms} · 성인 ${adults} · 아동 ${children}`;
+    for (const label of root.querySelectorAll('[data-guests]')) {
+        label.textContent = `객실 ${rooms} · 성인 ${adults} · 아동 ${children}`;
+    }
 }
 
 export function initReservation(root) {

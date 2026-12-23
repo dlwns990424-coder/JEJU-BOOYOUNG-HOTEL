@@ -4,11 +4,9 @@ const fields = [
     { key: 'children', label: '아동', min: 0 },
 ];
 
-export function initGuests(root, defaults, { open, apply, cancel }) {
-    const trigger = root.querySelector('.reservation__guests');
-    const panel = root.querySelector('#guest-panel');
+// PC와 모바일에서 같은 수량 버튼을 쓰되, 열 때 전달받은 임시값만 수정한다.
+export function initGuestCounters(panel, defaults) {
     const rows = panel.querySelector('.guest-panel__rows');
-    const mobile = matchMedia('(width < 768px)');
     let draft;
 
     // 버튼은 한 번만 만들고 수량과 최소값 상태만 바꿔 키보드 포커스를 유지한다.
@@ -37,6 +35,22 @@ export function initGuests(root, defaults, { open, apply, cancel }) {
         return (values) => update(values[key]);
     });
 
+    panel.querySelector('.guest-panel__reset').addEventListener('click', () => {
+        counters.forEach(render => render(defaults));
+    });
+
+    return function begin(values) {
+        draft = values;
+        counters.forEach(render => render(draft));
+    };
+}
+
+export function initGuests(root, defaults, { open, apply, cancel }) {
+    const trigger = root.querySelector('.reservation__guests');
+    const panel = root.querySelector('#guest-panel');
+    const mobile = matchMedia('(width < 768px)');
+    const begin = initGuestCounters(panel, defaults);
+
     // 예약 바 위에 공간이 부족하면 화면 중앙의 스크롤 가능한 대화상자로 연다.
     function needsModal() {
         const top = root.getBoundingClientRect().top;
@@ -46,13 +60,9 @@ export function initGuests(root, defaults, { open, apply, cancel }) {
 
     trigger.addEventListener('click', () => {
         if (panel.open) return cancel();
-        draft = open(trigger, panel, needsModal());
-        counters.forEach(render => render(draft));
+        begin(open(trigger, panel, needsModal()));
     });
 
-    panel.querySelector('.guest-panel__reset').addEventListener('click', () => {
-        counters.forEach(render => render(defaults));
-    });
     panel.querySelector('.guest-panel__apply').addEventListener('click', apply);
     panel.querySelector('.guest-panel__close').addEventListener('click', () => cancel());
     panel.addEventListener('cancel', event => {

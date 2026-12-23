@@ -1,4 +1,5 @@
 import { initMobileCalendar } from './calendar/mobile-calendar.js';
+import { initGuestCounters } from './guests.js';
 import { calculateNights, formatDate } from './utils.js';
 
 export function initMobileReservation(root, state, { apply, cancel }) {
@@ -8,22 +9,24 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     const closeButton = sheet.querySelector('.reservation-sheet__close');
     const propertyList = sheet.querySelector('#sheet-property-list');
     const calendar = sheet.querySelector('.sheet-calendar');
-    const mobileCalendar = initMobileCalendar(calendar, applyDates);
+    const guests = sheet.querySelector('.sheet-guests');
+    const beginGuests = initGuestCounters(guests, state.current);
     const main = sheet.querySelector('.reservation-sheet__main');
     const dates = main.querySelector('.reservation-sheet__dates');
-    const back = calendar.querySelector('.sheet-calendar__back');
+    const guestTrigger = main.querySelector('.reservation-sheet__guests');
+    const mobileCalendar = initMobileCalendar(calendar, values => applyChanges(values, dates));
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let transition = null;
+    let guestDraft;
+    let current = main;
 
-    // 적용을 눌렀을 때만 기존 예약 정보에서 날짜 두 개를 바꾼다.
-    function applyDates({ checkIn, checkOut }) {
+    // 적용할 때 현재 화면에서 편집한 항목만 예약 요약에 반영한다.
+    function applyChanges(changes, trigger) {
         if (transition || sheet.classList.contains('is-closing')) return;
-        const values = state.begin();
-        values.checkIn = checkIn;
-        values.checkOut = checkOut;
+        Object.assign(state.begin(), changes);
         apply();
         renderStaySummary();
-        switchView(main, dates);
+        switchView(main, trigger);
     }
 
     // 기본 예약 화면에는 달력에서 편집 중인 날짜 대신 확정된 일정만 표시한다.
@@ -38,8 +41,15 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     // 같은 대화상자에서 현재 화면과 접근성 제목을 함께 교체한다.
     function showView(view) {
         if (view === calendar) mobileCalendar.begin(state.current);
-        main.hidden = view !== main;
-        calendar.hidden = view !== calendar;
+        if (view === guests) {
+            // 뒤로가거나 닫은 뒤 다시 열면 마지막으로 적용한 수량부터 시작한다.
+            const { rooms, adults, children } = state.current;
+            guestDraft = { rooms, adults, children };
+            beginGuests(guestDraft);
+        }
+        current.hidden = true;
+        current = view;
+        current.hidden = false;
         sheet.setAttribute('aria-labelledby', view.querySelector('h3').id);
         sheet.scrollTop = 0;
     }
@@ -55,7 +65,6 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     async function switchView(next, focusTarget) {
         if (!sheet.open || transition || !next.hidden || sheet.classList.contains('is-closing')) return;
         if (!propertyList.hidden) cancel(false);
-        const current = main.hidden ? calendar : main;
         const from = sheet.offsetHeight;
         const animations = [];
         transition = animations;
@@ -80,6 +89,7 @@ export function initMobileReservation(root, state, { apply, cancel }) {
         }
         stopTransition();
         focusTarget.focus({ preventScroll: true });
+        if (next === main) focusTarget.scrollIntoView({ block: 'nearest' });
     }
 
     // 다시 열 때는 이전에 스크롤한 위치와 관계없이 제목부터 보여 준다.
@@ -111,16 +121,23 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     }
 
     trigger.addEventListener('click', openSheet);
-    dates.disabled = false;
-    dates.addEventListener('click', () => switchView(calendar, back));
-    back.addEventListener('click', () => switchView(main, dates));
-    calendar.querySelector('.calendar__close').addEventListener('click', closeSheet);
+    // 달력과 인원 화면은 같은 전환 효과와 뒤로가기 동작을 사용한다.
+    for (const [button, view] of [[dates, calendar], [guestTrigger, guests]]) {
+        const back = view.querySelector('.sheet-detail__back');
+        button.disabled = false;
+        button.addEventListener('click', () => switchView(view, back));
+        back.addEventListener('click', () => switchView(main, button));
+        view.querySelector('.sheet-detail__close').addEventListener('click', closeSheet);
+    }
+    guests.querySelector('.guest-panel__apply').addEventListener('click', () => {
+        applyChanges(guestDraft, guestTrigger);
+    });
     closeButton.addEventListener('click', closeSheet);
     sheet.addEventListener('cancel', event => {
         event.preventDefault();
         // 기기의 뒤로 가기 등으로 취소하면 펼친 목록부터 닫는다.
         if (!propertyList.hidden) return cancel();
-        if (!calendar.hidden) return switchView(main, dates);
+        if (current !== main) return switchView(main, current === guests ? guestTrigger : dates);
         closeSheet();
     });
 
