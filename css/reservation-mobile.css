@@ -218,6 +218,18 @@
         text-align: center;
     }
 
+    .sheet-calendar__summary:has(.calendar__hint:not([hidden])) [data-calendar-end] {
+        color: var(--color-description);
+    }
+
+    .sheet-calendar .calendar__day {
+        touch-action: manipulation;
+    }
+
+    .sheet-calendar .calendar__day:enabled:active:not(.is-check-in, .is-check-out) span {
+        background: var(--color-mist);
+    }
+
     .sheet-calendar .calendar__nights {
         transform: translateY(2px);
     }

@@ -1,4 +1,4 @@
-import { renderCalendar } from './calendar/render.js';
+import { initMobileCalendar } from './calendar/mobile-calendar.js';
 import { calculateNights, formatDate } from './utils.js';
 
 export function initMobileReservation(root, cancel, state) {
@@ -8,24 +8,25 @@ export function initMobileReservation(root, cancel, state) {
     const closeButton = sheet.querySelector('.reservation-sheet__close');
     const propertyList = sheet.querySelector('#sheet-property-list');
     const calendar = sheet.querySelector('.sheet-calendar');
+    const mobileCalendar = initMobileCalendar(calendar);
     const main = sheet.querySelector('.reservation-sheet__main');
     const dates = main.querySelector('.reservation-sheet__dates');
     const back = calendar.querySelector('.sheet-calendar__back');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let transition = null;
 
-    // 모바일 예약 시트를 열 때 확정된 체크인 날짜가 속한 한 달만 그린다.
-    function renderMobileCalendar() {
+    // 기본 예약 화면에는 달력에서 편집 중인 날짜 대신 확정된 일정만 표시한다.
+    function renderStaySummary() {
         const { checkIn, checkOut } = state.current;
         dates.querySelector('[data-start]').textContent = formatDate(checkIn);
         dates.querySelector('[data-end]').textContent = formatDate(checkOut);
         dates.querySelector('.reservation-sheet__nights').textContent =
             `${calculateNights(checkIn, checkOut)}박`;
-        renderCalendar(calendar, state.current, 1);
     }
 
     // 같은 대화상자에서 현재 화면과 접근성 제목을 함께 교체한다.
     function showView(view) {
+        if (view === calendar) mobileCalendar.begin(state.current);
         main.hidden = view !== main;
         calendar.hidden = view !== calendar;
         sheet.setAttribute('aria-labelledby', view.querySelector('h3').id);
@@ -73,7 +74,7 @@ export function initMobileReservation(root, cancel, state) {
     // 다시 열 때는 이전에 스크롤한 위치와 관계없이 제목부터 보여 준다.
     function openSheet() {
         if (!mobile.matches || sheet.open) return;
-        renderMobileCalendar();
+        renderStaySummary();
         sheet.showModal();
         sheet.scrollTop = 0;
     }
