@@ -22,6 +22,59 @@ function initScrollHeader(header) {
     window.addEventListener('pageshow', scheduleSync);
 }
 
+function initLanguage(header, closeGnb) {
+    const group = header.querySelector('.header__language');
+    const trigger = group.querySelector('.header__icon');
+    const list = group.querySelector('.header__languages');
+    const options = list.querySelectorAll('button');
+
+    // 외부를 누르거나 Tab으로 이동할 때는 새로 선택한 요소의 포커스를 유지한다.
+    function closeLanguage(restoreFocus = false) {
+        if (list.hidden) return;
+        list.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        header.classList.remove('is-language-open');
+        if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+
+    trigger.addEventListener('click', () => {
+        if (!list.hidden) return closeLanguage();
+        closeGnb();
+        header.classList.add('is-language-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        list.hidden = false;
+        list.scrollTop = 0;
+    });
+
+    // 번역이나 저장 없이 현재 페이지의 체크 표시와 버튼의 접근 가능한 이름만 갱신한다.
+    list.addEventListener('click', event => {
+        const selected = event.target.closest('button');
+        if (!selected) return;
+        for (const option of options) {
+            option.setAttribute('aria-pressed', String(option === selected));
+        }
+        trigger.setAttribute('aria-label', `언어 선택, 현재 ${selected.textContent}`);
+        closeLanguage(true);
+    });
+
+    function dismissOutside(event) {
+        if (!group.contains(event.target)) closeLanguage();
+    }
+
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('keydown', event => {
+        if (list.hidden || event.key !== 'Escape') return;
+        event.preventDefault();
+        closeLanguage(true);
+    });
+    matchMedia('(width < 768px)').addEventListener('change', event => {
+        if (event.matches) closeLanguage();
+    });
+    trigger.disabled = false;
+    return closeLanguage;
+}
+
 export function initHeader(header) {
     initScrollHeader(header);
     const nav = header.querySelector('.gnb');
@@ -30,6 +83,7 @@ export function initHeader(header) {
     const desktop = matchMedia('(width > 1024px)');
     let closeTimer;
     let active;
+    const closeLanguage = initLanguage(header, closeGnb);
 
     // 다른 열로 이동할 때 패널을 다시 열지 않고 강조할 버튼만 바꾼다.
     function setActiveItem(trigger) {
@@ -47,6 +101,7 @@ export function initHeader(header) {
     function openGnb(trigger) {
         clearTimeout(closeTimer);
         if (!desktop.matches) return;
+        closeLanguage();
         setActiveItem(trigger);
         if (!panel.hidden) return;
         panel.hidden = false;

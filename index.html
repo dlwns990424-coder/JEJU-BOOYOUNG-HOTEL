@@ -100,14 +100,21 @@
             <ul class="header__utility">
                 <li lang="en">LOGIN</li>
                 <li lang="en">JOIN</li>
-                <li>
-                    <button class="header__icon" type="button" aria-label="언어 선택" disabled>
+                <li class="header__language">
+                    <button class="header__icon" type="button" aria-label="언어 선택, 현재 한국어"
+                        aria-expanded="false" aria-controls="header-languages" disabled>
                         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9"/>
                             <ellipse cx="12" cy="12" rx="4" ry="9"/>
                             <path d="M3 12h18"/>
                         </svg>
                     </button>
+                    <ul class="header__languages" id="header-languages" aria-label="언어" hidden>
+                        <li><button type="button" lang="ko" aria-pressed="true">한국어</button></li>
+                        <li><button type="button" lang="en" aria-pressed="false">English</button></li>
+                        <li><button type="button" lang="zh" aria-pressed="false">中文</button></li>
+                        <li><button type="button" lang="ja" aria-pressed="false">日本語</button></li>
+                    </ul>
                 </li>
                 <li class="header__reservation">
                     <button class="header__icon" type="button" aria-label="객실 예약" disabled>

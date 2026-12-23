@@ -83,7 +83,8 @@ html {
     pointer-events: none;
 }
 
-.header.is-scrolled {
+.header.is-scrolled,
+.header.is-language-open {
     --header-light: 1;
     color: var(--color-ocean);
 }
@@ -93,7 +94,8 @@ html {
 }
 
 @media (width > 1024px) {
-    .header:is(:focus-within, .is-gnb-open) {
+    /* 클릭 후 지구본에 남은 포커스는 투명 헤더 복귀를 막지 않는다. */
+    .header:is(:has(:focus-visible), .is-gnb-open) {
         --header-light: 1;
         color: var(--color-ocean);
     }
@@ -117,7 +119,7 @@ html {
         transition: height 280ms var(--header-curve);
     }
 
-    .header:is(:hover, :focus-within, .is-scrolled)::after {
+    .header:is(:hover, :has(:focus-visible), .is-scrolled, .is-language-open)::after {
         transition-duration: 220ms;
     }
 
@@ -136,6 +138,53 @@ html {
     gap: 8px clamp(10px, 5vw - 42px, 20px);
 }
 
+.header__language {
+    position: relative;
+}
+
+.header__languages {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+    width: max(140px, 9rem);
+    max-height: calc(100dvh - var(--header-height, 80px) - 8px);
+    overflow-y: auto;
+    padding-block: 8px;
+    list-style: none;
+    background: var(--color-white);
+    border: 1px solid #e1e9ec;
+    box-shadow: 0 6px 18px rgb(23 59 80 / 10%);
+    color: #555f66;
+    font-weight: 400;
+}
+
+.header__languages button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 16px;
+}
+
+.header__languages button[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--color-navy);
+}
+
+.header__languages button[aria-pressed="true"]::after {
+    content: "";
+    width: 7px;
+    height: 12px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.header__languages button:focus-visible {
+    outline-offset: -3px;
+}
+
 .header__icon {
     display: grid;
     place-items: center;
@@ -148,6 +197,27 @@ html {
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.header__icon[aria-expanded="true"] {
+    color: var(--color-navy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .header__icon:hover {
+        color: var(--color-navy);
+    }
+
+    .header__languages button[aria-pressed="false"]:hover {
+        color: var(--color-ocean);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .header__icon,
+    .header__languages button {
+        transition: color var(--transition-fast) var(--ease-default);
+    }
 }
 
 /* 메뉴 이름 길이에 관계없이 여섯 개의 중심축을 같은 간격으로 배치한다. */
