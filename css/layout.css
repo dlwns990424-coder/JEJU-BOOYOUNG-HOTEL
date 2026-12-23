@@ -1,5 +1,7 @@
 /* 메인 비주얼 위에 겹치는 투명 헤더 */
 .header {
+    --header-light: 0;
+    --header-duration: 250ms;
     container: header / inline-size;
     position: absolute;
     inset: 0 0 auto;
@@ -19,6 +21,7 @@
     z-index: -1;
     background: linear-gradient(rgb(0 0 0 / 12%) calc(100% - 80px), transparent);
     pointer-events: none;
+    opacity: calc(1 - var(--header-light));
 }
 
 .header__inner {
@@ -35,14 +38,51 @@
     width: clamp(142px, 24vw - 134px, 300px);
 }
 
-.header__logo a,
-.header__logo img:not([hidden]) {
-    display: block;
+/* 두 로고가 같은 칸을 사용하므로 전환 중에도 헤더 높이는 유지된다. */
+.header__logo a {
+    display: grid;
+}
+
+.header__logo img {
+    grid-area: 1 / 1;
     width: 100%;
 }
 
-.header__logo img[hidden] {
-    display: none;
+.header__logo-white {
+    opacity: calc(1 - var(--header-light));
+}
+
+.header__logo-color {
+    opacity: var(--header-light);
+}
+
+/* 터치 환경에서는 마우스 호버를 제외하고 키보드 포커스 진입만 처리한다. */
+@media (width > 1024px) and (hover: hover) and (pointer: fine) {
+    .header:hover {
+        --header-light: 1;
+        background-color: var(--color-white);
+        color: var(--color-ocean);
+    }
+}
+
+@media (width > 1024px) {
+    .header:focus-within {
+        --header-light: 1;
+        background-color: var(--color-white);
+        color: var(--color-ocean);
+    }
+}
+
+@media (width > 1024px) and (prefers-reduced-motion: no-preference) {
+    .header {
+        transition: background-color var(--header-duration) var(--ease-default),
+            color var(--transition-fast) var(--ease-default);
+    }
+
+    .header::before,
+    .header__logo img {
+        transition: opacity var(--header-duration) var(--ease-default);
+    }
 }
 
 .header__utility {
