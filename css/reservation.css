@@ -292,3 +292,134 @@
         padding: 8px 20px;
     }
 }
+
+/* 객실 및 인원 선택 */
+.guest-panel {
+    position: absolute;
+    inset: auto 16.666667% calc(100% + 12px) auto;
+    width: 360px;
+    margin: 0;
+    padding: 16px 28px 28px;
+    border: 0;
+    color: var(--color-navy);
+    background: var(--color-white);
+    box-shadow: 0 4px 20px rgb(23 59 80 / 12%);
+    font-size: 1rem;
+}
+
+.guest-panel:modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+}
+
+.guest-panel::backdrop {
+    background: rgb(23 59 80 / 40%);
+}
+
+.guest-panel h3 {
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 44px;
+}
+
+.guest-panel__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+}
+
+.guest-panel__row {
+    display: grid;
+    grid-template-columns: 1fr 44px 60px 44px;
+    align-items: center;
+    min-height: 64px;
+    border-bottom: 1px solid #d4dfe4;
+}
+
+.guest-panel__row output {
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.guest-panel__row button {
+    --highlight: transparent;
+    display: grid;
+    place-items: center;
+    height: 44px;
+}
+
+.guest-panel__row button span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-description);
+    border-radius: 50%;
+    font-size: 1.375rem;
+    font-weight: 400;
+}
+
+.guest-panel__row [aria-disabled="true"] {
+    cursor: default;
+}
+
+.guest-panel__row [aria-disabled="true"] span {
+    background: var(--color-mist);
+    border-color: var(--color-track);
+    color: var(--color-description);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .guest-panel__row button:not([aria-disabled="true"]):hover span {
+        background: var(--color-mist);
+        border-color: var(--color-ocean);
+    }
+}
+
+.guest-panel__row button:not([aria-disabled="true"]):active span,
+.guest-panel__apply {
+    --highlight: var(--color-ocean);
+    background: var(--color-navy);
+    color: var(--color-white);
+}
+
+.guest-panel__actions {
+    display: grid;
+    grid-template-columns: auto 120px;
+    justify-content: space-between;
+    margin-top: 20px;
+    min-height: 48px;
+}
+
+.guest-panel__reset {
+    color: var(--color-description);
+    min-width: 44px;
+}
+
+@media (max-width: 1024px) {
+    .guest-panel {
+        right: 0;
+        width: 340px;
+        padding: 16px 24px 24px;
+    }
+
+    .guest-panel__actions {
+        grid-template-columns: 85px 1fr;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .guest-panel__reset {
+        border: 1px solid var(--color-track);
+    }
+}

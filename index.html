@@ -103,7 +103,8 @@
                             <span class="visually-hidden">체크아웃</span><span data-check-out>내일</span>
                         </span>
                     </button>
-                    <button class="reservation__field reservation__guests" type="button" disabled>
+                    <button class="reservation__field reservation__guests" type="button"
+                        aria-haspopup="dialog" aria-controls="guest-panel" aria-expanded="false" disabled>
                         <span class="reservation__value">
                             <span class="reservation__label" lang="en">ROOMS &amp; GUESTS</span>
                             <span data-guests>객실 1 · 성인 2 · 아동 0</span>
@@ -142,6 +143,15 @@
                             <button type="button" class="calendar__reset" disabled>초기화</button>
                             <button type="button" class="calendar__apply" disabled>적용</button>
                         </div>
+                    </div>
+                </dialog>
+                <dialog class="guest-panel" id="guest-panel" aria-labelledby="guest-title">
+                    <h3 id="guest-title">객실 및 인원</h3>
+                    <button type="button" class="guest-panel__close" aria-label="객실 및 인원 닫기">×</button>
+                    <div class="guest-panel__rows"></div>
+                    <div class="guest-panel__actions">
+                        <button type="button" class="guest-panel__reset">초기화</button>
+                        <button type="button" class="guest-panel__apply">적용</button>
                     </div>
                 </dialog>
             </div>
