@@ -25,6 +25,8 @@ function render(root, values) {
 
 export function initReservation(root) {
     const state = createReservationState();
+    const mobile = matchMedia('(width < 768px)');
+    const mobileTrigger = root.querySelector('.reservation__mobile');
     let active = null;
     render(root, state.current);
 
@@ -36,7 +38,9 @@ export function initReservation(root) {
         if (panel instanceof HTMLDialogElement) panel.close();
         else panel.hidden = true;
         trigger.setAttribute('aria-expanded', 'false');
-        if (restoreFocus) trigger.focus();
+        // 화면이 좁아져 예약 바가 사라지면 모바일 예약 버튼으로 이어 준다.
+        if (mobile.matches && trigger.matches('.reservation__field')) mobileTrigger.focus();
+        else if (restoreFocus) trigger.focus();
     }
 
     // 실제 선택창이 연결될 때만 호출한다. 한 번에 한 조건만 편집한다.
@@ -57,7 +61,9 @@ export function initReservation(root) {
         return state.begin();
     }
 
-    function apply() {
+    function apply(event) {
+        // 달력과 인원 창이 닫힌 뒤 중복 전달된 버튼 클릭은 반영하지 않는다.
+        if (event && !active?.panel.contains(event.currentTarget)) return;
         render(root, state.apply());
         close();
     }

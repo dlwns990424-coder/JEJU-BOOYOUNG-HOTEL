@@ -59,7 +59,9 @@ export function initConfirmation(root, state) {
         if (!mobile.matches && !dialog.open) trigger.focus({ preventScroll: true });
     });
     mobile.addEventListener('change', () => {
-        if (mobile.matches && dialog.open) dialog.close();
+        if (!mobile.matches || !dialog.open) return;
+        dialog.close();
+        root.querySelector('.reservation__mobile').focus();
     });
     trigger.disabled = false;
     return { view, prepare, close };

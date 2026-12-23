@@ -198,7 +198,17 @@ export function initMobileReservation(root, state, { apply, cancel, confirmation
         startedOutside = false;
     });
     mobile.addEventListener('change', () => {
-        if (!mobile.matches && sheet.open) finishClose();
+        if (mobile.matches || !sheet.open) return;
+        // 시트를 초기화하기 전에 보고 있던 화면에 대응하는 예약 바 버튼을 찾는다.
+        const targets = new Map([
+            [main, '.reservation__property'],
+            [calendar, '.reservation__dates'],
+            [guests, '.reservation__guests'],
+            [confirmation.view, '.reservation__search'],
+        ]);
+        const target = root.querySelector(targets.get(current));
+        finishClose();
+        target.focus();
     });
     trigger.disabled = false;
 }
