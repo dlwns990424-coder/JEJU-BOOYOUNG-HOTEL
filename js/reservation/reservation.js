@@ -97,5 +97,6 @@ export function initReservation(root) {
     initCalendar(root, state, { open, apply, cancel });
     initGuests(root, state.current, { open, apply, cancel });
     const confirmation = initConfirmation(root, state);
-    initMobileReservation(root, state, { apply, cancel, confirmation });
+    const openSheet = initMobileReservation(root, state, { apply, cancel, confirmation });
+    return { root, openSheet, cancel };
 }

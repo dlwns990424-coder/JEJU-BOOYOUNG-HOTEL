@@ -75,7 +75,64 @@ function initLanguage(header, closeGnb) {
     return closeLanguage;
 }
 
-export function initHeader(header) {
+function initBooking(header, { root, openSheet, cancel }, closeMenus) {
+    const button = header.querySelector('.header__reservation button');
+    const property = root.querySelector('.reservation__property');
+    const mobile = matchMedia('(width < 768px)');
+
+    // 예약 바를 원래 위치로 돌려보낼 때 열린 선택창도 함께 정리한다.
+    function closeBooking(restoreFocus = false) {
+        if (!root.classList.contains('is-docked')) return;
+        cancel(false);
+        root.classList.remove('is-docked');
+        header.classList.remove('is-booking-open');
+        button.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) button.focus({ preventScroll: true });
+    }
+
+    function syncMode() {
+        closeBooking(root.contains(document.activeElement));
+        button.setAttribute('aria-controls', mobile.matches ? 'reservation-sheet' : root.id);
+        if (mobile.matches) {
+            button.removeAttribute('aria-expanded');
+            button.setAttribute('aria-haspopup', 'dialog');
+        } else {
+            button.removeAttribute('aria-haspopup');
+            button.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    // 메인 비주얼에서도 같은 예약 바를 헤더 아래로 옮겨 중복 노출을 막는다.
+    button.addEventListener('click', event => {
+        closeMenus();
+        if (mobile.matches) return openSheet(event);
+        if (root.classList.contains('is-docked')) return closeBooking(true);
+        root.classList.add('is-docked');
+        header.classList.add('is-booking-open');
+        button.setAttribute('aria-expanded', 'true');
+        root.scrollTop = 0;
+        // 키보드로 열었을 때만 첫 번째 항목으로 포커스를 이어 준다.
+        if (button.matches(':focus-visible')) property.focus({ preventScroll: true });
+    });
+
+    function dismissOutside(event) {
+        if (!button.contains(event.target) && !root.contains(event.target)) closeBooking();
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('keydown', event => {
+        // 선택창이 먼저 Escape를 처리한 경우 예약 바는 유지한다.
+        if (event.key === 'Escape' && !event.defaultPrevented && !root.querySelector('dialog[open]')) {
+            closeBooking(true);
+        }
+    });
+    mobile.addEventListener('change', syncMode);
+    syncMode();
+    button.disabled = false;
+    return closeBooking;
+}
+
+export function initHeader(header, booking) {
     initScrollHeader(header);
     const nav = header.querySelector('.gnb');
     const panel = nav.querySelector('.gnb__panel');
@@ -84,6 +141,10 @@ export function initHeader(header) {
     let closeTimer;
     let active;
     const closeLanguage = initLanguage(header, closeGnb);
+    const closeBooking = booking && initBooking(header, booking, () => {
+        closeGnb();
+        closeLanguage();
+    });
 
     // 다른 열로 이동할 때 패널을 다시 열지 않고 강조할 버튼만 바꾼다.
     function setActiveItem(trigger) {
@@ -101,6 +162,7 @@ export function initHeader(header) {
     function openGnb(trigger) {
         clearTimeout(closeTimer);
         if (!desktop.matches) return;
+        closeBooking?.(booking.root.contains(document.activeElement));
         closeLanguage();
         setActiveItem(trigger);
         if (!panel.hidden) return;

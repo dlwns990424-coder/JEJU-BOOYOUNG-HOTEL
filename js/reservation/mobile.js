@@ -5,6 +5,7 @@ import { calculateNights, formatDate } from './utils.js';
 export function initMobileReservation(root, state, { apply, cancel, confirmation }) {
     const mobile = matchMedia('(width < 768px)');
     const trigger = root.querySelector('.reservation__mobile');
+    let opener = trigger;
     const sheet = root.querySelector('#reservation-sheet');
     const closeButton = sheet.querySelector('.reservation-sheet__close');
     const propertyList = sheet.querySelector('#sheet-property-list');
@@ -97,8 +98,10 @@ export function initMobileReservation(root, state, { apply, cancel, confirmation
     }
 
     // 다시 열 때는 이전에 스크롤한 위치와 관계없이 제목부터 보여 준다.
-    function openSheet() {
+    // 헤더와 메인 버튼 중 시트를 연 버튼으로 포커스를 되돌린다.
+    function openSheet(event) {
         if (!mobile.matches || sheet.open) return;
+        opener = event.currentTarget;
         renderStaySummary();
         sheet.showModal();
         sheet.scrollTop = 0;
@@ -110,7 +113,7 @@ export function initMobileReservation(root, state, { apply, cancel, confirmation
         if (!propertyList.hidden) cancel(false);
         showView(main);
         sheet.classList.remove('is-closing');
-        if (mobile.matches) trigger.focus({ preventScroll: true });
+        if (mobile.matches) opener.focus({ preventScroll: true });
     }
 
     function finishClose() {
@@ -211,4 +214,5 @@ export function initMobileReservation(root, state, { apply, cancel, confirmation
         target.focus();
     });
     trigger.disabled = false;
+    return openSheet;
 }

@@ -1,5 +1,7 @@
 /* 페이지 내부 링크와 키보드 포커스가 고정 헤더에 가려지지 않게 한다. */
 html {
+    /* 모달이 배경 스크롤을 잠가도 본문과 고정 헤더의 너비를 유지한다. */
+    scrollbar-gutter: stable;
     scroll-padding-top: var(--header-height, 80px);
 }
 
@@ -84,7 +86,8 @@ html {
 }
 
 .header.is-scrolled,
-.header.is-language-open {
+.header.is-language-open,
+.header.is-booking-open {
     --header-light: 1;
     color: var(--color-ocean);
 }
