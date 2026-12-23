@@ -3,7 +3,7 @@ import { addMonths, getMonthStart } from './dates.js';
 import { renderCalendar, renderSelection } from './render.js';
 import { selectDate } from './selection.js';
 
-export function initMobileCalendar(calendar) {
+export function initMobileCalendar(calendar, onApply) {
     const prev = calendar.querySelector('.calendar__prev');
     const next = calendar.querySelector('.calendar__next');
     const months = calendar.querySelector('[data-months]');
@@ -27,6 +27,14 @@ export function initMobileCalendar(calendar) {
 
     prev.addEventListener('click', () => showMonth(addMonths(visibleMonth, -1)));
     next.addEventListener('click', () => showMonth(addMonths(visibleMonth, 1)));
+
+    // 현재 보고 있는 달은 유지하고 달력에서 선택한 날짜만 지운다.
+    calendar.querySelector('.calendar__reset').addEventListener('click', () => {
+        draft = { checkIn: null, checkOut: null };
+        renderSelection(calendar, draft);
+        months.querySelector('[data-date]:enabled')?.focus({ preventScroll: true });
+    });
+    calendar.querySelector('.calendar__apply').addEventListener('click', () => onApply(draft));
 
     // 월 이동으로 날짜 버튼이 교체되므로 상위 요소에서 날짜 선택을 처리한다.
     months.addEventListener('click', event => {

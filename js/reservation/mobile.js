@@ -1,19 +1,30 @@
 import { initMobileCalendar } from './calendar/mobile-calendar.js';
 import { calculateNights, formatDate } from './utils.js';
 
-export function initMobileReservation(root, cancel, state) {
+export function initMobileReservation(root, state, { apply, cancel }) {
     const mobile = matchMedia('(width < 768px)');
     const trigger = root.querySelector('.reservation__mobile');
     const sheet = root.querySelector('#reservation-sheet');
     const closeButton = sheet.querySelector('.reservation-sheet__close');
     const propertyList = sheet.querySelector('#sheet-property-list');
     const calendar = sheet.querySelector('.sheet-calendar');
-    const mobileCalendar = initMobileCalendar(calendar);
+    const mobileCalendar = initMobileCalendar(calendar, applyDates);
     const main = sheet.querySelector('.reservation-sheet__main');
     const dates = main.querySelector('.reservation-sheet__dates');
     const back = calendar.querySelector('.sheet-calendar__back');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let transition = null;
+
+    // 적용을 눌렀을 때만 기존 예약 정보에서 날짜 두 개를 바꾼다.
+    function applyDates({ checkIn, checkOut }) {
+        if (transition || sheet.classList.contains('is-closing')) return;
+        const values = state.begin();
+        values.checkIn = checkIn;
+        values.checkOut = checkOut;
+        apply();
+        renderStaySummary();
+        switchView(main, dates);
+    }
 
     // 기본 예약 화면에는 달력에서 편집 중인 날짜 대신 확정된 일정만 표시한다.
     function renderStaySummary() {
