@@ -1,0 +1,108 @@
+/* 모바일 객실 예약 시트 */
+@media (width < 768px) {
+    .reservation-sheet {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        margin: 0;
+        padding: 12px clamp(16px, 8vw - 7.2px, 24px) calc(52px + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 0;
+        border-radius: 16px 16px 0 0;
+        background: var(--color-white);
+        color: var(--color-navy);
+        font-weight: 500;
+        word-break: keep-all;
+    }
+
+    .reservation-sheet::backdrop {
+        background: rgb(0 0 0 / 40%);
+    }
+
+    .reservation-sheet::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 4px;
+        margin: 0 auto 13px;
+        border-radius: 2px;
+        background: var(--color-track);
+    }
+
+    .reservation-sheet__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 -8px 16px 0;
+    }
+
+    .reservation-sheet__heading h3 {
+        font-size: 1.375rem;
+        line-height: 1.875rem;
+    }
+
+    .reservation-sheet__heading button {
+        width: 44px;
+        height: 44px;
+        font-size: 1.75rem;
+        font-weight: 400;
+    }
+
+    .reservation-sheet__field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        min-height: 88px;
+        padding-block: 12px 23px;
+        border-bottom: 1px solid var(--color-track);
+        text-align: left;
+        font-size: 1.0625rem;
+        line-height: 1.5625rem;
+    }
+
+    .reservation-sheet__field img {
+        flex: none;
+        transform: translateY(6px);
+    }
+
+    .reservation-sheet__label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--color-description);
+        font-size: 0.8125rem;
+        line-height: 1.3125rem;
+    }
+
+    .reservation-sheet__dates {
+        display: grid;
+        grid-template-columns: 1.19fr auto 1fr 24px;
+        column-gap: 0;
+    }
+
+    .reservation-sheet__nights {
+        align-self: end;
+        min-width: 48px;
+        margin-right: clamp(10px, 40vw - 120px, 36px);
+        padding: 4px 8px;
+        transform: translateY(2px);
+        border-radius: 20px;
+        background: var(--color-mist);
+        text-align: center;
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+    }
+
+    .reservation-sheet__search {
+        width: 100%;
+        min-height: 56px;
+        margin-top: 39px;
+        background: var(--color-navy);
+        color: var(--color-white);
+    }
+}
