@@ -2,7 +2,7 @@ import { initMobileCalendar } from './calendar/mobile-calendar.js';
 import { initGuestCounters } from './guests.js';
 import { calculateNights, formatDate } from './utils.js';
 
-export function initMobileReservation(root, state, { apply, cancel }) {
+export function initMobileReservation(root, state, { apply, cancel, confirmation }) {
     const mobile = matchMedia('(width < 768px)');
     const trigger = root.querySelector('.reservation__mobile');
     const sheet = root.querySelector('#reservation-sheet');
@@ -14,6 +14,7 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     const main = sheet.querySelector('.reservation-sheet__main');
     const dates = main.querySelector('.reservation-sheet__dates');
     const guestTrigger = main.querySelector('.reservation-sheet__guests');
+    const search = main.querySelector('.reservation-sheet__search');
     const mobileCalendar = initMobileCalendar(calendar, values => applyChanges(values, dates));
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let transition = null;
@@ -66,7 +67,8 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     async function switchView(next, focusTarget) {
         if (!sheet.open || transition || !next.hidden || sheet.classList.contains('is-closing')) return;
         if (!propertyList.hidden) cancel(false);
-        if (next !== main) returnButton = next === guests ? guestTrigger : dates;
+        if (next !== main) returnButton = next === confirmation.view ? search :
+            next === guests ? guestTrigger : dates;
         const from = sheet.offsetHeight;
         const animations = [];
         transition = animations;
@@ -127,6 +129,17 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     }
 
     trigger.addEventListener('click', openSheet);
+    // 새 모달을 겹쳐 띄우지 않고 기존 시트에서 확인 화면으로 전환한다.
+    search.disabled = false;
+    search.addEventListener('click', () => {
+        if (transition || current !== main) return;
+        confirmation.view.hidden = true;
+        confirmation.prepare(sheet);
+        switchView(confirmation.view, confirmation.close);
+    });
+    confirmation.view.addEventListener('click', event => {
+        if (current === confirmation.view && event.target.closest('button')) closeSheet();
+    });
     // 달력과 인원 화면은 같은 전환 효과와 뒤로가기 동작을 사용한다.
     for (const [button, view] of [[dates, calendar], [guestTrigger, guests]]) {
         const back = view.querySelector('.sheet-detail__back');
@@ -143,6 +156,7 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     function dismissStep() {
         if (sheet.classList.contains('is-closing')) return;
         if (!propertyList.hidden) return cancel();
+        if (current === confirmation.view) return closeSheet();
         if (transition) {
             stopTransition();
             showView(main);

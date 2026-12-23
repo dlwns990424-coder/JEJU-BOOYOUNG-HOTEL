@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/reservation.css">
     <link rel="stylesheet" href="css/calendar.css">
     <link rel="stylesheet" href="css/reservation-mobile.css">
+    <link rel="stylesheet" href="css/reservation-confirm.css">
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -112,13 +113,33 @@
                         </span>
                         <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
                     </button>
-                    <button class="reservation__search" type="button" disabled>객실 검색</button>
+                    <button class="reservation__search" type="button" aria-haspopup="dialog" aria-controls="confirm-dialog" disabled>객실 검색</button>
                 </div>
                 <button class="reservation__mobile" type="button" disabled aria-haspopup="dialog" aria-controls="reservation-sheet">
                     <img src="img/reservation/calendar.svg" width="24" height="24" alt="">
                     객실 예약하기
                     <img src="img/reservation/arrow.svg" width="28" height="24" alt="">
                 </button>
+                <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+                    <section class="stay-confirm">
+                        <div class="stay-confirm__header">
+                            <h3 id="confirm-title">예약 조건 확인</h3>
+                            <button class="stay-confirm__close" type="button" aria-label="예약 조건 확인 닫기">×</button>
+                        </div>
+                        <dl class="stay-confirm__details">
+                            <div><dt>숙소</dt><dd data-summary="property"></dd></div>
+                            <div><dt>체크인</dt><dd data-summary="checkIn"></dd></div>
+                            <div><dt>체크아웃</dt><dd data-summary="checkOut"></dd></div>
+                            <div><dt>숙박 기간</dt><dd class="stay-confirm__nights" data-summary="nights"></dd></div>
+                        </dl>
+                        <dl class="stay-confirm__counts">
+                            <div><dt>객실</dt><dd data-summary="rooms"></dd></div>
+                            <div><dt>성인</dt><dd data-summary="adults"></dd></div>
+                            <div><dt>아동</dt><dd data-summary="children"></dd></div>
+                        </dl>
+                        <button class="stay-confirm__done" type="button">확인</button>
+                    </section>
+                </dialog>
                 <dialog class="reservation-sheet" id="reservation-sheet" aria-labelledby="sheet-title">
                     <div class="reservation-sheet__main">
                         <div class="reservation-sheet__heading">
