@@ -15,9 +15,9 @@ export function initGuestCounters(panel, defaults) {
         row.className = 'guest-panel__row';
         row.innerHTML = `
             <span>${label}</span>
-            <button type="button" aria-label="${label} 줄이기"><span>−</span></button>
+            <button type="button" aria-label="${label} 줄이기"><span aria-hidden="true"></span></button>
             <output aria-label="${label} 수"></output>
-            <button type="button" aria-label="${label} 늘리기"><span>+</span></button>`;
+            <button type="button" aria-label="${label} 늘리기"><span class="guest-panel__plus" aria-hidden="true"></span></button>`;
         rows.append(row);
         const [minus, plus] = row.querySelectorAll('button');
         const value = row.querySelector('output');

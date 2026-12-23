@@ -14,9 +14,12 @@ function render(root, values) {
     root.querySelector('[data-check-in]').textContent = formatDate(checkIn);
     root.querySelector('[data-check-out]').textContent = formatDate(checkOut);
     root.querySelector('[data-nights]').textContent = `${calculateNights(checkIn, checkOut)}박`;
-    for (const label of root.querySelectorAll('[data-guests]')) {
-        label.textContent = `객실 ${rooms} · 성인 ${adults} · 아동 ${children}`;
-    }
+    const counts = [`객실 ${rooms}`, `성인 ${adults}`, `아동 ${children}`];
+    root.querySelector('[data-guests]').textContent = counts.join(' · ');
+    // 모바일에서는 확대할 때 항목 이름과 숫자를 한 묶음으로 배치한다.
+    root.querySelectorAll('[data-guest-count]').forEach((item, index) => {
+        item.textContent = counts[index];
+    });
 }
 
 export function initReservation(root) {

@@ -34,6 +34,10 @@
         background: var(--color-track);
     }
 
+    .reservation-sheet__main {
+        container: booking / inline-size;
+    }
+
     .reservation-sheet__heading {
         display: flex;
         align-items: center;
@@ -152,6 +156,39 @@
         background: var(--color-navy);
         color: var(--color-white);
     }
+
+    /* 확대 시 두 날짜를 같은 줄에 맞추고 숙박 일수는 아래에 표시한다. */
+    @container booking (width < 17em) {
+        .reservation-sheet__dates {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) 24px;
+            gap: 10px 6px;
+            align-items: start;
+            text-align: center;
+        }
+
+        .reservation-sheet__dates img {
+            grid-area: 1 / 3;
+            align-self: center;
+            transform: none;
+        }
+
+        .reservation-sheet__nights {
+            grid-area: 2 / 1 / 3 / -1;
+            justify-self: center;
+            margin: 0;
+            transform: none;
+        }
+
+        .reservation-sheet__counts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 0.6rem;
+        }
+
+        .reservation-sheet__counts [aria-hidden] {
+            display: none;
+        }
+    }
 }
 
 /* 숙박 일정 화면은 기존 시트와 달력의 날짜 셀을 공유한다. */
@@ -230,8 +267,6 @@
 
     .sheet-guests .guest-panel__row button span {
         border-color: #7893a1;
-        font-size: min(1.375rem, 30px);
-        line-height: 1;
     }
 
     .sheet-guests .guest-panel__row [aria-disabled="true"] span {

@@ -19,6 +19,7 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     let transition = null;
     let guestDraft;
     let current = main;
+    let returnButton;
 
     // 적용할 때 현재 화면에서 편집한 항목만 예약 요약에 반영한다.
     function applyChanges(changes, trigger) {
@@ -65,6 +66,7 @@ export function initMobileReservation(root, state, { apply, cancel }) {
     async function switchView(next, focusTarget) {
         if (!sheet.open || transition || !next.hidden || sheet.classList.contains('is-closing')) return;
         if (!propertyList.hidden) cancel(false);
+        if (next !== main) returnButton = next === guests ? guestTrigger : dates;
         const from = sheet.offsetHeight;
         const animations = [];
         transition = animations;
@@ -100,14 +102,18 @@ export function initMobileReservation(root, state, { apply, cancel }) {
         sheet.scrollTop = 0;
     }
 
-    // 태블릿으로 전환하면 숨겨진 모바일 버튼으로 포커스를 보내지 않는다.
-    function finishClose() {
+    // 브라우저가 직접 닫는 경우에도 다음 진입은 기본 화면에서 시작한다.
+    function resetSheet() {
         stopTransition();
         if (!propertyList.hidden) cancel(false);
-        sheet.close();
         showView(main);
         sheet.classList.remove('is-closing');
         if (mobile.matches) trigger.focus({ preventScroll: true });
+    }
+
+    function finishClose() {
+        sheet.close();
+        resetSheet();
     }
 
     // 퇴장 중에도 모달과 스크롤 잠금을 유지한다. 모션 감소 설정에서는 즉시 닫힌다.
@@ -133,12 +139,35 @@ export function initMobileReservation(root, state, { apply, cancel }) {
         applyChanges(guestDraft, guestTrigger);
     });
     closeButton.addEventListener('click', closeSheet);
-    sheet.addEventListener('cancel', event => {
-        event.preventDefault();
-        // 기기의 뒤로 가기 등으로 취소하면 펼친 목록부터 닫는다.
+    // 한 번에 한 단계만 취소한다. 전환 도중에는 두 애니메이션을 중단하고 기본 화면으로 복귀한다.
+    function dismissStep() {
+        if (sheet.classList.contains('is-closing')) return;
         if (!propertyList.hidden) return cancel();
-        if (current !== main) return switchView(main, current === guests ? guestTrigger : dates);
+        if (transition) {
+            stopTransition();
+            showView(main);
+            returnButton.focus();
+            return;
+        }
+        if (current !== main) return switchView(main, returnButton);
         closeSheet();
+    }
+
+    // 화면 교체 중 포커스가 잠시 시트를 벗어나도 ESC는 한 단계만 처리한다.
+    document.addEventListener('keydown', event => {
+        if (!sheet.open || event.key !== 'Escape' || event.isComposing) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!event.repeat) dismissStep();
+    }, { capture: true });
+    sheet.addEventListener('cancel', event => {
+        if (!event.cancelable) return;
+        event.preventDefault();
+        dismissStep();
+    });
+    sheet.addEventListener('close', () => {
+        if (!sheet.open && (transition || current !== main || !propertyList.hidden ||
+            sheet.classList.contains('is-closing'))) resetSheet();
     });
 
     // 배경 클릭도 dialog로 전달되므로 시트 내부의 빈 공간과 구분한다.

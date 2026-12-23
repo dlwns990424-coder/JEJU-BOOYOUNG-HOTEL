@@ -341,7 +341,8 @@
     grid-template-columns: 1fr 44px 60px 44px;
     align-items: center;
     min-height: 64px;
-    border-bottom: 1px solid #d4dfe4;
+    /* 구분선이 행 높이에서 1px을 차지하면 원과 기호의 중심이 반 픽셀씩 어긋난다. */
+    box-shadow: inset 0 -1px var(--color-track);
 }
 
 .guest-panel__row output {
@@ -365,8 +366,21 @@
     height: 36px;
     border: 1px solid var(--color-description);
     border-radius: 50%;
-    font-size: 1.375rem;
-    font-weight: 400;
+}
+
+/* 글꼴 기준선과 무관하게 원의 중심에 두 획을 겹친다. */
+.guest-panel__row button span::before,
+.guest-panel__plus::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+}
+
+.guest-panel__plus::after {
+    width: 2px;
+    height: 10px;
 }
 
 .guest-panel__row [aria-disabled="true"] {

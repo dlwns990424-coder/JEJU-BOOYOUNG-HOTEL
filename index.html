@@ -146,7 +146,14 @@
                                 <img src="img/reservation/calendar.svg" width="24" height="24" alt="">
                             </button>
                             <button type="button" class="reservation-sheet__field reservation-sheet__guests" disabled>
-                                <span><span class="reservation-sheet__label">객실 및 인원</span><span data-guests>객실 1 · 성인 2 · 아동 0</span></span>
+                                <span>
+                                    <span class="reservation-sheet__label">객실 및 인원</span>
+                                    <span class="reservation-sheet__counts">
+                                        <span data-guest-count>객실 1</span> <span aria-hidden="true">·</span>
+                                        <span data-guest-count>성인 2</span> <span aria-hidden="true">·</span>
+                                        <span data-guest-count>아동 0</span>
+                                    </span>
+                                </span>
                                 <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
                             </button>
                         </div>
