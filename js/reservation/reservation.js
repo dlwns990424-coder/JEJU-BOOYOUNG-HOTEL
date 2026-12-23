@@ -84,5 +84,5 @@ export function initReservation(root) {
     }
     initCalendar(root, state, { open, apply, cancel });
     initGuests(root, state.current, { open, apply, cancel });
-    initMobileReservation(root, cancel);
+    initMobileReservation(root, cancel, state);
 }

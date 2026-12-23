@@ -150,6 +150,35 @@
                         </button>
                     </div>
                     <button type="button" class="reservation-sheet__search" disabled>객실 검색</button>
+                    <section class="sheet-calendar" aria-labelledby="sheet-calendar-title" hidden>
+                        <div class="sheet-calendar__header">
+                            <button type="button" class="sheet-calendar__back" aria-label="객실 예약으로 돌아가기">
+                                <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                            </button>
+                            <h3 id="sheet-calendar-title">숙박 일정 선택</h3>
+                            <button type="button" class="calendar__close" aria-label="객실 예약 닫기">×</button>
+                        </div>
+                        <div class="sheet-calendar__summary" aria-live="polite" aria-atomic="true">
+                            <p class="calendar__hint" hidden></p>
+                            <div><span class="reservation-sheet__label">체크인</span><span data-calendar-start></span></div>
+                            <span class="calendar__nights" data-calendar-nights></span>
+                            <div><span class="reservation-sheet__label">체크아웃</span><span data-calendar-end></span></div>
+                        </div>
+                        <div class="calendar__body">
+                            <button type="button" class="calendar__prev" aria-label="이전 달">
+                                <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                            </button>
+                            <div class="calendar__months" data-months></div>
+                            <button type="button" class="calendar__next" aria-label="다음 달">
+                                <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                            </button>
+                        </div>
+                        <span class="visually-hidden" data-month-status aria-live="polite" aria-atomic="true"></span>
+                        <div class="calendar__actions">
+                            <button type="button" class="calendar__reset">초기화</button>
+                            <button type="button" class="calendar__apply">적용</button>
+                        </div>
+                    </section>
                 </dialog>
                 <dialog class="reservation-calendar" id="stay-calendar" data-calendar aria-labelledby="calendar-title">
                     <div class="calendar__header">

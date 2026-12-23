@@ -83,7 +83,14 @@ export function renderSelection(calendar, values) {
     // 초기화 직후에는 빈 날짜를 변환하지 않고 다음 선택을 안내한다.
     const startText = checkIn ? formatDate(checkIn) : '날짜 선택';
     const endText = complete ? formatDate(checkOut) : '날짜 선택';
-    calendar.querySelector('[data-calendar-range]').textContent = `${startText}   —   ${endText}`;
+    // PC와 태블릿은 한 줄로, 모바일은 체크인과 체크아웃을 각각 표시한다.
+    const range = calendar.querySelector('[data-calendar-range]');
+    if (range) {
+        range.textContent = `${startText}   —   ${endText}`;
+    } else {
+        calendar.querySelector('[data-calendar-start]').textContent = startText;
+        calendar.querySelector('[data-calendar-end]').textContent = endText;
+    }
     const nights = calendar.querySelector('[data-calendar-nights]');
     nights.hidden = !complete;
     nights.textContent = complete ? `${calculateNights(checkIn, checkOut)}박` : '';
