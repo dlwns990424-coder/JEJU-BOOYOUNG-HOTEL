@@ -1,4 +1,29 @@
+// 20px에서 흰색으로 바꾸고 최상단에 도착할 때만 투명 상태로 되돌린다.
+function initScrollHeader(header) {
+    let frame = null;
+
+    function syncScrollState() {
+        frame = null;
+        const top = window.scrollY;
+        if (top > 0 && top < 20) return;
+        const scrolled = top >= 20;
+        if (header.classList.contains('is-scrolled') !== scrolled) {
+            header.classList.toggle('is-scrolled', scrolled);
+        }
+    }
+
+    // 한 프레임에 여러 번 발생하는 스크롤과 뒤로 가기 시 위치 복원을 함께 처리한다.
+    function scheduleSync() {
+        if (frame === null) frame = requestAnimationFrame(syncScrollState);
+    }
+
+    syncScrollState();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('pageshow', scheduleSync);
+}
+
 export function initHeader(header) {
+    initScrollHeader(header);
     const nav = header.querySelector('.gnb');
     const panel = nav.querySelector('.gnb__panel');
     const triggers = [...nav.querySelectorAll('.gnb__trigger')];
@@ -96,7 +121,8 @@ export function initHeader(header) {
 
     // 내부 스크롤바가 생겨도 하위 목록은 상위 메뉴와 같은 너비로 중앙 정렬한다.
     const observer = new ResizeObserver(() => {
-        panel.style.setProperty('--header-height', header.offsetHeight + 'px');
+        // 확대와 화면 회전에도 문서의 이동 여백과 메뉴 높이가 같은 값을 사용한다.
+        document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
         panel.style.setProperty('--gnb-panel-width', nav.getBoundingClientRect().width + 'px');
     });
     observer.observe(header);
