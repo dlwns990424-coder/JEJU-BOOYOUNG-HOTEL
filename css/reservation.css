@@ -117,6 +117,8 @@
 
 .reservation__property-list {
     position: absolute;
+    /* 목록을 화면 안으로 스크롤할 때 열림 애니메이션의 이동 거리까지 확보한다. */
+    scroll-margin-top: 16px;
     z-index: 11;
     inset: auto 0 calc(100% + 12px);
     background: var(--color-white);

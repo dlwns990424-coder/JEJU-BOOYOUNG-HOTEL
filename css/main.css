@@ -3,7 +3,8 @@
     position: relative;
     height: 100vh;
     height: 100svh;
-    min-height: 400px;
+    /* 낮은 창에서도 헤더 음영과 예약 바 사이에 이미지가 보이도록 한다. */
+    min-height: 600px;
     background: var(--color-navy);
     color: var(--color-white);
 }
@@ -29,6 +30,7 @@
 
 @media (max-width: 1024px) {
     .main-visual {
+        min-height: 500px;
         max-height: 750px;
     }
 
@@ -37,9 +39,9 @@
     }
 }
 
-@media (orientation: landscape) and (max-height: 400px) and (max-width: 1024px) {
+@media (width < 768px) {
     .main-visual {
-        min-height: 240px;
+        min-height: 400px;
     }
 }
 
