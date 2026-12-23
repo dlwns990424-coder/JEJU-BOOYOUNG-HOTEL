@@ -1,0 +1,54 @@
+export function initMobileReservation(root) {
+    const mobile = matchMedia('(width < 768px)');
+    const trigger = root.querySelector('.reservation__mobile');
+    const sheet = root.querySelector('#reservation-sheet');
+    const closeButton = sheet.querySelector('.reservation-sheet__close');
+
+    // 다시 열 때는 이전에 스크롤한 위치와 관계없이 제목부터 보여 준다.
+    function openSheet() {
+        if (!mobile.matches || sheet.open) return;
+        sheet.showModal();
+        sheet.scrollTop = 0;
+    }
+
+    // 태블릿으로 전환하면 숨겨진 모바일 버튼으로 포커스를 보내지 않는다.
+    function finishClose() {
+        sheet.close();
+        sheet.classList.remove('is-closing');
+        if (mobile.matches) trigger.focus({ preventScroll: true });
+    }
+
+    // 퇴장 중에도 모달과 스크롤 잠금을 유지한다. 모션 감소 설정에서는 즉시 닫힌다.
+    async function closeSheet() {
+        if (!sheet.open || sheet.classList.contains('is-closing')) return;
+        sheet.classList.add('is-closing');
+        const transitions = sheet.getAnimations().map(animation => animation.finished);
+        await Promise.allSettled(transitions);
+        if (sheet.classList.contains('is-closing')) finishClose();
+    }
+
+    trigger.addEventListener('click', openSheet);
+    closeButton.addEventListener('click', closeSheet);
+    sheet.addEventListener('cancel', event => {
+        event.preventDefault();
+        closeSheet();
+    });
+
+    // 배경 클릭도 dialog로 전달되므로 시트 내부의 빈 공간과 구분한다.
+    function isBackdrop(event) {
+        return event.target === sheet && event.clientY < sheet.getBoundingClientRect().top;
+    }
+
+    let startedOutside = false;
+    sheet.addEventListener('pointerdown', event => {
+        startedOutside = isBackdrop(event);
+    });
+    sheet.addEventListener('click', event => {
+        if (startedOutside && isBackdrop(event)) closeSheet();
+        startedOutside = false;
+    });
+    mobile.addEventListener('change', () => {
+        if (!mobile.matches && sheet.open) finishClose();
+    });
+    trigger.disabled = false;
+}

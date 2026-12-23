@@ -1,6 +1,7 @@
 import { createReservationState, propertyNames } from './state.js';
 import { initProperty } from './property.js';
 import { initGuests } from './guests.js';
+import { initMobileReservation } from './mobile.js';
 import { initCalendar } from './calendar/calendar.js';
 import { calculateNights, formatDate } from './utils.js';
 
@@ -79,4 +80,5 @@ export function initReservation(root) {
     initProperty(root.querySelector('[data-property-group]'), { open, apply, cancel });
     initCalendar(root, state, { open, apply, cancel });
     initGuests(root, state.current, { open, apply, cancel });
+    initMobileReservation(root);
 }

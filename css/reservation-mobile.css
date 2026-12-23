@@ -45,7 +45,7 @@
         line-height: 1.875rem;
     }
 
-    .reservation-sheet__heading button {
+    .reservation-sheet__close {
         width: 44px;
         height: 44px;
         font-size: 1.75rem;
@@ -104,5 +104,38 @@
         margin-top: 39px;
         background: var(--color-navy);
         color: var(--color-white);
+    }
+}
+
+/* 모달이 실제로 닫히면 배경 스크롤도 자동으로 복원된다. */
+html:has(.reservation-sheet:modal) {
+    overflow: hidden;
+}
+
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+    .reservation-sheet {
+        transition: transform var(--transition-base) var(--ease-default);
+    }
+
+    .reservation-sheet::backdrop {
+        transition: opacity var(--transition-fast) var(--ease-default);
+    }
+
+    .reservation-sheet.is-closing {
+        transform: translateY(100%);
+    }
+
+    .reservation-sheet.is-closing::backdrop {
+        opacity: 0;
+    }
+
+    @starting-style {
+        .reservation-sheet[open] {
+            transform: translateY(100%);
+        }
+
+        .reservation-sheet[open]::backdrop {
+            opacity: 0;
+        }
     }
 }
