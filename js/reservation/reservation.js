@@ -8,7 +8,9 @@ import { calculateNights, formatDate } from './utils.js';
 // 값만 교체해 영문 라벨, 스크린 리더용 설명, 아이콘을 유지한다.
 function render(root, values) {
     const { property, checkIn, checkOut, rooms, adults, children } = values;
-    root.querySelector('[data-property]').textContent = propertyNames[property];
+    for (const label of root.querySelectorAll('[data-property]')) {
+        label.textContent = propertyNames[property];
+    }
     root.querySelector('[data-check-in]').textContent = formatDate(checkIn);
     root.querySelector('[data-check-out]').textContent = formatDate(checkOut);
     root.querySelector('[data-nights]').textContent = `${calculateNights(checkIn, checkOut)}박`;
@@ -77,8 +79,10 @@ export function initReservation(root) {
         }
     });
 
-    initProperty(root.querySelector('[data-property-group]'), { open, apply, cancel });
+    for (const group of root.querySelectorAll('[data-property-group]')) {
+        initProperty(group, { open, apply, cancel });
+    }
     initCalendar(root, state, { open, apply, cancel });
     initGuests(root, state.current, { open, apply, cancel });
-    initMobileReservation(root);
+    initMobileReservation(root, cancel);
 }

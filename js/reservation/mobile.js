@@ -1,8 +1,9 @@
-export function initMobileReservation(root) {
+export function initMobileReservation(root, cancel) {
     const mobile = matchMedia('(width < 768px)');
     const trigger = root.querySelector('.reservation__mobile');
     const sheet = root.querySelector('#reservation-sheet');
     const closeButton = sheet.querySelector('.reservation-sheet__close');
+    const propertyList = sheet.querySelector('#sheet-property-list');
 
     // 다시 열 때는 이전에 스크롤한 위치와 관계없이 제목부터 보여 준다.
     function openSheet() {
@@ -13,6 +14,7 @@ export function initMobileReservation(root) {
 
     // 태블릿으로 전환하면 숨겨진 모바일 버튼으로 포커스를 보내지 않는다.
     function finishClose() {
+        if (!propertyList.hidden) cancel(false);
         sheet.close();
         sheet.classList.remove('is-closing');
         if (mobile.matches) trigger.focus({ preventScroll: true });
@@ -31,6 +33,8 @@ export function initMobileReservation(root) {
     closeButton.addEventListener('click', closeSheet);
     sheet.addEventListener('cancel', event => {
         event.preventDefault();
+        // 기기의 뒤로 가기 등으로 취소하면 펼친 목록부터 닫는다.
+        if (!propertyList.hidden) return cancel();
         closeSheet();
     });
 

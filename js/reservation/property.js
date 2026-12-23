@@ -11,12 +11,15 @@ export function initProperty(group, { open, apply, cancel }) {
         }
     }
 
-    function show() {
+    // 모바일에서는 펼침이 끝난 뒤 시트 내부에서 두 숙소가 모두 보이도록 한다.
+    async function show() {
         draft = open(trigger, list);
         markSelected(draft.property);
         list.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
-        // 스크롤로 예약 바가 화면 상단에 가까워진 경우 목록 전체를 노출한다.
-        list.scrollIntoView({ block: 'nearest' });
+        if (group.closest('.reservation-sheet')) {
+            await Promise.allSettled(list.getAnimations().map(animation => animation.finished));
+        }
+        if (!list.hidden) list.scrollIntoView({ block: 'nearest' });
     }
 
     // 숙소만 변경해 즉시 확정하고 기존 일정과 인원은 유지한다.
@@ -68,10 +71,10 @@ export function initProperty(group, { open, apply, cancel }) {
         }
     });
 
-    // 모바일에서 숨겨지는 버튼으로 포커스를 되돌리지 않는다.
+    // 화면 전환으로 숨겨지는 숙소 버튼에는 포커스를 돌려주지 않는다.
     const mobile = window.matchMedia('(width < 768px)');
-    mobile.addEventListener('change', (event) => {
-        if (event.matches && !list.hidden) cancel(false);
+    mobile.addEventListener('change', () => {
+        if (!list.hidden) cancel(false);
     });
     trigger.disabled = false;
 }

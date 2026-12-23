@@ -71,6 +71,52 @@
         transform: translateY(6px);
     }
 
+    .reservation-sheet__property [aria-expanded="true"] img {
+        transform: translateY(6px) rotate(180deg);
+    }
+
+    /* 목록이 차지하는 높이만큼 시트 상단이 위로 확장된다. */
+    .reservation-sheet__list:not([hidden]) {
+        display: grid;
+        grid-template-rows: 1fr;
+    }
+
+    .reservation-sheet__options {
+        overflow: hidden;
+    }
+
+    .reservation-sheet__options [role="option"] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 52px;
+        padding: 8px 16px;
+        color: var(--color-charcoal);
+        cursor: pointer;
+        border-inline: 1px solid var(--color-track);
+        border-bottom: 1px solid var(--color-track);
+    }
+
+    .reservation-sheet__options [role="option"]:first-child {
+        margin-top: 12px;
+        border-top: 1px solid var(--color-track);
+    }
+
+    .reservation-sheet__options [aria-selected="true"] {
+        background: var(--color-mist);
+        color: var(--color-navy);
+    }
+
+    .reservation-sheet__options [aria-selected="true"]::after {
+        content: "✓" / "";
+        color: var(--color-ocean);
+        font-size: 1.25rem;
+    }
+
+    .reservation-sheet__options [role="option"]:focus-visible {
+        outline-offset: -3px;
+    }
+
     .reservation-sheet__label {
         display: block;
         margin-bottom: 6px;
@@ -113,6 +159,32 @@ html:has(.reservation-sheet:modal) {
 }
 
 @media (width < 768px) and (prefers-reduced-motion: no-preference) {
+    .reservation-sheet__property img {
+        transition: transform var(--transition-base) var(--ease-default);
+    }
+
+    .reservation-sheet__options [role="option"] {
+        transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .reservation-sheet__list {
+        transition: grid-template-rows var(--transition-base) var(--ease-default),
+                    opacity var(--transition-fast), display var(--transition-base) allow-discrete;
+    }
+
+    .reservation-sheet__list[hidden] {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    @starting-style {
+        .reservation-sheet__list:not([hidden]) {
+            grid-template-rows: 0fr;
+            opacity: 0;
+        }
+    }
+
     .reservation-sheet {
         transition: transform var(--transition-base) var(--ease-default);
     }

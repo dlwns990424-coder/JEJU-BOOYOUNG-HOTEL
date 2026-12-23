@@ -125,10 +125,19 @@
                         <button type="button" class="reservation-sheet__close" aria-label="객실 예약 닫기" autofocus>×</button>
                     </div>
                     <div class="reservation-sheet__fields">
-                        <button type="button" class="reservation-sheet__field" disabled>
-                            <span><span class="reservation-sheet__label">숙소 선택</span>부영호텔</span>
-                            <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
-                        </button>
+                        <div class="reservation-sheet__property" data-property-group>
+                            <button type="button" class="reservation-sheet__field" disabled
+                                aria-haspopup="listbox" aria-expanded="false" aria-controls="sheet-property-list">
+                                <span><span class="reservation-sheet__label">숙소 선택</span><span data-property>부영호텔</span></span>
+                                <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
+                            </button>
+                            <div class="reservation-sheet__list" id="sheet-property-list" role="listbox" aria-label="숙소 선택" hidden>
+                                <div class="reservation-sheet__options">
+                                    <div role="option" tabindex="-1" data-value="hotel" aria-selected="true">부영호텔</div>
+                                    <div role="option" tabindex="-1" data-value="resort" aria-selected="false">부영리조트</div>
+                                </div>
+                            </div>
+                        </div>
                         <button type="button" class="reservation-sheet__field reservation-sheet__dates" disabled>
                             <span><span class="reservation-sheet__label">체크인</span>01.19 (화)</span>
                             <span class="reservation-sheet__nights">3박</span>
