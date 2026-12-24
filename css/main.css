@@ -87,13 +87,35 @@
     letter-spacing: 0.03em;
 }
 
-.rooms__tabs [aria-pressed="true"] {
+.rooms__tabs [aria-selected="true"] {
     border-color: currentColor;
     color: var(--color-navy);
     font-weight: 500;
 }
 
-/* 같은 그리드 셀에서 세 객실의 위치와 겹침을 제어 */
+@media (hover: hover) and (pointer: fine) {
+    .rooms__tabs [aria-selected="false"]:enabled:hover {
+        color: var(--color-ocean);
+        border-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rooms__tabs button {
+        transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    /* 처음 표시된 객실은 그대로 두고 탭을 바꿀 때만 전환한다. */
+    .rooms__gallery.is-selected:not([hidden]) {
+        animation: rooms-fade var(--transition-base) ease-out;
+    }
+
+    @keyframes rooms-fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
 .rooms::before {
     background-position: center bottom 72px;
 }

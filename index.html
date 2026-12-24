@@ -432,12 +432,12 @@
         <section class="rooms" id="rooms" aria-labelledby="rooms-title">
             <div class="container">
                 <h2 class="section-title" id="rooms-title" lang="en">Rooms</h2>
-                <div class="rooms__tabs" lang="en">
-                    <button type="button" aria-pressed="true" aria-controls="rooms-hotel" disabled>HOTEL</button>
-                    <button type="button" aria-pressed="false" aria-controls="rooms-resort" disabled>RESORT</button>
+                <div class="rooms__tabs" role="tablist" aria-label="숙소 유형">
+                    <button type="button" lang="en" role="tab" id="tab-hotel" aria-selected="true" aria-controls="rooms-hotel" disabled>HOTEL</button>
+                    <button type="button" lang="en" role="tab" id="tab-resort" aria-selected="false" aria-controls="rooms-resort" tabindex="-1" disabled>RESORT</button>
                 </div>
 
-                <div class="rooms__gallery" id="rooms-hotel">
+                <div class="rooms__gallery" id="rooms-hotel" role="tabpanel" aria-labelledby="tab-hotel" tabindex="0">
                     <figure class="rooms__item rooms__item--current">
                         <img src="img/rooms/hotel/deluxe.jpg" alt="바다가 보이는 창가에 안락의자와 테이블이 놓인 객실" loading="lazy">
                         <figcaption>
@@ -500,7 +500,7 @@
                     </div>
                 </div>
 
-                <div class="rooms__gallery" id="rooms-resort" hidden>
+                <div class="rooms__gallery" id="rooms-resort" role="tabpanel" aria-labelledby="tab-resort" tabindex="0" hidden>
                     <figure class="rooms__item rooms__item--current">
                         <img src="img/rooms/resort/prestige-suite.jpg" alt="침실 옆으로 바다 전망의 거실이 이어지는 객실" loading="lazy">
                         <figcaption>
