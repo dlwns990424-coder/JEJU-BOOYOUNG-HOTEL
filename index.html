@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/calendar.css">
     <link rel="stylesheet" href="css/reservation-mobile.css">
     <link rel="stylesheet" href="css/reservation-confirm.css">
+    <script defer src="./js/rooms.js"></script>
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -439,42 +440,42 @@
 
                 <div class="rooms__gallery" id="rooms-hotel" role="tabpanel" aria-labelledby="tab-hotel" tabindex="0">
                     <figure class="rooms__item rooms__item--current">
-                        <img src="img/rooms/hotel/deluxe.jpg" alt="바다가 보이는 창가에 안락의자와 테이블이 놓인 객실" loading="lazy">
+                        <img draggable="false" src="img/rooms/hotel/deluxe.jpg" alt="바다가 보이는 창가에 안락의자와 테이블이 놓인 객실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Deluxe</h3>
                             <p>제주 바다를 바라보며 여유로운 휴식을<br>즐길 수 있는 편안한 객실입니다.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item rooms__item--next">
-                        <img src="img/rooms/hotel/deluxe-family.jpg" alt="나란히 놓인 침대와 창가 휴식 공간" loading="lazy">
+                        <img draggable="false" src="img/rooms/hotel/deluxe-family.jpg" alt="나란히 놓인 침대와 창가 휴식 공간" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Deluxe Family</h3>
                             <p>나란히 놓인 두 개의 침대와 함께<br>가족이 편안하게 머물 수 있는 객실입니다.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item" hidden>
-                        <img src="img/rooms/hotel/premier.jpg" alt="넓은 유리창으로 나무와 정원이 보이는 침실" loading="lazy">
+                        <img draggable="false" src="img/rooms/hotel/premier.jpg" alt="넓은 유리창으로 나무와 정원이 보이는 침실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Premier</h3>
                             <p>넓은 창 너머 펼쳐지는 제주의 자연과 함께<br>여유로운 아침을 맞이할 수 있습니다.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item" hidden>
-                        <img src="img/rooms/hotel/premier-family.jpg" alt="두 침대와 소파가 놓인 넓은 침실" loading="lazy">
+                        <img draggable="false" src="img/rooms/hotel/premier-family.jpg" alt="두 침대와 소파가 놓인 넓은 침실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Premier Family</h3>
                             <p>넓은 침실과 아늑한 휴식 공간에서<br>가족과 함께 특별한 시간을 보내세요.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item" hidden>
-                        <img src="img/rooms/hotel/junior-suite.jpg" alt="바다를 향한 창과 침대 앞 소파" loading="lazy">
+                        <img draggable="false" src="img/rooms/hotel/junior-suite.jpg" alt="바다를 향한 창과 침대 앞 소파" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Junior Suite</h3>
                             <p>탁 트인 바다 전망과 아늑한 소파가<br>한층 여유로운 휴식을 선사합니다.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item rooms__item--previous">
-                        <img src="img/rooms/hotel/accessible-deluxe.jpg" alt="원목 가구와 은은한 조명이 있는 침실" loading="lazy">
+                        <img draggable="false" src="img/rooms/hotel/accessible-deluxe.jpg" alt="원목 가구와 은은한 조명이 있는 침실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Accessible Deluxe</h3>
                             <p>따뜻한 우드 톤과 부드러운 조명이 어우러져<br>아늑하고 편안한 휴식을 선사합니다.</p>
@@ -488,9 +489,9 @@
                             </svg>
                         </button>
                         <div class="rooms__pagination">
-                            <span>01</span>
+                            <span class="rooms__current">01</span>
                             <span class="rooms__track" style="--total: 6" aria-hidden="true"></span>
-                            <span><span class="visually-hidden"> / </span>06</span>
+                            <span><span class="visually-hidden"> / </span><span class="rooms__total">06</span></span>
                         </div>
                         <button class="rooms__arrow rooms__arrow--next" type="button" aria-label="다음 객실" disabled>
                             <svg width="48" height="24" viewBox="0 0 48 24" aria-hidden="true">
@@ -502,35 +503,35 @@
 
                 <div class="rooms__gallery" id="rooms-resort" role="tabpanel" aria-labelledby="tab-resort" tabindex="0" hidden>
                     <figure class="rooms__item rooms__item--current">
-                        <img src="img/rooms/resort/prestige-suite.jpg" alt="침실 옆으로 바다 전망의 거실이 이어지는 객실" loading="lazy">
+                        <img draggable="false" src="img/rooms/resort/prestige-suite.jpg" alt="침실 옆으로 바다 전망의 거실이 이어지는 객실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Prestige Suite</h3>
                             <p>독립된 침실과 넓은 거실이 어우러져<br>한층 품격 있는 휴식을 선사합니다.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item rooms__item--next">
-                        <img src="img/rooms/resort/accessible-premier.jpg" alt="큰 창 옆으로 소파와 테이블이 놓인 거실" loading="lazy">
+                        <img draggable="false" src="img/rooms/resort/accessible-premier.jpg" alt="큰 창 옆으로 소파와 테이블이 놓인 거실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Accessible Premier</h3>
                             <p>따스한 햇살이 스며드는 넓은 거실에서<br>편안하고 여유로운 시간을 보내세요.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item" hidden>
-                        <img src="img/rooms/resort/junior-suite-family.jpg" alt="바다가 보이는 거실의 밝은 소파와 원형 테이블" loading="lazy">
+                        <img draggable="false" src="img/rooms/resort/junior-suite-family.jpg" alt="바다가 보이는 거실의 밝은 소파와 원형 테이블" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Junior Suite Family</h3>
                             <p>바다가 보이는 아늑한 거실에서<br>가족과 함께 소중한 추억을 만들어 보세요.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item" hidden>
-                        <img src="img/rooms/resort/club-prestige-suite-connect.jpg" alt="열린 문을 사이에 두고 연결된 두 객실" loading="lazy">
+                        <img draggable="false" src="img/rooms/resort/club-prestige-suite-connect.jpg" alt="열린 문을 사이에 두고 연결된 두 객실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Club Prestige Suite Connect</h3>
                             <p>서로 이어진 공간에서 함께하는 즐거움과<br>각자의 여유로운 휴식을 누려 보세요.</p>
                         </figcaption>
                     </figure>
                     <figure class="rooms__item rooms__item--previous">
-                        <img src="img/rooms/resort/club-presidential-suite.jpg" alt="바다를 향한 통창과 긴 식탁이 있는 거실" loading="lazy">
+                        <img draggable="false" src="img/rooms/resort/club-presidential-suite.jpg" alt="바다를 향한 통창과 긴 식탁이 있는 거실" loading="lazy">
                         <figcaption>
                             <h3 lang="en">Club Presidential Suite</h3>
                             <p>파노라마처럼 펼쳐지는 제주 바다와 함께<br>품격 있는 휴양의 순간을 경험하세요.</p>
@@ -544,9 +545,9 @@
                             </svg>
                         </button>
                         <div class="rooms__pagination">
-                            <span>01</span>
+                            <span class="rooms__current">01</span>
                             <span class="rooms__track" style="--total: 5" aria-hidden="true"></span>
-                            <span><span class="visually-hidden"> / </span>05</span>
+                            <span><span class="visually-hidden"> / </span><span class="rooms__total">05</span></span>
                         </div>
                         <button class="rooms__arrow rooms__arrow--next" type="button" aria-label="다음 객실" disabled>
                             <svg width="48" height="24" viewBox="0 0 48 24" aria-hidden="true">

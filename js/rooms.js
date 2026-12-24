@@ -1,24 +1,40 @@
+'use strict';
+
+// 로컬 파일에서도 객실 슬라이드를 사용할 수 있도록 모듈 로딩과 분리한다.
+const roomsRoot = document.querySelector('.rooms');
+if (roomsRoot) initRooms(roomsRoot);
+
 function initGallery(panel) {
     const items = [...panel.querySelectorAll('.rooms__item')];
     const images = items.map(item => item.querySelector('img'));
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const count = items.length;
+    const page = panel.querySelector('.rooms__current');
+    const track = panel.querySelector('.rooms__track');
+    panel.querySelector('.rooms__total').textContent = String(count).padStart(2, '0');
+    track.style.setProperty('--total', count);
     let current = 0;
     let motion = null;
-    const desktop = matchMedia('(width > 1024px)');
     let drag = null;
 
     // 포인터가 사진 밖으로 나가도 놓는 순간까지 추적한다.
     function startDrag(event) {
         const touch = event.pointerType === 'touch';
-        if (!touch && (event.pointerType !== 'mouse' || !desktop.matches)) return;
-        if (motion || drag || !event.isPrimary || event.button !== 0 || !images.includes(event.target)) return;
+        if (!touch && event.pointerType !== 'mouse') return;
+        if (drag || !event.isPrimary || event.button !== 0) return;
+        // 전환 중 사진 높이가 바뀌어 포인터 아래에 잠시 여백이 생겨도 다시 잡을 수 있다.
+        const inPhotoRow = motion && event.target === panel
+            && event.clientY - panel.getBoundingClientRect().top < parseFloat(panel.style.getPropertyValue('--photo-height'));
+        if (!images.includes(event.target) && !inPhotoRow) return;
         if (!touch) event.preventDefault();
         panel.setPointerCapture(event.pointerId);
         drag = {
-            id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp,
-            horizontal: !touch,
-            width: images[current].getBoundingClientRect().width,
+            id: event.pointerId, x: event.clientX, y: event.clientY,
+            samples: [{ x: event.clientX, time: event.timeStamp }],
+            horizontal: false,
+            clickStep: event.target === images[current] ? 0
+                : event.target === images[(current + 1) % count] ? 1 : -1,
+            width: images[current].offsetWidth,
         };
         panel.classList.add('is-dragging');
     }
@@ -35,22 +51,49 @@ function initGallery(panel) {
     // 방향을 바꾸거나 드래그를 취소하면 원래 세 장의 배치로 되돌린다.
     function resetPreview() {
         if (!drag?.preview) return;
-        drag.preview.forEach(animation => animation.cancel());
+        drag.preview.forEach(({ animation }) => animation.cancel());
         drag.preview = null;
         panel.classList.remove('is-moving');
         panel.style.removeProperty('--photo-height');
         render(current);
     }
 
-    // 손가락의 작은 흔들림은 무시하고 세로 이동은 브라우저 스크롤에 맡긴다.
+    // 누르고 기다린 시간은 제외하고 마지막 100ms의 이동만 속도 판정에 사용한다.
+    function recordPoint(event) {
+        const samples = drag.samples;
+        const time = event.timeStamp;
+        const last = samples[samples.length - 1];
+        // 정지 후 첫 이동은 직전 한 프레임부터 계산해 긴 대기 시간이 섞이지 않게 한다.
+        if (event.type === 'pointermove' && time - last.time > 100) {
+            samples.length = 0;
+            samples.push({ x: last.x, time: time - 16 });
+        }
+        while (samples.length > 1 && samples[1].time <= time - 100) samples.shift();
+        samples.push({ x: event.clientX, time });
+    }
+
+    // 기존 전환을 실제로 가로채는 순간에만 사진의 현재 위치와 겹침 순서를 저장한다.
+    function interruptMotion() {
+        drag.snapshot = images.map((image, i) => {
+            if (items[i].hidden) return null;
+            const style = getComputedStyle(image);
+            return { ...frame(image), opacity: style.opacity, zIndex: Number(style.zIndex) || 0 };
+        });
+        stopMotion();
+        drag.width = images[current].getBoundingClientRect().width;
+    }
+
+    // 8px 미만의 흔들림은 클릭으로 보고 세로 이동은 브라우저 스크롤에 맡긴다.
     function trackDrag(event) {
         if (drag?.id !== event.pointerId) return;
+        recordPoint(event);
         if (!drag.horizontal) {
             const dx = Math.abs(event.clientX - drag.x);
             const dy = Math.abs(event.clientY - drag.y);
             if (Math.max(dx, dy) < 8) return;
             if (dy >= dx) return clearDrag();
             drag.horizontal = true;
+            if (motion) interruptMotion();
         }
         previewDrag(event);
     }
@@ -72,30 +115,46 @@ function initGallery(panel) {
             const slots = [outside(back, -step), back, center, front, outside(front, step)];
             panel.style.setProperty('--photo-height', center.height);
             panel.classList.add('is-moving');
-            drag.preview = [-1, 0, 1, 2].map((offset, i) => {
+            const offsets = [-1, 0, 1, 2];
+            // 같은 방향으로 연속해서 넘길 때 아직 퇴장 중인 사진도 끝까지 이어서 보낸다.
+            if (drag.snapshot?.[index(-2)]) offsets.push(-2);
+            drag.preview = offsets.map(offset => {
+                const i = offset + 1;
                 const id = index(offset);
                 items[id].hidden = false;
-                const zIndex = offset === 0 ? 2 : offset === 1 ? 1 : 0;
-                const frames = [slots[i + 1], slots[i]].map(slot => ({ ...slot, zIndex }));
+                // 두 사진의 크기가 역전될 때 중앙으로 들어오는 사진을 앞으로 올린다.
+                // 놓은 뒤에는 이동 또는 복귀할 위치의 겹침 순서를 그대로 사용한다.
+                const home = { ...slots[i + 1], zIndex: offset === 0 ? 2 : offset === 1 ? 1 : 0 };
+                const end = { ...slots[Math.max(0, i)], zIndex: offset === 1 ? 2 : offset === 0 ? 1 : 0 };
+                const frames = [drag.snapshot?.[id] || home, end];
                 const animation = images[id].animate(frames, { duration: 1000, fill: 'both' });
                 animation.pause();
-                return animation;
+                return { animation, home, end };
             });
         }
         // 시간 대신 포인터 이동 거리로 애니메이션 진행률을 제어한다.
         const travel = (panel.clientWidth + drag.width) / 4;
         const progress = Math.min(1, Math.abs(dx) / travel);
-        drag.preview?.forEach(animation => { animation.currentTime = progress * 1000; });
+        drag.preview?.forEach(({ animation }) => { animation.currentTime = progress * 1000; });
     }
 
     // 중앙 사진의 15% 이상 끌거나 짧고 빠르게 넘기면 한 칸만 이동한다.
     function endDrag(event) {
+        trackDrag(event);
         if (drag?.id !== event.pointerId) return;
-        if (!drag.horizontal) return clearDrag();
+        // 좌우 사진을 클릭하거나 탭하면 화살표와 같은 방식으로 한 칸 이동한다.
+        if (!drag.horizontal) {
+            const { clickStep } = drag;
+            clearDrag();
+            if (clickStep) move(clickStep);
+            return;
+        }
         const dx = event.clientX - drag.x;
         const distance = Math.abs(dx);
-        const flick = distance >= 20 && distance > (event.timeStamp - drag.time) * 0.55;
-        previewDrag(event);
+        const first = drag.samples[0];
+        const elapsed = Math.min(100, event.timeStamp - first.time);
+        const recent = (event.clientX - first.x) * Math.sign(dx);
+        const flick = distance >= 20 && recent >= 12 && recent > elapsed * 0.55;
         const step = distance >= drag.width * 0.15 || flick ? -Math.sign(dx) : 0;
         if (!drag.preview) {
             clearDrag();
@@ -103,17 +162,18 @@ function initGallery(panel) {
             return;
         }
         // 놓은 순간의 사진 크기와 위치에서 목표 지점까지 기존 가속도로 이어간다.
-        const animations = drag.preview;
+        const preview = drag.preview;
         drag.preview = null;
         clearDrag();
-        animations.forEach(animation => {
+        const animations = preview.map(({ animation, home, end }) => {
             const image = animation.effect.target;
-            const target = animation.effect.getKeyframes()[step ? 1 : 0];
-            const { transform, width, height, zIndex } = target;
-            animation.effect.setKeyframes([{ ...frame(image), zIndex }, { transform, width, height, zIndex }]);
+            const target = step ? end : home;
+            const start = { ...frame(image), zIndex: target.zIndex, opacity: getComputedStyle(image).opacity };
+            animation.effect.setKeyframes([start, target]);
             animation.effect.updateTiming(timing(step));
             animation.currentTime = 0;
             animation.play();
+            return animation;
         });
         render(current + step);
         animations.forEach(animation => { animation.effect.target.closest('figure').hidden = false; });
@@ -134,9 +194,17 @@ function initGallery(panel) {
     }
     window.addEventListener('blur', clearDrag);
 
+    // 드래그 미리보기 중에는 번호를 유지하고 확정된 객실만 진행 바에 반영한다.
+    function updatePagination() {
+        const number = current + 1;
+        page.textContent = String(number).padStart(2, '0');
+        track.style.setProperty('--current', number);
+    }
+
     // 양 끝에서도 같은 세 위치를 순환한다. 화면 밖의 객실은 노출하지 않는다.
     function render(index) {
         current = (index + count) % count;
+        updatePagination();
         items.forEach((item, i) => {
             const offset = (i - current + count) % count;
             item.hidden = offset > 1 && offset < count - 1;
@@ -159,6 +227,10 @@ function initGallery(panel) {
 
     function finishMotion() {
         clearDrag();
+        stopMotion();
+    }
+
+    function stopMotion() {
         if (!motion) return;
         motion.forEach(animation => animation.cancel());
         motion = null;
@@ -209,9 +281,10 @@ function initGallery(panel) {
         ));
         motion = animations;
         await Promise.allSettled(animations.map(animation => animation.finished));
-        if (motion === animations) finishMotion();
+        if (motion === animations) stopMotion();
     }
 
+    updatePagination();
     for (const button of panel.querySelectorAll('.rooms__arrow')) {
         const step = button.classList.contains('rooms__arrow--next') ? 1 : -1;
         button.addEventListener('click', () => move(step));
@@ -225,7 +298,7 @@ function initGallery(panel) {
     };
 }
 
-export function initRooms(root) {
+function initRooms(root) {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
     const reset = panels.map(initGallery);

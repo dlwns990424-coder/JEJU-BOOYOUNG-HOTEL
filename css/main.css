@@ -127,15 +127,13 @@
     align-items: start;
 }
 
-@media (width > 1024px) {
-    .rooms__item img {
-        cursor: grab;
-    }
+.rooms__item img {
+    cursor: grab;
+}
 
-    .rooms__gallery.is-dragging,
-    .rooms__gallery.is-dragging .rooms__item img {
-        cursor: grabbing;
-    }
+.rooms__gallery.is-dragging,
+.rooms__gallery.is-dragging .rooms__item img {
+    cursor: grabbing;
 }
 
 /* 사진만 이동시키고 컨트롤과 설명은 기존 그리드 위치에 유지한다. */
@@ -257,10 +255,24 @@
 }
 
 .rooms__track {
-    --fill: calc(100% * var(--current, 1) / var(--total));
     flex: 1;
     height: 2px;
-    background: linear-gradient(to right, var(--color-ocean) var(--fill), var(--color-track) var(--fill));
+    background: var(--color-track);
+}
+
+.rooms__track::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--color-ocean);
+    transform-origin: left;
+    transform: scaleX(calc(var(--current, 1) / var(--total)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rooms__track::before {
+        transition: transform 500ms cubic-bezier(.25,.75,.25,1);
+    }
 }
 
 .rooms__more {
