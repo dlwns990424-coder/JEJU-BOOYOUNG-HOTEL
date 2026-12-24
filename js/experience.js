@@ -1,21 +1,28 @@
 'use strict';
 
 function initExperience() {
-    const pending = new Set(document.querySelectorAll('.experience__media, .experience__title'));
+    const textSelector = '.experience__title, .experience__description, .button--underline';
+    const pending = new Set(document.querySelectorAll('.experience__media, .experience__item'));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     if (!pending.size || reduced.matches || !('IntersectionObserver' in window)) return;
 
     let observer;
 
-    // 제목은 원래 위치에서 감지하고 설명과 버튼까지 한 번에 시작한다.
+    // 사진은 개별 감지하고, 텍스트는 제목을 건너뛰어도 설명이나 버튼에서 감지한다.
+    function targets(group) {
+        return group.matches('.experience__media') ? [group] : group.querySelectorAll(textSelector);
+    }
+
+    // 같은 항목의 여러 요소가 동시에 진입해도 한 번만 재생하고 감지를 함께 종료한다.
     function reveal(target) {
-        if (!pending.delete(target)) return;
-        if (target.matches('.experience__title')) {
-            target.closest('.experience__item').classList.replace('is-waiting', 'is-entering');
+        const group = target.closest('.experience__media, .experience__item');
+        if (!pending.delete(group)) return;
+        if (group.matches('.experience__item')) {
+            group.classList.replace('is-waiting', 'is-entering');
         } else {
-            target.classList.add('is-revealed');
+            group.classList.add('is-revealed');
         }
-        observer.unobserve(target);
+        targets(group).forEach(element => observer.unobserve(element));
         if (!pending.size) {
             observer.disconnect();
             window.removeEventListener('resize', observe);
@@ -27,7 +34,7 @@ function initExperience() {
         pending.forEach(reveal);
     }
 
-    // 사진과 제목을 각각 화면 높이의 90% 지점에서 한 번씩 공개한다.
+    // 화면 크기가 바뀌어도 사진과 텍스트의 등장 기준을 화면 높이의 90%로 유지한다.
     function observe() {
         observer?.disconnect();
         observer = new IntersectionObserver(entries => {
@@ -35,16 +42,12 @@ function initExperience() {
                 if (entry.isIntersecting) reveal(entry.target);
             }
         }, { rootMargin: `0px 0px -${Math.round(innerHeight * 0.1)}px 0px` });
-        pending.forEach(target => observer.observe(target));
+        pending.forEach(group => targets(group).forEach(element => observer.observe(element)));
     }
 
     observe();
-    pending.forEach(target => {
-        if (target.matches('.experience__title')) {
-            target.closest('.experience__item').classList.add('is-waiting');
-        } else {
-            target.classList.add('is-covered');
-        }
+    pending.forEach(group => {
+        group.classList.add(group.matches('.experience__item') ? 'is-waiting' : 'is-covered');
     });
     window.addEventListener('resize', observe);
     reduced.addEventListener('change', showAll);
