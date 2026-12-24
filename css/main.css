@@ -467,6 +467,26 @@
     }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .experience__media {
+        position: relative;
+    }
+
+    .experience__media.is-covered::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--color-white);
+        pointer-events: none;
+        transform-origin: bottom;
+    }
+
+    .experience__media.is-covered.is-revealed::after {
+        transform: scaleY(0);
+        transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
+    }
+}
+
 .experience__image {
     width: 100%;
     aspect-ratio: var(--image-ratio);
