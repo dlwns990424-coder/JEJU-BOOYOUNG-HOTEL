@@ -127,13 +127,9 @@
     align-items: start;
 }
 
-.rooms__item img {
-    cursor: grab;
-}
-
 .rooms__gallery.is-dragging,
-.rooms__gallery.is-dragging .rooms__item img {
-    cursor: grabbing;
+.rooms__item img {
+    cursor: pointer;
 }
 
 /* 사진만 이동시키고 컨트롤과 설명은 기존 그리드 위치에 유지한다. */
@@ -207,7 +203,8 @@
     grid-area: 2 / 1;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 32px;
     width: min(100%, 676px);
     min-height: 44px;
     margin: 26px auto 24px;
@@ -386,6 +383,7 @@
 
     .rooms__controls {
         max-width: 400px;
+        gap: min(16px, 5%);
         margin-block: 16px;
     }
 
@@ -625,12 +623,8 @@
     margin-top: 60px;
     overflow: clip;
     touch-action: pan-y pinch-zoom;
-    cursor: grab;
+    cursor: pointer;
     user-select: none;
-}
-
-.offers__viewport.is-dragging {
-    cursor: grabbing;
 }
 
 .offers__list {
@@ -676,6 +670,20 @@
     width: 106%;
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .offer-card__image img {
+        transition: transform 0.5s ease;
+    }
+
+    .offers__viewport:not(.is-dragging) .offer-card:hover .offer-card__image img {
+        transform: translateX(-50%) scale(1.05);
+    }
+
+    .offers__viewport.is-dragging .offer-card__image img {
+        transition: none;
+    }
+}
+
 .offer-card__content {
     flex: 1;
     display: flex;
@@ -703,11 +711,14 @@
 }
 
 .offers__controls {
+    --arrow-size: 56px;
+    --arrow-gap: 32px;
     display: grid;
-    grid-template-columns: 56px 1fr 56px;
+    grid-template-columns: var(--arrow-size) 1fr var(--arrow-size);
+    width: calc(50% + var(--arrow-size) + var(--arrow-gap));
+    margin-inline: auto;
     align-items: center;
-    gap: 32px;
-    margin-bottom: 30px;
+    gap: var(--arrow-gap);
     color: var(--color-navy);
 }
 
@@ -746,10 +757,6 @@
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
-}
-
-.offers .button--underline {
-    vertical-align: top;
 }
 
 @media (max-width: 1024px) {
@@ -798,8 +805,8 @@
     }
 
     .offers__controls {
-        grid-template-columns: 48px 1fr 48px;
-        margin-block: 32px 28px;
+        --arrow-size: 48px;
+        margin-top: 32px;
     }
 
     .offers__arrow svg {
@@ -859,7 +866,8 @@
 
     .offers__controls {
         display: block;
-        margin-block: 24px;
+        width: 50%;
+        margin-top: 24px;
     }
 
     .offers__arrow {
