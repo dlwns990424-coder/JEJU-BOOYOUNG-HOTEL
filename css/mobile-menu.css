@@ -148,17 +148,59 @@ html:has(.mobile-menu:modal) {
 }
 
 .mobile-menu__trigger[aria-expanded="true"]::after {
-    display: none;
+    transform: translate(50%, -50%) rotate(0deg);
 }
 
+/* 목록 길이에 맞게 펼치고 접힌 상태에서는 여백도 남기지 않는다. */
 .mobile-menu__submenu {
-    padding-bottom: 10px;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
     font-size: 0.875rem;
+}
+
+.mobile-menu__submenu:not([inert]) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.mobile-menu__submenu ul {
+    overflow: hidden;
 }
 
 .mobile-menu__submenu li {
     padding-inline: 16px;
     line-height: 44px;
+    cursor: pointer;
+}
+
+.mobile-menu__submenu li:last-child {
+    margin-bottom: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mobile-menu__trigger:hover {
+        color: var(--color-navy);
+    }
+
+    .mobile-menu__submenu li:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-menu__submenu {
+        transition: grid-template-rows 250ms ease, opacity var(--transition-fast);
+    }
+
+    .mobile-menu__trigger {
+        transition: color var(--transition-fast);
+    }
+
+    .mobile-menu__trigger::after {
+        transition: transform var(--transition-fast);
+    }
 }
 
 .mobile-menu__utility {

@@ -1,8 +1,51 @@
+function initAccordion(body) {
+    const buttons = body.querySelectorAll('.mobile-menu__trigger');
+    let active = null;
+
+    // 버튼의 펼침 상태와 하위 목록의 접근 가능 여부를 함께 갱신한다.
+    function setExpanded(button, expanded) {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-expanded', String(expanded));
+        panel.inert = !expanded;
+    }
+
+    function resetAccordion() {
+        if (active) setExpanded(active, false);
+        active = null;
+    }
+
+    // 이전 목록이 접히면서 제목이 밀리면 메뉴 내부에서만 위치를 보정한다.
+    async function toggleSubmenu(event) {
+        const button = event.currentTarget;
+        const wasOpen = active === button;
+        resetAccordion();
+        if (wasOpen) return;
+        active = button;
+        setExpanded(button, true);
+
+        const transitions = body.getAnimations({ subtree: true });
+        await Promise.allSettled(transitions.map(animation => animation.finished));
+        if (active !== button) return;
+        const bounds = body.getBoundingClientRect();
+        const title = button.getBoundingClientRect();
+        const first = button.nextElementSibling.querySelector('li').getBoundingClientRect();
+        const offset = title.top - bounds.top;
+        body.scrollTop += Math.min(offset, Math.max(0, first.bottom - bounds.bottom));
+    }
+
+    for (const button of buttons) {
+        button.addEventListener('click', toggleSubmenu);
+        button.disabled = false;
+    }
+    return resetAccordion;
+}
+
 export function initMobileMenu(header, desktop, closeHeaderPanels) {
     const trigger = header.querySelector('.header__menu-toggle');
     const menu = document.getElementById(trigger.getAttribute('aria-controls'));
     const closeButton = menu.querySelector('.mobile-menu__close');
     const body = menu.querySelector('.mobile-menu__body');
+    const resetAccordion = initAccordion(body);
     let startedOutside = false;
 
     // 다른 헤더 패널을 먼저 정리해 딤이 겹치지 않도록 한다.
@@ -20,6 +63,8 @@ export function initMobileMenu(header, desktop, closeHeaderPanels) {
         startedOutside = false;
         trigger.setAttribute('aria-expanded', 'false');
         menu.close();
+        // 패널이 사라진 후 접어 퇴장 중 목록 높이가 바뀌지 않게 한다.
+        resetAccordion();
         menu.classList.remove('is-closing');
         const target = desktop.matches ? header.querySelector('.header__logo a') : trigger;
         target.focus({ preventScroll: true });
