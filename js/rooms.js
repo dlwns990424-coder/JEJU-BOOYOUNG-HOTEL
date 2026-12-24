@@ -4,7 +4,8 @@
 const roomsRoot = document.querySelector('.rooms');
 if (roomsRoot) initRooms(roomsRoot);
 
-function initGallery(panel) {
+function initGallery(panel, announce) {
+    const pendingSteps = [];
     const items = [...panel.querySelectorAll('.rooms__item')];
     const images = items.map(item => item.querySelector('img'));
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,6 +27,7 @@ function initGallery(panel) {
         const inPhotoRow = motion && event.target === panel
             && event.clientY - panel.getBoundingClientRect().top < parseFloat(panel.style.getPropertyValue('--photo-height'));
         if (!images.includes(event.target) && !inPhotoRow) return;
+        pendingSteps.length = 0;
         if (!touch) event.preventDefault();
         panel.setPointerCapture(event.pointerId);
         drag = {
@@ -146,7 +148,7 @@ function initGallery(panel) {
         if (!drag.horizontal) {
             const { clickStep } = drag;
             clearDrag();
-            if (clickStep) move(clickStep);
+            if (clickStep) requestMove(clickStep);
             return;
         }
         const dx = event.clientX - drag.x;
@@ -203,15 +205,19 @@ function initGallery(panel) {
 
     // 양 끝에서도 같은 세 위치를 순환한다. 화면 밖의 객실은 노출하지 않는다.
     function render(index) {
+        const previous = current;
         current = (index + count) % count;
         updatePagination();
         items.forEach((item, i) => {
             const offset = (i - current + count) % count;
             item.hidden = offset > 1 && offset < count - 1;
+            // 좌우 사진은 시각적 미리보기로만 남기고 중앙 객실의 대체 텍스트만 제공한다.
+            images[i].setAttribute('aria-hidden', String(offset !== 0));
             item.classList.toggle('rooms__item--previous', offset === count - 1);
             item.classList.toggle('rooms__item--current', offset === 0);
             item.classList.toggle('rooms__item--next', offset === 1);
         });
+        if (current !== previous && !panel.hidden) announce(panel);
     }
 
     // 기기별 CSS에서 정한 실제 사진 위치와 크기를 이동 기준으로 사용한다.
@@ -226,6 +232,7 @@ function initGallery(panel) {
     }
 
     function finishMotion() {
+        pendingSteps.length = 0;
         clearDrag();
         stopMotion();
     }
@@ -281,13 +288,22 @@ function initGallery(panel) {
         ));
         motion = animations;
         await Promise.allSettled(animations.map(animation => animation.finished));
-        if (motion === animations) stopMotion();
+        if (motion !== animations) return;
+        stopMotion();
+        if (pendingSteps.length && !drag) move(pendingSteps.shift());
     }
 
-    updatePagination();
+    // 연속 클릭은 순서대로 재생하고 탭 변경이나 직접 드래그 시 남은 입력을 비운다.
+    function requestMove(step) {
+        if (drag || panel.hidden) return;
+        if (motion) pendingSteps.push(step);
+        else move(step);
+    }
+
+    render(0);
     for (const button of panel.querySelectorAll('.rooms__arrow')) {
         const step = button.classList.contains('rooms__arrow--next') ? 1 : -1;
-        button.addEventListener('click', () => move(step));
+        button.addEventListener('click', () => requestMove(step));
         button.disabled = false;
     }
     window.addEventListener('resize', finishMotion);
@@ -301,12 +317,21 @@ function initGallery(panel) {
 function initRooms(root) {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    const reset = panels.map(initGallery);
+    const status = root.querySelector('.rooms__status');
+    // 포커스를 옮기지 않고 활성 객실의 이름과 순서를 한 번에 안내한다.
+    function announce(panel) {
+        const name = panel.querySelector('.rooms__item--current h3').textContent.trim();
+        const number = Number(panel.querySelector('.rooms__current').textContent);
+        const total = Number(panel.querySelector('.rooms__total').textContent);
+        status.textContent = `${name}, 전체 ${total}개 객실 중 ${number}번째`;
+    }
+    const reset = panels.map(panel => initGallery(panel, announce));
     let current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
 
     // 선택 상태와 노출 영역을 즉시 맞춰 연속 입력 시에도 마지막 선택만 표시한다.
     function selectTab(index) {
         if (index === current) return;
+        panels[current].hidden = true;
         reset[current]();
         tabs.forEach((tab, i) => {
             const selected = i === index;
@@ -316,6 +341,7 @@ function initRooms(root) {
             panels[i].classList.toggle('is-selected', selected);
         });
         current = index;
+        announce(panels[current]);
     }
 
     // 좌우 방향키는 양 끝에서 순환한다. Enter와 Space는 버튼 기본 클릭을 사용한다.
