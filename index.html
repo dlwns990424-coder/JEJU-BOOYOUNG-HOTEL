@@ -626,7 +626,7 @@
                 <h2 class="section-title" id="offers-title" lang="en">Special Offers</h2>
                 <p class="offers__description">제주 부영호텔&amp;리조트에서 특별한 혜택을 만나보세요.</p>
 
-                <div class="offers__viewport">
+                <div class="offers__viewport" role="group" aria-label="특별 혜택 상품 목록">
                     <ul class="offers__list">
                         <li class="offers__item offers__item--single">
                             <article class="offer-card">
@@ -722,6 +722,8 @@
                     </ul>
                 </div>
 
+                <span hidden id="offers-help">좌우 방향키로 이전 또는 다음 상품을 확인하세요.</span>
+                <span class="visually-hidden offers__status" role="status" aria-atomic="true"></span>
                 <div class="offers__controls">
                     <button class="offers__arrow" type="button" aria-label="이전 상품" disabled>
                         <svg width="48" height="24" viewBox="0 0 48 24" aria-hidden="true">

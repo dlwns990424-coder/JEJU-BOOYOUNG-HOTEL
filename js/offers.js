@@ -12,6 +12,9 @@ function initOffers(list) {
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const viewport = list.closest('.offers__viewport');
+    const status = list.closest('.offers').querySelector('.offers__status');
+    const mobile = matchMedia('(width < 768px)');
+    let lastAnnounced = items[0];
     let drag = null;
     let target = items[0];
     let distance = 0;
@@ -25,11 +28,36 @@ function initOffers(list) {
         track.style.setProperty('--offer-progress', current / items.length);
     }
 
+    // 화살표가 숨겨지는 모바일에서만 카드 영역을 탭 이동 순서에 추가한다.
+    function syncKeyboard() {
+        if (mobile.matches) {
+            viewport.tabIndex = 0;
+            viewport.setAttribute('aria-describedby', 'offers-help');
+        } else {
+            viewport.removeAttribute('tabindex');
+            viewport.removeAttribute('aria-describedby');
+        }
+    }
+
+    // 전환이 끝난 뒤 온전히 보이는 카드만 읽도록 하고, 취소나 리사이즈 시 중복 안내를 막는다.
+    function syncAccessibility() {
+        const bounds = viewport.getBoundingClientRect();
+        for (const item of items) {
+            const box = item.getBoundingClientRect();
+            const visible = box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+            item.setAttribute('aria-hidden', String(!visible));
+        }
+        if (lastAnnounced === target) return;
+        lastAnnounced = target;
+        const title = target.querySelector('.offer-card__title').textContent.trim();
+        status.textContent = `${title}, 전체 ${items.length}개 상품 중 ${list.dataset.current}번째`;
+    }
+
     // 카드 시작점 사이의 거리로 반응형 너비와 간격을 소수점까지 함께 측정한다.
     function measureStep() {
         const [first, second] = list.children;
         const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-        if (step === distance) return;
+        if (step === distance) return syncAccessibility();
         resetInput();
         distance = step;
     }
@@ -68,6 +96,7 @@ function initOffers(list) {
         motion = null;
         while (list.firstElementChild !== target) list.append(list.firstElementChild);
         list.style.removeProperty('--offer-offset');
+        syncAccessibility();
         const next = pendingStep;
         pendingStep = 0;
         if (next) move(next);
@@ -151,6 +180,15 @@ function initOffers(list) {
         if (drag && !event.isPrimary && event.pointerType === 'touch') resetInput();
     }, true);
     window.addEventListener('blur', resetInput);
+
+    syncKeyboard();
+    mobile.addEventListener('change', syncKeyboard);
+    viewport.addEventListener('keydown', event => {
+        if (!mobile.matches || event.target !== viewport || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
 
     measureStep();
     const observer = new ResizeObserver(measureStep);
