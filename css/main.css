@@ -660,11 +660,11 @@
     max-width: none;
 }
 
-.offers__item:nth-child(2) img {
+.offers__item:nth-child(3n + 2) img {
     width: 115%;
 }
 
-.offers__item:nth-child(3) img {
+.offers__item:nth-child(3n) img {
     width: 106%;
 }
 
@@ -762,7 +762,7 @@
         margin-top: -5%;
     }
 
-    .offers__item:first-child img {
+    .offers__item:nth-child(3n + 1) img {
         margin-top: -14%;
     }
 
@@ -817,7 +817,7 @@
         margin-top: 0;
     }
 
-    .offers__item:first-child img {
+    .offers__item:nth-child(3n + 1) img {
         margin-top: -4%;
     }
 
