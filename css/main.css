@@ -130,7 +130,6 @@
 @media (width > 1024px) {
     .rooms__item img {
         cursor: grab;
-        user-select: none;
     }
 
     .rooms__gallery.is-dragging,
@@ -159,6 +158,8 @@
 }
 
 .rooms__item img {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
     grid-area: 1 / 1;
     width: 27.778%;
     margin-top: 6.528%;

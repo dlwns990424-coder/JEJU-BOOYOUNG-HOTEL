@@ -10,12 +10,14 @@ function initGallery(panel) {
 
     // 포인터가 사진 밖으로 나가도 놓는 순간까지 추적한다.
     function startDrag(event) {
-        if (!desktop.matches || motion || drag || event.pointerType !== 'mouse'
-            || event.button !== 0 || !images.includes(event.target)) return;
-        event.preventDefault();
+        const touch = event.pointerType === 'touch';
+        if (!touch && (event.pointerType !== 'mouse' || !desktop.matches)) return;
+        if (motion || drag || !event.isPrimary || event.button !== 0 || !images.includes(event.target)) return;
+        if (!touch) event.preventDefault();
         panel.setPointerCapture(event.pointerId);
         drag = {
-            id: event.pointerId, x: event.clientX, time: event.timeStamp,
+            id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp,
+            horizontal: !touch,
             width: images[current].getBoundingClientRect().width,
         };
         panel.classList.add('is-dragging');
@@ -38,6 +40,19 @@ function initGallery(panel) {
         panel.classList.remove('is-moving');
         panel.style.removeProperty('--photo-height');
         render(current);
+    }
+
+    // 손가락의 작은 흔들림은 무시하고 세로 이동은 브라우저 스크롤에 맡긴다.
+    function trackDrag(event) {
+        if (drag?.id !== event.pointerId) return;
+        if (!drag.horizontal) {
+            const dx = Math.abs(event.clientX - drag.x);
+            const dy = Math.abs(event.clientY - drag.y);
+            if (Math.max(dx, dy) < 8) return;
+            if (dy >= dx) return clearDrag();
+            drag.horizontal = true;
+        }
+        previewDrag(event);
     }
 
     // 양 끝에 화면 밖 위치를 더해 네 장이 빈틈없이 한 칸씩 이동하도록 한다.
@@ -67,7 +82,7 @@ function initGallery(panel) {
                 return animation;
             });
         }
-        // 시간 대신 마우스 이동 거리로 애니메이션 진행률을 제어한다.
+        // 시간 대신 포인터 이동 거리로 애니메이션 진행률을 제어한다.
         const travel = (panel.clientWidth + drag.width) / 4;
         const progress = Math.min(1, Math.abs(dx) / travel);
         drag.preview?.forEach(animation => { animation.currentTime = progress * 1000; });
@@ -76,6 +91,7 @@ function initGallery(panel) {
     // 중앙 사진의 15% 이상 끌거나 짧고 빠르게 넘기면 한 칸만 이동한다.
     function endDrag(event) {
         if (drag?.id !== event.pointerId) return;
+        if (!drag.horizontal) return clearDrag();
         const dx = event.clientX - drag.x;
         const distance = Math.abs(dx);
         const flick = distance >= 20 && distance > (event.timeStamp - drag.time) * 0.55;
@@ -105,7 +121,11 @@ function initGallery(panel) {
     }
 
     panel.addEventListener('pointerdown', startDrag);
-    panel.addEventListener('pointermove', previewDrag);
+    panel.addEventListener('pointermove', trackDrag);
+    // 두 번째 손가락이 사진 밖에 닿아도 스와이프를 취소하고 확대를 허용한다.
+    window.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch' && !event.isPrimary) clearDrag();
+    }, true);
     panel.addEventListener('pointerup', endDrag);
     for (const type of ['pointercancel', 'lostpointercapture']) {
         panel.addEventListener(type, event => {
