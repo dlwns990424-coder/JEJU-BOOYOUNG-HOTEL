@@ -75,7 +75,7 @@ function initLanguage(header, closeGnb) {
     return closeLanguage;
 }
 
-function initBooking(header, { root, openSheet, cancel }, closeMenus) {
+function initBooking(header, { root, openSheet, cancel, showVisualPreview }, closeMenus) {
     const button = header.querySelector('.header__reservation button');
     const property = root.querySelector('.reservation__property');
     const mobile = matchMedia('(width < 768px)');
@@ -85,6 +85,7 @@ function initBooking(header, { root, openSheet, cancel }, closeMenus) {
         if (!root.classList.contains('is-docked')) return;
         cancel(false);
         root.classList.remove('is-docked');
+        showVisualPreview(false);
         header.classList.remove('is-booking-open');
         button.setAttribute('aria-expanded', 'false');
         if (restoreFocus) button.focus({ preventScroll: true });
@@ -102,11 +103,12 @@ function initBooking(header, { root, openSheet, cancel }, closeMenus) {
         }
     }
 
-    // 메인 비주얼에서도 같은 예약 바를 헤더 아래로 옮겨 중복 노출을 막는다.
+    // 헤더에서 조건을 변경하는 동안에도 비주얼 하단의 예약 정보를 유지한다.
     button.addEventListener('click', event => {
         closeMenus();
         if (mobile.matches) return openSheet(event);
         if (root.classList.contains('is-docked')) return closeBooking(true);
+        showVisualPreview(true);
         root.classList.add('is-docked');
         header.classList.add('is-booking-open');
         button.setAttribute('aria-expanded', 'true');

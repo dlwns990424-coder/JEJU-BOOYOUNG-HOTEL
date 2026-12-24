@@ -14,6 +14,24 @@
     line-height: 1.625rem;
 }
 
+/* 헤더와 예약 바 아래에서만 배경을 가리고, 모달이 뜨면 자체 배경에 맡긴다. */
+.main-visual:has(.reservation.is-docked)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 18;
+    background: rgb(0 0 0 / 25%);
+}
+
+.main-visual:has(.is-docked dialog:modal)::after {
+    visibility: hidden;
+}
+
+/* 모달 전환 중에도 두 배경이 겹치거나 잠시 밝아지지 않게 한다. */
+.reservation.is-docked dialog::backdrop {
+    transition: none;
+}
+
 /* 같은 예약 바를 헤더 아래에서 사용할 때도 기존 열 너비를 유지한다. */
 .reservation.is-docked {
     position: fixed;
@@ -41,6 +59,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .main-visual:has(.reservation.is-docked)::after {
+        transition: opacity 220ms ease-out;
+    }
+
+    @starting-style {
+        .main-visual:has(.reservation.is-docked)::after { opacity: 0; }
+    }
+
     .reservation.is-docked {
         animation: booking-enter 220ms ease-out;
     }
