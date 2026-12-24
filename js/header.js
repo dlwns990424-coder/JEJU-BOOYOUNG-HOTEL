@@ -150,9 +150,10 @@ export function initHeader(header, booking) {
         }, 150);
     }
 
-    // 키보드로 언어를 고르는 중에는 포인터가 지나가도 목록을 유지한다.
+    // 키보드로 열린 메뉴를 탐색할 때는 포인터가 지나가도 현재 분류를 유지한다.
     function canHover(event) {
         return event.pointerType === 'mouse'
+            && (panel.hidden || !nav.querySelector(':focus-visible'))
             && !header.querySelector('.header__language:has([aria-expanded="true"]) :focus-visible');
     }
 
@@ -177,7 +178,8 @@ export function initHeader(header, booking) {
             else openGnb(trigger);
         });
         trigger.addEventListener('focus', () => {
-            if (!panel.hidden) setActiveItem(trigger);
+            // 클릭 직전의 포커스로 새 분류가 이미 열린 것으로 처리되지 않게 한다.
+            if (!panel.hidden && trigger.matches(':focus-visible')) setActiveItem(trigger);
         });
         trigger.addEventListener('keydown', event => {
             if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
@@ -194,7 +196,7 @@ export function initHeader(header, booking) {
             focusItem(items[(index + step + items.length) % items.length]);
         });
         list.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse' && !panel.hidden && !nav.querySelector(':focus-visible')) setActiveItem(trigger);
+            if (!panel.hidden && canHover(event)) setActiveItem(trigger);
         });
         list.addEventListener('focusin', () => setActiveItem(trigger));
     }
@@ -210,7 +212,13 @@ export function initHeader(header, booking) {
     document.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || panel.hidden) return;
         event.preventDefault();
-        if (nav.contains(document.activeElement)) active.focus();
+        // 강조 상태와 별개로 실제 하위 목록에 연결된 대분류로 복귀한다.
+        const focused = document.activeElement;
+        if (nav.contains(focused)) {
+            const list = focused.closest('.gnb__submenu');
+            const owner = list ? document.getElementById(list.getAttribute('aria-labelledby')) : focused;
+            owner.focus({ preventScroll: true });
+        }
         closeGnb();
     });
     desktop.addEventListener('change', () => {

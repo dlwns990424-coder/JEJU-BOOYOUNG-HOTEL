@@ -115,7 +115,12 @@ export function initMobileMenu(header, desktop, closeHeaderPanels) {
         startedOutside = false;
     });
     desktop.addEventListener('change', () => {
-        if (desktop.matches && menu.open) finishClose();
+        if (!desktop.matches) return;
+        if (menu.open) return finishClose();
+        // 메뉴를 열기 전에 버튼만 탐색하던 경우에도 PC 전환 시 포커스를 이어 준다.
+        if (document.activeElement === trigger) {
+            header.querySelector('.header__logo a').focus({ preventScroll: true });
+        }
     });
     trigger.disabled = false;
     closeButton.disabled = false;
