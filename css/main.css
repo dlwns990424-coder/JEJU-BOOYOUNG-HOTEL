@@ -483,7 +483,36 @@
 
     .experience__media.is-covered.is-revealed::after {
         transform: scaleY(0);
-        transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
+        transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
+    }
+
+    .experience__title {
+        --entry-x: -60px;
+    }
+
+    .experience__description {
+        --entry-x: -40px;
+        --entry-delay: 0.15s;
+    }
+
+    .experience .button--underline {
+        --entry-x: -30px;
+        --entry-delay: 0.3s;
+    }
+
+    .experience__item.is-waiting > :is(.experience__title, .experience__description, .button--underline) {
+        opacity: 0;
+    }
+
+    .experience__item.is-entering > :is(.experience__title, .experience__description, .button--underline) {
+        animation: experience-enter 0.9s ease-out var(--entry-delay, 0s) backwards;
+    }
+
+    @keyframes experience-enter {
+        from {
+            opacity: 0;
+            translate: var(--entry-x) 0;
+        }
     }
 }
 
