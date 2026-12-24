@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/mobile-menu.css">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/reservation.css">
     <link rel="stylesheet" href="css/calendar.css">
@@ -126,7 +127,8 @@
                 </li>
             </ul>
 
-            <button class="header__menu-toggle" type="button" aria-label="전체 메뉴" disabled>
+            <button class="header__menu-toggle" type="button" aria-label="전체 메뉴" disabled
+                aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
                 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M4 5H20 M4 12H20 M4 19H20" stroke="currentColor"
                           stroke-width="1.6" stroke-linecap="round"/>
@@ -134,6 +136,91 @@
             </button>
         </div>
     </header>
+
+    <dialog class="mobile-menu" id="mobile-menu" aria-label="전체 메뉴">
+        <div class="mobile-menu__top">
+            <img src="img/logo/logo-header-color.png" width="194" height="31" alt="제주 부영호텔 앤 리조트">
+            <button class="mobile-menu__close" type="button" aria-label="전체 메뉴 닫기" disabled></button>
+        </div>
+        <div class="mobile-menu__body">
+            <nav aria-label="주 메뉴">
+                <ul>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-about">ABOUT US</button>
+                        <ul class="mobile-menu__submenu" id="menu-about" hidden>
+                            <li>호텔 소개</li>
+                            <li>오시는 길</li>
+                            <li>제주 관광정보</li>
+                        </ul>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-accommodation">ROOMS</button>
+                        <ul class="mobile-menu__submenu" id="menu-accommodation" hidden>
+                            <li>호텔</li>
+                            <li>리조트</li>
+                        </ul>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-dining">DINING</button>
+                        <ul class="mobile-menu__submenu" id="menu-dining" hidden>
+                            <li>다이아몬드</li>
+                            <li>루비</li>
+                            <li>펄</li>
+                            <li>원앙</li>
+                        </ul>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-facilities">FACILITIES</button>
+                        <ul class="mobile-menu__submenu" id="menu-facilities" hidden>
+                            <li>실내수영장</li>
+                            <li>실외수영장</li>
+                            <li>사우나</li>
+                            <li>피트니스</li>
+                            <li>키즈카페</li>
+                            <li>마사지</li>
+                            <li>부대시설</li>
+                        </ul>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-wedding">WEDDING</button>
+                        <ul class="mobile-menu__submenu" id="menu-wedding" hidden>
+                            <li>웨딩홀</li>
+                            <li>우정홀</li>
+                            <li>에메랄드</li>
+                            <li>사파이어</li>
+                            <li>보드룸 Ⅰ</li>
+                            <li>보드룸 Ⅱ</li>
+                            <li>보드룸 Ⅲ</li>
+                        </ul>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-special">OFFERS</button>
+                        <ul class="mobile-menu__submenu" id="menu-special" hidden>
+                            <li>패키지</li>
+                            <li>프로모션</li>
+                            <li>이벤트</li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-menu__utility">
+                <span lang="en">LOGIN</span>
+                <span lang="en">JOIN</span>
+                <select aria-label="언어 선택" disabled>
+                    <option value="ko" lang="ko">한국어</option>
+                    <option value="en" lang="en">English</option>
+                    <option value="zh" lang="zh">中文</option>
+                    <option value="ja" lang="ja">日本語</option>
+                </select>
+            </div>
+        </div>
+    </dialog>
 
     <main id="main" tabindex="-1">
         <section class="main-visual" aria-labelledby="visual-title">

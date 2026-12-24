@@ -1,0 +1,169 @@
+/* 전체 메뉴는 태블릿에서 우측 패널, 모바일에서 전체 화면으로 표시한다. */
+.mobile-menu {
+    --menu-padding: 32px;
+    --menu-line: #d6e3e9;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(420px, 100%);
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-white);
+    color: var(--color-navy);
+}
+
+.mobile-menu[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-menu::backdrop {
+    background: rgb(0 0 0 / 33.333%);
+}
+
+.mobile-menu__top,
+.mobile-menu__trigger,
+.mobile-menu__utility {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mobile-menu__top {
+    flex: none;
+    min-height: 80px;
+    padding-inline: var(--menu-padding);
+    border-bottom: 1px solid var(--menu-line);
+}
+
+.mobile-menu__top img {
+    max-width: calc(100% - 44px);
+}
+
+.mobile-menu__close {
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+}
+
+/* 닫기와 펼침 기호의 두 선은 같은 중심에 맞춘다. */
+.mobile-menu__close,
+.mobile-menu__trigger {
+    position: relative;
+    --symbol-size: 22px;
+    --symbol-center: 50%;
+    --rotation: 45deg;
+}
+
+.mobile-menu :is(.mobile-menu__close, .mobile-menu__trigger)::before,
+.mobile-menu :is(.mobile-menu__close, .mobile-menu__trigger)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: var(--symbol-center);
+    width: var(--symbol-size);
+    height: 1.5px;
+    background: currentColor;
+    transform: translate(50%, -50%) rotate(var(--rotation));
+}
+
+.mobile-menu :is(.mobile-menu__close, .mobile-menu__trigger)::after {
+    transform: translate(50%, -50%) rotate(calc(var(--rotation) + 90deg));
+}
+
+/* 긴 하위 메뉴는 로고와 닫기 버튼 아래에서만 스크롤한다. */
+.mobile-menu__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 20px var(--menu-padding) max(20px, env(safe-area-inset-bottom));
+}
+
+.mobile-menu__body nav,
+.mobile-menu__utility {
+    flex: none;
+}
+
+.mobile-menu ul {
+    list-style: none;
+}
+
+.mobile-menu__item {
+    border-bottom: 1px solid var(--menu-line);
+}
+
+.mobile-menu__trigger {
+    --symbol-size: 16px;
+    --symbol-center: 12px;
+    --rotation: 0deg;
+    width: 100%;
+    min-height: 60px;
+    padding-right: 28px;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ocean);
+}
+
+.mobile-menu__trigger[aria-expanded="true"] {
+    color: var(--color-navy);
+}
+
+.mobile-menu__trigger[aria-expanded="true"]::after {
+    display: none;
+}
+
+.mobile-menu__submenu {
+    padding-bottom: 10px;
+    font-size: 0.875rem;
+}
+
+.mobile-menu__submenu li {
+    padding-inline: 16px;
+    line-height: 44px;
+}
+
+.mobile-menu__utility {
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: auto;
+    padding-top: 16px;
+    color: var(--color-ocean);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.mobile-menu__utility select {
+    min-height: 44px;
+    margin-left: auto;
+    border: 0;
+    background: var(--color-white);
+    color: var(--color-navy);
+}
+
+.mobile-menu :disabled {
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+}
+
+@media (width < 768px) {
+    .mobile-menu {
+        --menu-padding: 20px;
+        width: 100%;
+    }
+
+    .mobile-menu__top {
+        min-height: 67px;
+    }
+
+    .mobile-menu__top img {
+        width: 180px;
+    }
+}
