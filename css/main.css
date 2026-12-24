@@ -629,7 +629,7 @@
 .offers__list {
     display: flex;
     gap: 30px;
-    translate: var(--offer-offset, 0px) 0;
+    --offer-step: 0px;
     list-style: none;
     text-align: left;
 }
