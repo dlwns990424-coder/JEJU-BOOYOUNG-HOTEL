@@ -1,4 +1,5 @@
 import { initMobileMenu } from './mobile-menu.js';
+import { initLanguage } from './language.js';
 
 // 20px에서 흰색으로 바꾸고 최상단에 도착할 때만 투명 상태로 되돌린다.
 function initScrollHeader(header) {
@@ -22,59 +23,6 @@ function initScrollHeader(header) {
     syncScrollState();
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('pageshow', scheduleSync);
-}
-
-function initLanguage(header, closeGnb) {
-    const group = header.querySelector('.header__language');
-    const trigger = group.querySelector('.header__icon');
-    const list = group.querySelector('.header__languages');
-    const options = list.querySelectorAll('button');
-
-    // 외부를 누르거나 Tab으로 이동할 때는 새로 선택한 요소의 포커스를 유지한다.
-    function closeLanguage(restoreFocus = false) {
-        if (list.hidden) return;
-        list.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
-        header.classList.remove('is-language-open');
-        if (restoreFocus) trigger.focus({ preventScroll: true });
-    }
-
-    trigger.addEventListener('click', () => {
-        if (!list.hidden) return closeLanguage();
-        closeGnb();
-        header.classList.add('is-language-open');
-        trigger.setAttribute('aria-expanded', 'true');
-        list.hidden = false;
-        list.scrollTop = 0;
-    });
-
-    // 번역이나 저장 없이 현재 페이지의 체크 표시와 버튼의 접근 가능한 이름만 갱신한다.
-    list.addEventListener('click', event => {
-        const selected = event.target.closest('button');
-        if (!selected) return;
-        for (const option of options) {
-            option.setAttribute('aria-pressed', String(option === selected));
-        }
-        trigger.setAttribute('aria-label', `언어 선택, 현재 ${selected.textContent}`);
-        closeLanguage(true);
-    });
-
-    function dismissOutside(event) {
-        if (!group.contains(event.target)) closeLanguage();
-    }
-
-    document.addEventListener('pointerdown', dismissOutside);
-    document.addEventListener('focusin', dismissOutside);
-    document.addEventListener('keydown', event => {
-        if (list.hidden || event.key !== 'Escape') return;
-        event.preventDefault();
-        closeLanguage(true);
-    });
-    matchMedia('(width < 768px)').addEventListener('change', event => {
-        if (event.matches) closeLanguage();
-    });
-    trigger.disabled = false;
-    return closeLanguage;
 }
 
 function initBooking(header, { root, openSheet, cancel, showVisualPreview }, closeMenus) {

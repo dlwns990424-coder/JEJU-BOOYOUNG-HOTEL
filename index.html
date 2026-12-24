@@ -224,12 +224,13 @@
             <div class="mobile-menu__utility">
                 <span lang="en">LOGIN</span>
                 <span lang="en">JOIN</span>
-                <select aria-label="언어 선택" disabled>
-                    <option value="ko" lang="ko">한국어</option>
-                    <option value="en" lang="en">English</option>
-                    <option value="zh" lang="zh">中文</option>
-                    <option value="ja" lang="ja">日本語</option>
-                </select>
+                <div class="mobile-menu__language">
+                    <button class="mobile-menu__language-toggle" type="button" disabled
+                        aria-expanded="false" aria-controls="menu-languages" aria-label="언어 선택, 현재 한국어">
+                        <span lang="ko">한국어</span>
+                    </button>
+                    <ul class="header__languages" id="menu-languages" aria-label="언어" hidden inert></ul>
+                </div>
             </div>
         </div>
     </dialog>
