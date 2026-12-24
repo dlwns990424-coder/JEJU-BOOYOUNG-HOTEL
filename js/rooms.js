@@ -5,7 +5,7 @@ const roomsRoot = document.querySelector('.rooms');
 if (roomsRoot) initRooms(roomsRoot);
 
 function initGallery(panel, announce) {
-    const pendingSteps = [];
+    let pendingStep = 0;
     const items = [...panel.querySelectorAll('.rooms__item')];
     const images = items.map(item => item.querySelector('img'));
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,7 +27,7 @@ function initGallery(panel, announce) {
         const inPhotoRow = motion && event.target === panel
             && event.clientY - panel.getBoundingClientRect().top < parseFloat(panel.style.getPropertyValue('--photo-height'));
         if (!images.includes(event.target) && !inPhotoRow) return;
-        pendingSteps.length = 0;
+        pendingStep = 0;
         if (!touch) event.preventDefault();
         panel.setPointerCapture(event.pointerId);
         drag = {
@@ -232,7 +232,7 @@ function initGallery(panel, announce) {
     }
 
     function finishMotion() {
-        pendingSteps.length = 0;
+        pendingStep = 0;
         clearDrag();
         stopMotion();
     }
@@ -290,13 +290,15 @@ function initGallery(panel, announce) {
         await Promise.allSettled(animations.map(animation => animation.finished));
         if (motion !== animations) return;
         stopMotion();
-        if (pendingSteps.length && !drag) move(pendingSteps.shift());
+        const nextStep = pendingStep;
+        pendingStep = 0;
+        if (nextStep && !drag) move(nextStep);
     }
 
-    // 연속 클릭은 순서대로 재생하고 탭 변경이나 직접 드래그 시 남은 입력을 비운다.
+    // 전환 중에는 마지막으로 누른 방향만 한 번 더 이동한다.
     function requestMove(step) {
         if (drag || panel.hidden) return;
-        if (motion) pendingSteps.push(step);
+        if (motion) pendingStep = step;
         else move(step);
     }
 
