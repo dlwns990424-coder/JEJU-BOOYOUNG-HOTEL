@@ -624,12 +624,19 @@
 .offers__viewport {
     margin-top: 60px;
     overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    user-select: none;
+}
+
+.offers__viewport.is-dragging {
+    cursor: grabbing;
 }
 
 .offers__list {
     display: flex;
     gap: 30px;
-    --offer-step: 0px;
+    translate: var(--offer-offset, 0px) 0;
     list-style: none;
     text-align: left;
 }

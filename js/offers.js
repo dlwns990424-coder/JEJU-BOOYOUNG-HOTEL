@@ -10,6 +10,9 @@ function initOffers(list) {
     if (items.length < 2) return;
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const viewport = list.closest('.offers__viewport');
+    let drag = null;
+    let target = items[0];
     let distance = 0;
     let motion = null;
     let pendingStep = 0;
@@ -19,49 +22,133 @@ function initOffers(list) {
         const [first, second] = list.children;
         const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
         if (step === distance) return;
+        resetInput();
         distance = step;
-        list.style.setProperty('--offer-step', `${step}px`);
-        // 화면 너비가 달라지면 이전 거리로 진행하던 전환을 즉시 마무리한다.
-        motion?.finish();
     }
 
     // 이전 이동은 마지막 카드를 먼저 앞에 놓고, 다음 이동은 전환 후 첫 카드를 뒤로 보낸다.
     function move(step) {
+        if (drag) return;
         if (motion) {
             pendingStep = step;
             return;
         }
         if (step < 0) list.prepend(list.lastElementChild);
-        if (reducedMotion.matches || !distance) {
-            complete(step);
-            return;
-        }
+        settle(step < 0 ? -distance : 0, step > 0 ? 1 : 0, 500);
+    }
 
-        const positions = ['0px', 'calc(-1 * var(--offer-step))'];
-        motion = list.animate({ translate: step > 0 ? positions : positions.reverse() }, {
-            duration: 500,
+    // 화살표와 드래그 모두 현재 위치에서 목표 카드까지 같은 곡선으로 이동한다.
+    function settle(from, slot, duration) {
+        target = list.children[slot];
+        const to = -slot * distance;
+        if (reducedMotion.matches || from === to) return complete();
+        motion = list.animate({ translate: [`${from}px`, `${to}px`] }, {
+            duration,
             easing: 'cubic-bezier(.25,.75,.25,1)',
             fill: 'both',
         });
-        motion.finished.then(() => complete(step));
+        motion.onfinish = complete;
     }
 
     // 복제 없이 원래 상품 번호를 유지하고 연속 클릭은 마지막 방향 한 번만 반영한다.
-    function complete(step) {
-        if (step > 0) list.append(list.firstElementChild);
-        motion?.cancel();
+    function complete() {
+        if (motion) {
+            motion.onfinish = null;
+            motion.cancel();
+        }
         motion = null;
-        list.dataset.current = String(items.indexOf(list.firstElementChild) + 1);
+        while (list.firstElementChild !== target) list.append(list.firstElementChild);
+        list.style.removeProperty('--offer-offset');
+        list.dataset.current = String(items.indexOf(target) + 1);
         const next = pendingStep;
         pendingStep = 0;
         if (next) move(next);
     }
 
+    // 가로 이동이 확정되면 전환 중인 카드의 실제 위치를 이어받고 왼쪽에 한 장을 준비한다.
+    function beginSwipe() {
+        const offset = target.getBoundingClientRect().left - viewport.getBoundingClientRect().left;
+        pendingStep = 0;
+        complete();
+        list.prepend(list.lastElementChild);
+        drag.origin = offset - distance;
+        viewport.classList.add('is-dragging');
+    }
+
+    function trackSwipe(event) {
+        if (drag?.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x;
+        if (drag.origin === undefined) {
+            const dy = Math.abs(event.clientY - drag.y);
+            if (Math.max(Math.abs(dx), dy) < 8) return;
+            if (dy >= Math.abs(dx)) return releasePointer();
+            beginSwipe();
+        }
+        // 최근 움직임만 기록해 오래 누른 뒤 짧게 튕기는 동작도 구분한다.
+        const time = event.timeStamp;
+        if (time - drag.last.time > 100) {
+            drag.samples = [{ x: drag.last.x, time: time - 16 }];
+        }
+        drag.last = { x: event.clientX, time };
+        drag.samples.push(drag.last);
+        while (drag.samples[1]?.time <= time - 100) drag.samples.shift();
+        drag.offset = Math.min(0, Math.max(-2 * distance, drag.origin + dx));
+        list.style.setProperty('--offer-offset', `${drag.offset}px`);
+    }
+
+    // 카드 너비의 15%를 넘기거나 빠르게 튕기면 한 칸 이동하고 아니면 원위치로 복귀한다.
+    function endSwipe(event) {
+        trackSwipe(event);
+        if (drag?.id !== event.pointerId) return;
+        if (drag.origin === undefined) return releasePointer();
+        const dx = event.clientX - drag.x;
+        const first = drag.samples[0];
+        const recent = (event.clientX - first.x) * Math.sign(dx);
+        const flick = recent >= 12 && recent > (event.timeStamp - first.time) * 0.55;
+        const change = flick || Math.abs(dx) >= target.offsetWidth * 0.15;
+        const { offset } = drag;
+        releasePointer();
+        settle(offset, change ? 1 - Math.sign(dx) : 1, change ? 500 : 200);
+    }
+
+    function releasePointer() {
+        const { id } = drag;
+        drag = null;
+        viewport.classList.remove('is-dragging');
+        if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+    }
+
+    // 터치 취소나 화면 크기 변경 시 임시로 재배치한 카드를 정리한다.
+    function resetInput() {
+        pendingStep = 0;
+        if (drag) releasePointer();
+        complete();
+    }
+
+    viewport.addEventListener('dragstart', event => event.preventDefault());
+    viewport.addEventListener('pointerdown', event => {
+        if (drag || !event.isPrimary || event.button !== 0 || !distance) return;
+        const start = { x: event.clientX, time: event.timeStamp };
+        drag = { id: event.pointerId, x: start.x, y: event.clientY, samples: [start], last: start };
+        viewport.setPointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointermove', trackSwipe);
+    viewport.addEventListener('pointerup', endSwipe);
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+        viewport.addEventListener(type, event => {
+            if (drag?.id === event.pointerId) resetInput();
+        });
+    }
+    window.addEventListener('pointerdown', event => {
+        if (drag && !event.isPrimary && event.pointerType === 'touch') resetInput();
+    }, true);
+    window.addEventListener('blur', resetInput);
+
     measureStep();
     const observer = new ResizeObserver(measureStep);
     observer.observe(list);
     observer.observe(items[0]);
-    reducedMotion.addEventListener('change', () => motion?.finish());
+    reducedMotion.addEventListener('change', resetInput);
 
     for (const button of list.closest('.offers').querySelectorAll('.offers__arrow')) {
         const step = button.classList.contains('offers__arrow--next') ? 1 : -1;
