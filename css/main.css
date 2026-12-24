@@ -127,6 +127,18 @@
     align-items: start;
 }
 
+@media (width > 1024px) {
+    .rooms__item img {
+        cursor: grab;
+        user-select: none;
+    }
+
+    .rooms__gallery.is-dragging,
+    .rooms__gallery.is-dragging .rooms__item img {
+        cursor: grabbing;
+    }
+}
+
 /* 사진만 이동시키고 컨트롤과 설명은 기존 그리드 위치에 유지한다. */
 .rooms__gallery.is-moving {
     position: relative;

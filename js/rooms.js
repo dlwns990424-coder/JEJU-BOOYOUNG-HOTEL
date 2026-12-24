@@ -5,6 +5,114 @@ function initGallery(panel) {
     const count = items.length;
     let current = 0;
     let motion = null;
+    const desktop = matchMedia('(width > 1024px)');
+    let drag = null;
+
+    // 포인터가 사진 밖으로 나가도 놓는 순간까지 추적한다.
+    function startDrag(event) {
+        if (!desktop.matches || motion || drag || event.pointerType !== 'mouse'
+            || event.button !== 0 || !images.includes(event.target)) return;
+        event.preventDefault();
+        panel.setPointerCapture(event.pointerId);
+        drag = {
+            id: event.pointerId, x: event.clientX, time: event.timeStamp,
+            width: images[current].getBoundingClientRect().width,
+        };
+        panel.classList.add('is-dragging');
+    }
+
+    function clearDrag() {
+        if (!drag) return;
+        const { id } = drag;
+        resetPreview();
+        drag = null;
+        panel.classList.remove('is-dragging');
+        if (panel.hasPointerCapture(id)) panel.releasePointerCapture(id);
+    }
+
+    // 방향을 바꾸거나 드래그를 취소하면 원래 세 장의 배치로 되돌린다.
+    function resetPreview() {
+        if (!drag?.preview) return;
+        drag.preview.forEach(animation => animation.cancel());
+        drag.preview = null;
+        panel.classList.remove('is-moving');
+        panel.style.removeProperty('--photo-height');
+        render(current);
+    }
+
+    // 양 끝에 화면 밖 위치를 더해 네 장이 빈틈없이 한 칸씩 이동하도록 한다.
+    function previewDrag(event) {
+        if (drag?.id !== event.pointerId || reducedMotion.matches) return;
+        const dx = event.clientX - drag.x;
+        const step = -Math.sign(dx);
+        if (step !== drag.step) {
+            resetPreview();
+            drag.step = step;
+            if (!step) return;
+            const index = offset => (current + offset * step + count) % count;
+            const [back, center, front] = [-1, 0, 1].map(i => frame(images[index(i)]));
+            const outside = (slot, side) => ({
+                ...slot, transform: `${slot.transform} translateX(${side * 100}%)`,
+            });
+            const slots = [outside(back, -step), back, center, front, outside(front, step)];
+            panel.style.setProperty('--photo-height', center.height);
+            panel.classList.add('is-moving');
+            drag.preview = [-1, 0, 1, 2].map((offset, i) => {
+                const id = index(offset);
+                items[id].hidden = false;
+                const zIndex = offset === 0 ? 2 : offset === 1 ? 1 : 0;
+                const frames = [slots[i + 1], slots[i]].map(slot => ({ ...slot, zIndex }));
+                const animation = images[id].animate(frames, { duration: 1000, fill: 'both' });
+                animation.pause();
+                return animation;
+            });
+        }
+        // 시간 대신 마우스 이동 거리로 애니메이션 진행률을 제어한다.
+        const travel = (panel.clientWidth + drag.width) / 4;
+        const progress = Math.min(1, Math.abs(dx) / travel);
+        drag.preview?.forEach(animation => { animation.currentTime = progress * 1000; });
+    }
+
+    // 중앙 사진의 15% 이상 끌거나 짧고 빠르게 넘기면 한 칸만 이동한다.
+    function endDrag(event) {
+        if (drag?.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x;
+        const distance = Math.abs(dx);
+        const flick = distance >= 20 && distance > (event.timeStamp - drag.time) * 0.55;
+        previewDrag(event);
+        const step = distance >= drag.width * 0.15 || flick ? -Math.sign(dx) : 0;
+        if (!drag.preview) {
+            clearDrag();
+            if (step) move(step);
+            return;
+        }
+        // 놓은 순간의 사진 크기와 위치에서 목표 지점까지 기존 가속도로 이어간다.
+        const animations = drag.preview;
+        drag.preview = null;
+        clearDrag();
+        animations.forEach(animation => {
+            const image = animation.effect.target;
+            const target = animation.effect.getKeyframes()[step ? 1 : 0];
+            const { transform, width, height, zIndex } = target;
+            animation.effect.setKeyframes([{ ...frame(image), zIndex }, { transform, width, height, zIndex }]);
+            animation.effect.updateTiming(timing(step));
+            animation.currentTime = 0;
+            animation.play();
+        });
+        render(current + step);
+        animations.forEach(animation => { animation.effect.target.closest('figure').hidden = false; });
+        playMotion(animations, step);
+    }
+
+    panel.addEventListener('pointerdown', startDrag);
+    panel.addEventListener('pointermove', previewDrag);
+    panel.addEventListener('pointerup', endDrag);
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+        panel.addEventListener(type, event => {
+            if (drag?.id === event.pointerId) clearDrag();
+        });
+    }
+    window.addEventListener('blur', clearDrag);
 
     // 양 끝에서도 같은 세 위치를 순환한다. 화면 밖의 객실은 노출하지 않는다.
     function render(index) {
@@ -30,6 +138,7 @@ function initGallery(panel) {
     }
 
     function finishMotion() {
+        clearDrag();
         if (!motion) return;
         motion.forEach(animation => animation.cancel());
         motion = null;
@@ -39,9 +148,11 @@ function initGallery(panel) {
     }
 
     // 이동 중에는 사진 영역 높이를 고정하고, object-fit으로 원본 비율을 유지한다.
-    async function move(step) {
-        if (motion || panel.hidden) return;
-        if (reducedMotion.matches) return render(current + step);
+    function move(step) {
+        if (motion || drag || panel.hidden) return;
+        if (reducedMotion.matches) {
+            return render(current + step);
+        }
 
         const before = images.map((image, i) => items[i].hidden ? null : frame(image));
         render(current + step);
@@ -60,14 +171,20 @@ function initGallery(panel) {
                 end || { ...start, opacity: 0, translate: `${-step * 20}%` },
             ];
             // 중앙으로 들어오는 사진과 빠져나가는 사진을 양쪽 배경보다 앞에 놓는다.
-            if (start && end) {
+            if (step && start && end) {
                 for (const frame of frames) frame.zIndex = i === current ? 2 : 1;
             }
-            animations.push(image.animate(frames, {
-                duration: 500, easing: 'cubic-bezier(.25,.75,.25,1)', fill: 'both',
-            }));
+            animations.push(image.animate(frames, timing(step)));
         });
-        animations.push(items[current].querySelector('figcaption').animate(
+        playMotion(animations, step);
+    }
+
+    function timing(step) {
+        return { duration: step ? 500 : 200, easing: 'cubic-bezier(.25,.75,.25,1)', fill: 'both' };
+    }
+
+    async function playMotion(animations, step) {
+        if (step) animations.push(items[current].querySelector('figcaption').animate(
             [{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' }
         ));
         motion = animations;
