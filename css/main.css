@@ -629,6 +629,7 @@
 .offers__list {
     display: flex;
     gap: 30px;
+    translate: var(--offer-offset, 0px) 0;
     list-style: none;
     text-align: left;
 }
@@ -660,11 +661,11 @@
     max-width: none;
 }
 
-.offers__item:nth-child(3n + 2) img {
+.offers__item--room-service .offer-card__image img {
     width: 115%;
 }
 
-.offers__item:nth-child(3n) img {
+.offers__item--gambas .offer-card__image img {
     width: 106%;
 }
 
@@ -762,7 +763,7 @@
         margin-top: -5%;
     }
 
-    .offers__item:nth-child(3n + 1) img {
+    .offers__item--single .offer-card__image img {
         margin-top: -14%;
     }
 
@@ -817,7 +818,7 @@
         margin-top: 0;
     }
 
-    .offers__item:nth-child(3n + 1) img {
+    .offers__item--single .offer-card__image img {
         margin-top: -4%;
     }
 
