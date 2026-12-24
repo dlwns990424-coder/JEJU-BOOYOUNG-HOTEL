@@ -25,6 +25,37 @@
     background: rgb(0 0 0 / 33.333%);
 }
 
+html:has(.mobile-menu:modal) {
+    overflow: hidden;
+}
+
+/* 닫기 전환이 끝날 때까지 패널과 배경을 함께 유지한다. */
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-menu[open] {
+        transform: translateX(0);
+        transition: transform var(--transition-base) cubic-bezier(.25, .75, .25, 1);
+    }
+
+    .mobile-menu[open]::backdrop {
+        opacity: 1;
+        transition: opacity 250ms ease;
+    }
+
+    .mobile-menu.is-closing {
+        transform: translateX(100%);
+        transition-duration: 250ms;
+    }
+
+    .mobile-menu.is-closing::backdrop {
+        opacity: 0;
+    }
+
+    @starting-style {
+        .mobile-menu[open] { transform: translateX(100%); }
+        .mobile-menu[open]::backdrop { opacity: 0; }
+    }
+}
+
 .mobile-menu__top,
 .mobile-menu__trigger,
 .mobile-menu__utility {

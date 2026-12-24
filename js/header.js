@@ -1,3 +1,5 @@
+import { initMobileMenu } from './mobile-menu.js';
+
 // 20px에서 흰색으로 바꾸고 최상단에 도착할 때만 투명 상태로 되돌린다.
 function initScrollHeader(header) {
     let frame = null;
@@ -146,6 +148,10 @@ export function initHeader(header, booking) {
     const closeBooking = booking && initBooking(header, booking, () => {
         closeGnb();
         closeLanguage();
+    });
+    initMobileMenu(header, desktop, () => {
+        closeLanguage();
+        closeBooking?.();
     });
 
     // 다른 열로 이동할 때 패널을 다시 열지 않고 강조할 버튼만 바꾼다.
