@@ -90,9 +90,10 @@ export function initHeader(header, booking) {
     const panel = nav.querySelector('.gnb__panel');
     const triggers = [...nav.querySelectorAll('.gnb__trigger')];
     const desktop = matchMedia('(width > 1024px)');
+    const menuToggle = header.querySelector('.header__menu-toggle');
     let closeTimer;
     let active;
-    const closeLanguage = initLanguage(header, closeGnb);
+    const closeLanguage = initLanguage(header, closeGnb, menuToggle);
     const closeBooking = booking && initBooking(header, booking, () => {
         closeGnb();
         closeLanguage();
@@ -149,11 +150,27 @@ export function initHeader(header, booking) {
         }, 150);
     }
 
+    // 키보드로 언어를 고르는 중에는 포인터가 지나가도 목록을 유지한다.
+    function canHover(event) {
+        return event.pointerType === 'mouse'
+            && !header.querySelector('.header__language:has([aria-expanded="true"]) :focus-visible');
+    }
+
+    // 고정 헤더 안에서만 스크롤해 긴 목록을 탐색해도 본문 위치를 유지한다.
+    function focusItem(item) {
+        item.focus({ preventScroll: true });
+        const bounds = panel.getBoundingClientRect();
+        const rect = item.getBoundingClientRect();
+        if (rect.top < bounds.top) panel.scrollTop += rect.top - bounds.top;
+        else if (rect.bottom > bounds.bottom) panel.scrollTop += rect.bottom - bounds.bottom;
+    }
+
     for (const trigger of triggers) {
         const list = document.getElementById(trigger.getAttribute('aria-controls'));
+        const items = [...list.children];
         trigger.disabled = false;
         trigger.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse') openGnb(trigger);
+            if (canHover(event)) openGnb(trigger);
         });
         trigger.addEventListener('click', () => {
             if (!panel.hidden && active === trigger) closeGnb();
@@ -163,13 +180,21 @@ export function initHeader(header, booking) {
             if (!panel.hidden) setActiveItem(trigger);
         });
         trigger.addEventListener('keydown', event => {
-            if (event.key !== 'ArrowDown') return;
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
             event.preventDefault();
             openGnb(trigger);
-            list.querySelector('li')?.focus();
+            focusItem(event.key === 'ArrowDown' ? items[0] : items.at(-1));
+        });
+        // 목록 양 끝에서는 같은 분류의 반대편 항목으로 순환한다.
+        list.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+            event.preventDefault();
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            const index = items.indexOf(event.target);
+            focusItem(items[(index + step + items.length) % items.length]);
         });
         list.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse' && !panel.hidden) setActiveItem(trigger);
+            if (event.pointerType === 'mouse' && !panel.hidden && !nav.querySelector(':focus-visible')) setActiveItem(trigger);
         });
         list.addEventListener('focusin', () => setActiveItem(trigger));
     }
@@ -189,7 +214,10 @@ export function initHeader(header, booking) {
         closeGnb();
     });
     desktop.addEventListener('change', () => {
-        if (!desktop.matches) closeGnb();
+        if (desktop.matches) return;
+        // 사라지는 GNB를 탐색하던 경우에만 전체 메뉴 버튼으로 이어 준다.
+        if (nav.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });
+        closeGnb();
     });
 
     // 내부 스크롤바가 생겨도 하위 목록은 상위 메뉴와 같은 너비로 중앙 정렬한다.

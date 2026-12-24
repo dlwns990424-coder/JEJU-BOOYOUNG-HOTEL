@@ -23,9 +23,30 @@ function render(root, values) {
     });
 }
 
+// 회전 시 브라우저가 resize 이벤트 전에 스크롤을 조정할 수 있어 모달 진입 위치를 기억한다.
+// 일반 닫기와 페이지 탐색에는 개입하지 않고 모바일 경계를 넘어서 닫힌 경우에만 복원한다.
+function preserveModalScroll(root, mobile) {
+    const positions = new WeakMap();
+    root.addEventListener('focusin', event => {
+        const dialog = event.target.closest('dialog:modal');
+        if (!dialog || positions.has(dialog)) return;
+        positions.set(dialog, { mobile: mobile.matches, top: window.scrollY });
+    });
+    root.addEventListener('close', event => {
+        const dialog = event.target;
+        const position = positions.get(dialog);
+        if (!position || dialog.open) return;
+        positions.delete(dialog);
+        if (position.mobile !== mobile.matches && window.scrollY !== position.top) {
+            window.scrollTo({ top: position.top, behavior: 'instant' });
+        }
+    }, true);
+}
+
 export function initReservation(root) {
     const state = createReservationState();
     const mobile = matchMedia('(width < 768px)');
+    preserveModalScroll(root, mobile);
     const mobileTrigger = root.querySelector('.reservation__mobile');
     let active = null;
     let preview = null;
@@ -61,9 +82,10 @@ export function initReservation(root) {
         if (panel instanceof HTMLDialogElement) panel.close();
         else panel.hidden = true;
         trigger.setAttribute('aria-expanded', 'false');
-        // 화면이 좁아져 예약 바가 사라지면 모바일 예약 버튼으로 이어 준다.
-        if (mobile.matches && trigger.matches('.reservation__field')) mobileTrigger.focus();
-        else if (restoreFocus) trigger.focus();
+        // 헤더 예약 바는 헤더에서 직접 포커스를 복구하므로 중간에 본문으로 이동하지 않는다.
+        if (mobile.matches && trigger.matches('.reservation__field')) {
+            if (!root.classList.contains('is-docked')) mobileTrigger.focus({ preventScroll: true });
+        } else if (restoreFocus) trigger.focus();
     }
 
     // 실제 선택창이 연결될 때만 호출한다. 한 번에 한 조건만 편집한다.

@@ -209,9 +209,10 @@ export function initMobileReservation(root, state, { apply, cancel, confirmation
             [guests, '.reservation__guests'],
             [confirmation.view, '.reservation__search'],
         ]);
-        const target = root.querySelector(targets.get(current));
+        // 헤더에서 열었다면 화면 밖의 비주얼 예약 바로 이동하지 않는다.
+        const target = opener === trigger ? root.querySelector(targets.get(current)) : opener;
         finishClose();
-        target.focus();
+        target.focus({ preventScroll: true });
     });
     trigger.disabled = false;
     return openSheet;

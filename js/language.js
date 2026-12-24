@@ -1,5 +1,5 @@
 // 기존 헤더의 네 가지 언어를 전체 메뉴에도 표시하고 현재 페이지에서만 선택값을 공유한다.
-export function initLanguage(header, closeGnb) {
+export function initLanguage(header, closeGnb, menuToggle) {
     const group = header.querySelector('.header__language');
     const mobile = document.querySelector('.mobile-menu__language');
     const source = group.querySelector('ul');
@@ -39,7 +39,10 @@ export function initLanguage(header, closeGnb) {
         if (menu.contains(focused)) focused.scrollIntoView({ block: 'nearest' });
     });
     matchMedia('(width < 768px)').addEventListener('change', event => {
-        if (event.matches) closeHeader();
+        if (!event.matches) return;
+        // 모바일에서는 지구본이 숨겨지므로 언어 선택이 있는 전체 메뉴로 연결한다.
+        if (group.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });
+        closeHeader();
     });
     return closeHeader;
 }
