@@ -713,7 +713,22 @@
 
 .offers__track {
     height: 2px;
-    background: linear-gradient(to right, var(--color-ocean) calc(100% / 3), var(--color-track) calc(100% / 3));
+    background: var(--color-track);
+}
+
+.offers__track::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--color-ocean);
+    transform-origin: left;
+    transform: scaleX(var(--offer-progress, 0.166667));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .offers__track::before {
+        transition: transform 500ms cubic-bezier(.25, .75, .25, 1);
+    }
 }
 
 .offers__arrow {

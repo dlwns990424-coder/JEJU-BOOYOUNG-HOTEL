@@ -5,8 +5,9 @@ function initOffers(list) {
     if (!items.length) return;
 
     // 상품 번호는 1부터 시작하고 전체 개수는 실제 마크업에서 읽는다.
-    list.dataset.current = '1';
+    const track = list.closest('.offers').querySelector('.offers__track');
     list.dataset.total = String(items.length);
+    updateProgress(items[0]);
     if (items.length < 2) return;
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,6 +17,13 @@ function initOffers(list) {
     let distance = 0;
     let motion = null;
     let pendingStep = 0;
+
+    // 화면에 먼저 보일 상품의 원래 순서로 계산해 카드 재배치와 무관하게 진행률을 유지한다.
+    function updateProgress(item) {
+        const current = items.indexOf(item) + 1;
+        list.dataset.current = String(current);
+        track.style.setProperty('--offer-progress', current / items.length);
+    }
 
     // 카드 시작점 사이의 거리로 반응형 너비와 간격을 소수점까지 함께 측정한다.
     function measureStep() {
@@ -40,6 +48,7 @@ function initOffers(list) {
     // 화살표와 드래그 모두 현재 위치에서 목표 카드까지 같은 곡선으로 이동한다.
     function settle(from, slot, duration) {
         target = list.children[slot];
+        updateProgress(target);
         const to = -slot * distance;
         if (reducedMotion.matches || from === to) return complete();
         motion = list.animate({ translate: [`${from}px`, `${to}px`] }, {
@@ -59,7 +68,6 @@ function initOffers(list) {
         motion = null;
         while (list.firstElementChild !== target) list.append(list.firstElementChild);
         list.style.removeProperty('--offer-offset');
-        list.dataset.current = String(items.indexOf(target) + 1);
         const next = pendingStep;
         pendingStep = 0;
         if (next) move(next);
