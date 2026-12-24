@@ -127,6 +127,21 @@
     align-items: start;
 }
 
+/* 사진만 이동시키고 컨트롤과 설명은 기존 그리드 위치에 유지한다. */
+.rooms__gallery.is-moving {
+    position: relative;
+    grid-template-rows: var(--photo-height) auto auto;
+    overflow-x: clip;
+}
+
+.rooms__gallery.is-moving .rooms__item img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    margin: 0;
+    justify-self: start;
+    align-self: start;
+}
+
 .rooms__item:not([hidden]) {
     display: contents;
 }
@@ -196,6 +211,18 @@
 
 .rooms__arrow--next svg {
     transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rooms__arrow:hover {
+        color: var(--color-ocean);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rooms__arrow {
+        transition: color var(--transition-fast);
+    }
 }
 
 .rooms svg {
