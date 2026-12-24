@@ -28,7 +28,16 @@ export function initLanguage(header, closeGnb) {
         const body = mobile.closest('.mobile-menu__body');
         body.scrollTop = body.scrollHeight;
     });
-    mobile.closest('dialog').addEventListener('close', () => closeMobile());
+    const menu = mobile.closest('dialog');
+    menu.addEventListener('close', () => closeMobile());
+
+    // 회전 중 여러 번 크기가 바뀌어도 선택값은 유지하고 포커스만 화면 안으로 돌린다.
+    window.addEventListener('resize', () => {
+        if (!menu.open || matchMedia('(width > 1024px)').matches) return;
+        closeMobile(true);
+        const focused = document.activeElement;
+        if (menu.contains(focused)) focused.scrollIntoView({ block: 'nearest' });
+    });
     matchMedia('(width < 768px)').addEventListener('change', event => {
         if (event.matches) closeHeader();
     });

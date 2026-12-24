@@ -108,6 +108,7 @@ html:has(.mobile-menu:modal) {
 
 /* 긴 하위 메뉴는 로고와 닫기 버튼 아래에서만 스크롤한다. */
 .mobile-menu__body {
+    scroll-padding-block: 8px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -204,6 +205,8 @@ html:has(.mobile-menu:modal) {
 }
 
 .mobile-menu__utility {
+    container: menu-utility / inline-size;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 8px 24px;
     margin-top: auto;
@@ -255,6 +258,29 @@ html:has(.mobile-menu:modal) {
 
 .mobile-menu__language-toggle[aria-expanded="true"]::after {
     transform: translateY(2px) rotate(225deg);
+}
+
+/* 글자 확대 시 실제 하단 영역의 너비에 맞춰 언어 선택을 별도 행으로 옮긴다. */
+@container menu-utility (width < 14rem) {
+    .mobile-menu__language {
+        flex-basis: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--menu-line);
+        padding-top: 8px;
+    }
+
+    .mobile-menu__language::before {
+        content: "언어 선택";
+        color: var(--color-ocean);
+    }
+
+    .mobile-menu__language-toggle {
+        margin-left: auto;
+    }
+
 }
 
 /* 헤더의 체크 표시와 항목 크기는 공유하고 메뉴 하단에서는 위쪽으로 펼친다. */

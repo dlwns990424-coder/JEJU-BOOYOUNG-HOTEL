@@ -30,7 +30,9 @@ function initAccordion(body) {
         const title = button.getBoundingClientRect();
         const first = button.nextElementSibling.querySelector('li').getBoundingClientRect();
         const offset = title.top - bounds.top;
-        body.scrollTop += Math.min(offset, Math.max(0, first.bottom - bounds.bottom));
+        // 첫 항목 아래 16px를 확보하되 화면이 낮으면 제목을 먼저 보장한다.
+        const overflow = first.bottom + 16 - bounds.bottom;
+        body.scrollTop += Math.min(offset, Math.max(0, overflow));
     }
 
     for (const button of buttons) {
@@ -85,6 +87,20 @@ export function initMobileMenu(header, desktop, closeHeaderPanels) {
         return event.target === menu && (event.clientX < rect.left || event.clientX > rect.right);
     }
 
+    // 열린 언어 목록까지 포함해 양 끝에서만 Tab 이동을 직접 연결한다.
+    function cycleFocus(event) {
+        if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey) return;
+        const buttons = [...menu.querySelectorAll('button:enabled')].filter(button =>
+            !button.closest('[hidden], [inert]') && button.getClientRects().length
+        );
+        const first = buttons[0];
+        const last = buttons.at(-1);
+        if (event.target !== (event.shiftKey ? first : last)) return;
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    }
+
+    menu.addEventListener('keydown', cycleFocus);
     trigger.addEventListener('click', openMenu);
     closeButton.addEventListener('click', closeMenu);
     menu.addEventListener('cancel', event => {
