@@ -134,13 +134,16 @@
 }
 
 .rooms__item figcaption {
+    container: room-info / inline-size;
     grid-area: 3 / 1;
+    font-size: 2.5rem;
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
 
 .rooms__item h3 {
-    font: 500 2.5rem/1.2 var(--font-display);
+    font: 500 1em/1.2 var(--font-display);
+    align-content: center;
 }
 
 .rooms__item p {
@@ -233,7 +236,7 @@
         aspect-ratio: 3 / 2;
     }
 
-    .rooms__item h3 {
+    .rooms__item figcaption {
         font-size: 2rem;
     }
 
@@ -296,7 +299,7 @@
         aspect-ratio: 300 / 220;
     }
 
-    .rooms__item h3 {
+    .rooms__item figcaption {
         font-size: 1.625rem;
     }
 
@@ -324,6 +327,28 @@
         width: min(170px, 55%);
         gap: 9px;
         font-size: 0.75rem;
+    }
+}
+
+/* 객실명이 두 줄이 되는 폭에서는 짧은 제목도 같은 높이로 중앙 정렬한다. */
+@container room-info (width < 12em) {
+    .rooms__item h3 {
+        min-height: 2lh;
+    }
+}
+
+/* 글자 확대 시 설명이 길어져도 잘리지 않도록 최소 높이만 확보한다. */
+@container room-info (width < 16rem) {
+    .rooms__item p {
+        align-content: center;
+        min-height: 4lh;
+        word-break: normal;
+    }
+}
+
+@container room-info (width < 12rem) {
+    .rooms__item h3 {
+        min-height: 3lh;
     }
 }
 
