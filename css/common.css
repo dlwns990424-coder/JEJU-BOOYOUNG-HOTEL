@@ -79,19 +79,19 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    min-width: 10rem;
-    min-height: 3rem;
-    padding-block: 5px 18px;
+    min-width: 8.75rem;
+    min-height: 2.75rem;
+    padding-block: 5px 16px;
     border-bottom: 1px solid currentColor;
     color: var(--color-navy);
-    font: 500 var(--size-button)/1.4 var(--font-body);
+    font: 500 0.875rem/1.4 var(--font-body);
     letter-spacing: 0.01em;
     text-decoration: none;
 }
 
 .button--underline svg {
     width: 2em;
-    height: 24px;
+    height: 1.5em;
 }
 
 /* 비활성 VIEW MORE도 마우스를 올리면 동일한 시각 효과만 제공한다. */
@@ -169,7 +169,7 @@ body {
     }
 
     .button--underline {
-        min-width: 9.375rem;
+        min-width: 8.125rem;
     }
 }
 
@@ -184,8 +184,8 @@ body {
     }
 
     .button--underline {
-        min-width: 8.75rem;
-        min-height: 2.75rem;
+        min-width: 7.5rem;
+        font-size: 0.8125rem;
         padding-bottom: 14px;
     }
 }
