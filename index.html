@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/reservation.css">
     <link rel="stylesheet" href="css/booking.css">
-    <script defer src="./js/booking.js"></script>
     <link rel="stylesheet" href="css/calendar.css">
     <link rel="stylesheet" href="css/reservation-mobile.css">
     <link rel="stylesheet" href="css/reservation-confirm.css">
@@ -259,36 +258,36 @@
                 <button type="button" aria-label="예약 닫기" autofocus>×</button>
             </header>
             <div class="booking__group">
-                <h2>숙소 선택</h2>
-                <div class="booking__tabs">
-                    <button type="button" aria-pressed="true" disabled>부영호텔</button>
-                    <button type="button" aria-pressed="false" disabled>부영리조트</button>
+                <h2 id="booking-property">숙소 선택</h2>
+                <div class="booking__tabs" role="group" aria-labelledby="booking-property">
+                    <button type="button" data-property="hotel" aria-pressed="true" disabled>부영호텔</button>
+                    <button type="button" data-property="resort" aria-pressed="false" disabled>부영리조트</button>
                 </div>
             </div>
             <div class="booking__group">
                 <div class="booking__dates">
-                    <label>체크인<input type="date" value="2026-12-26" disabled></label>
-                    <label>체크아웃<input type="date" value="2026-12-27" disabled></label>
+                    <label>체크인<input type="date" name="checkIn" disabled></label>
+                    <label>체크아웃<input type="date" name="checkOut" disabled></label>
                 </div>
-                <p>1박</p>
+                <p class="booking__nights"></p>
             </div>
             <div class="booking__group">
                     <div class="booking__row">
                         <span>객실</span>
                         <button type="button" aria-label="객실 감소" disabled>−</button>
-                        <output>1</output>
+                        <output name="rooms"></output>
                         <button type="button" aria-label="객실 증가" disabled>+</button>
                     </div>
                     <div class="booking__row">
                         <span>성인</span>
                         <button type="button" aria-label="성인 감소" disabled>−</button>
-                        <output>2</output>
+                        <output name="adults"></output>
                         <button type="button" aria-label="성인 증가" disabled>+</button>
                     </div>
                     <div class="booking__row">
                         <span>아동</span>
                         <button type="button" aria-label="아동 감소" disabled>−</button>
-                        <output>0</output>
+                        <output name="children"></output>
                         <button type="button" aria-label="아동 증가" disabled>+</button>
                     </div>
             </div>
