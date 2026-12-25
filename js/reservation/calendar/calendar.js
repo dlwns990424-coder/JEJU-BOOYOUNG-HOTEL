@@ -4,11 +4,10 @@ import { addMonths, getMonthStart } from './dates.js';
 import { getToday } from '../utils.js';
 import { initDayFocus } from './focus.js';
 
-export function initCalendar(root, state, { open, apply, cancel, calendar = root.querySelector('[data-calendar]') }) {
+export function initCalendar(root, state, { open, apply, cancel, calendar }) {
     const trigger = root.querySelector('[aria-controls="stay-calendar"]');
     const prev = calendar.querySelector('.calendar__prev');
     const next = calendar.querySelector('.calendar__next');
-    const header = document.querySelector('.header');
     const desktop = window.matchMedia('(width > 1024px)');
     const mobile = window.matchMedia('(width < 768px)');
     const months = calendar.querySelector('[data-months]');
@@ -16,14 +15,6 @@ export function initCalendar(root, state, { open, apply, cancel, calendar = root
     let draft;
     let hoverDate = null;
     let visibleMonth;
-
-    // 글자 확대나 줄바꿈으로 높이가 바뀌면 실제 콘텐츠와 패딩을 기준으로 판단한다.
-    function needsModal() {
-        if (root.matches(':modal') || !desktop.matches) return true;
-        const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
-        const space = root.getBoundingClientRect().top - headerBottom;
-        return space < calendar.scrollHeight + 16;
-    }
 
     const { setTabStop, findDay, focusDay } = initDayFocus(months, changeMonth, () => preview(null));
 
@@ -53,10 +44,7 @@ export function initCalendar(root, state, { open, apply, cancel, calendar = root
             return;
         }
         visibleMonth = getMonthStart(state.current.checkIn);
-        const modal = root.matches(':modal') || !desktop.matches;
-        // 닫힘 전환이 끝날 때까지 모달의 중앙 위치를 유지한다.
-        calendar.classList.toggle('is-modal', modal);
-        draft = open(trigger, calendar, modal);
+        draft = open();
         refresh();
         updateLayout();
         calendar.scrollTop = 0;
@@ -68,7 +56,7 @@ export function initCalendar(root, state, { open, apply, cancel, calendar = root
         }
     });
 
-    // 현재 보고 있는 월과 예약 바는 유지하고 달력 안의 날짜만 비운다.
+    // 현재 보고 있는 월과 확정된 예약 조건은 유지하고 달력 안의 날짜만 비운다.
     function resetSelection() {
         draft.checkIn = null;
         draft.checkOut = null;
@@ -79,7 +67,7 @@ export function initCalendar(root, state, { open, apply, cancel, calendar = root
     }
 
     calendar.querySelector('.calendar__reset').addEventListener('click', resetSelection);
-    // 공통 적용 함수가 예약 바를 갱신하고 달력을 닫은 뒤 포커스를 돌려준다.
+    // 적용 시 예약 패널을 갱신하고 달력을 닫은 뒤 포커스를 돌려준다.
     calendar.querySelector('.calendar__apply').addEventListener('click', apply);
 
     // 월 이동으로 날짜 버튼이 교체되어도 상위 요소의 이벤트는 유지된다.
@@ -127,7 +115,7 @@ export function initCalendar(root, state, { open, apply, cancel, calendar = root
     function updateLayout() {
         if (!calendar.open) return;
         if (mobile.matches) {
-            cancel(false);
+            cancel();
             return;
         }
         const focused = document.activeElement;
@@ -136,20 +124,9 @@ export function initCalendar(root, state, { open, apply, cancel, calendar = root
             if (date && !desktop.matches) visibleMonth = getMonthStart(date);
             refresh(date);
         }
-        const modal = needsModal();
-        if (calendar.matches(':modal') !== modal) {
-            calendar.close();
-            calendar.classList.toggle('is-modal', modal);
-            if (modal) calendar.showModal();
-            else calendar.show();
-            if (!date && calendar.contains(focused)) focused.focus({ preventScroll: true });
-        }
         if (date && focused !== document.activeElement) focusDay(findDay(date));
     }
 
     window.addEventListener('resize', updateLayout);
-    const sizeObserver = new ResizeObserver(updateLayout);
-    sizeObserver.observe(calendar);
-    sizeObserver.observe(root);
     trigger.disabled = false;
 }

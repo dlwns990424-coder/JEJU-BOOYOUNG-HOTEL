@@ -1,11 +1,8 @@
-/* 숙박 일정 버튼의 중심은 예약 바 너비의 37.5% 지점이다. */
+/* PC와 태블릿 공통 달력 모달 */
 .reservation-calendar {
     --range-color: #dceef4;
     --date-size: max(36px, 1.75rem);
-    position: absolute;
-    inset: auto auto calc(100% + 16px) clamp(0px, 37.5% - 400px, 100% - 800px);
     width: min(100%, max(800px, 30rem));
-    margin: 0;
     padding: 0 32px 25px;
     border: 0;
     background: var(--color-white);
@@ -13,9 +10,6 @@
     box-shadow: 0 4px 20px rgb(23 59 80 / 12%);
     font-size: 1rem;
     line-height: 1.5;
-}
-
-.reservation-calendar.is-modal {
     position: fixed;
     inset: 0;
     margin: auto;
@@ -26,7 +20,7 @@
 }
 
 /* 낮은 창에서 날짜를 스크롤해도 닫기 버튼은 화면에 남긴다. */
-.reservation-calendar.is-modal .calendar__header {
+.reservation-calendar .calendar__header {
     position: sticky;
     top: 0;
     z-index: 2;
@@ -128,7 +122,6 @@
     color: var(--color-charcoal);
     font-weight: 400;
     line-height: 1.2;
-    --highlight: transparent;
 }
 
 .calendar__day:is(.is-check-in, .is-in-range, .is-check-out, .is-preview, .is-preview-end)::before {
@@ -238,7 +231,6 @@
 }
 
 .calendar__apply {
-    --highlight: var(--color-ocean);
     width: max(120px, 4rem);
     min-height: 48px;
     background: var(--color-navy);
@@ -246,20 +238,12 @@
 }
 
 /* 달력 탐색 상태 */
-.reservation__dates[aria-expanded="true"] {
-    background: var(--color-mist);
-}
-
 .reservation-calendar :is(.calendar__close, .calendar__prev, .calendar__next) {
     border-radius: 50%;
 }
 
 .calendar__prev:disabled img {
     opacity: 0.35;
-}
-
-.reservation-calendar :is(.calendar__prev, .calendar__next):active:enabled {
-    --highlight: var(--range-color);
 }
 
 .reservation-calendar button:disabled {
@@ -309,10 +293,6 @@ html:has(.reservation-calendar:modal) {
         opacity: 0;
     }
 
-    .reservation-calendar:not([open], .is-modal) {
-        translate: 0 6px;
-    }
-
     .reservation-calendar[open],
     .reservation-calendar[open]::backdrop {
         opacity: 1;
@@ -324,9 +304,6 @@ html:has(.reservation-calendar:modal) {
             opacity: 0;
         }
 
-        .reservation-calendar[open]:not(:modal) {
-            translate: 0 6px;
-        }
     }
 
     .calendar__month {
@@ -379,7 +356,7 @@ html:has(.reservation-calendar:modal) {
     .calendar__apply { width: 100%; }
 }
 
-/* 닫힘 전환 중에도 아래의 예약 바를 가로막지 않는다. */
+/* 닫힘 전환 중에도 아래의 예약 패널을 가로막지 않는다. */
 .reservation-calendar:not([open]) { pointer-events: none; }
 
 /* 예약 패널에서 연 달력과 조건 확인 창에 같은 배색을 적용한다. */

@@ -34,94 +34,6 @@
         background: var(--color-track);
     }
 
-    .reservation-sheet__main {
-        container: booking / inline-size;
-    }
-
-    .reservation-sheet__heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 -8px 16px 0;
-    }
-
-    .reservation-sheet__heading h3 {
-        font-size: 1.375rem;
-        line-height: 1.875rem;
-    }
-
-    .reservation-sheet__close {
-        width: 44px;
-        height: 44px;
-        font-size: 1.75rem;
-        font-weight: 400;
-    }
-
-    .reservation-sheet__field {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        width: 100%;
-        min-height: 88px;
-        padding-block: 12px 23px;
-        border-bottom: 1px solid var(--color-track);
-        text-align: left;
-        font-size: 1.0625rem;
-        line-height: 1.5625rem;
-    }
-
-    .reservation-sheet__field img {
-        flex: none;
-        transform: translateY(6px);
-    }
-
-    .reservation-sheet__property [aria-expanded="true"] img {
-        transform: translateY(6px) rotate(180deg);
-    }
-
-    /* 목록이 차지하는 높이만큼 시트 상단이 위로 확장된다. */
-    .reservation-sheet__list:not([hidden]) {
-        display: grid;
-        grid-template-rows: 1fr;
-    }
-
-    .reservation-sheet__options {
-        overflow: hidden;
-    }
-
-    .reservation-sheet__options [role="option"] {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 52px;
-        padding: 8px 16px;
-        color: var(--color-charcoal);
-        cursor: pointer;
-        border-inline: 1px solid var(--color-track);
-        border-bottom: 1px solid var(--color-track);
-    }
-
-    .reservation-sheet__options [role="option"]:first-child {
-        margin-top: 12px;
-        border-top: 1px solid var(--color-track);
-    }
-
-    .reservation-sheet__options [aria-selected="true"] {
-        background: var(--color-mist);
-        color: var(--color-navy);
-    }
-
-    .reservation-sheet__options [aria-selected="true"]::after {
-        content: "✓" / "";
-        color: var(--color-ocean);
-        font-size: 1.25rem;
-    }
-
-    .reservation-sheet__options [role="option"]:focus-visible {
-        outline-offset: -3px;
-    }
-
     .reservation-sheet__label {
         display: block;
         margin-bottom: 6px;
@@ -130,79 +42,8 @@
         line-height: 1.3125rem;
     }
 
-    .reservation-sheet__dates {
-        display: grid;
-        grid-template-columns: 1.19fr auto 1fr 24px;
-        column-gap: 0;
-    }
-
-    .reservation-sheet__nights {
-        align-self: end;
-        min-width: 48px;
-        margin-right: clamp(10px, 40vw - 120px, 36px);
-        padding: 4px 8px;
-        transform: translateY(2px);
-        border-radius: 20px;
-        background: var(--color-mist);
-        text-align: center;
-        font-size: 0.875rem;
-        line-height: 1.375rem;
-    }
-
-    .reservation-sheet__search {
-        width: 100%;
-        min-height: 56px;
-        margin-top: 39px;
-        background: var(--color-navy);
-        color: var(--color-white);
-    }
-
-    /* 확대 시 두 날짜를 같은 줄에 맞추고 숙박 일수는 아래에 표시한다. */
-    @container booking (width < 17em) {
-        .reservation-sheet__dates {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) 24px;
-            gap: 10px 6px;
-            align-items: start;
-            text-align: center;
-        }
-
-        .reservation-sheet__dates img {
-            grid-area: 1 / 3;
-            align-self: center;
-            transform: none;
-        }
-
-        .reservation-sheet__nights {
-            grid-area: 2 / 1 / 3 / -1;
-            justify-self: center;
-            margin: 0;
-            transform: none;
-        }
-
-        .reservation-sheet__counts {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 0.6rem;
-        }
-
-        .reservation-sheet__counts [aria-hidden] {
-            display: none;
-        }
-    }
-}
-
-/* 숙박 일정 화면은 기존 시트와 달력의 날짜 셀을 공유한다. */
-@media (width < 768px) {
     .reservation-sheet:has(.sheet-calendar:not([hidden])) {
         padding: 12px 20px calc(32px + env(safe-area-inset-bottom));
-    }
-
-    .reservation-sheet.is-switching {
-        overflow: hidden;
-    }
-
-    .reservation-sheet.is-switching button:not(.reservation-sheet__close, .sheet-detail__close) {
-        pointer-events: none;
     }
 
     .sheet-calendar {
@@ -242,46 +83,6 @@
         font-size: min(1.75rem, 40px);
         line-height: 1;
         font-weight: 400;
-    }
-
-    /* 객실 및 인원은 공통 수량 버튼을 유지하고 모바일 행 간격만 넓힌다. */
-    .reservation-sheet:has(.sheet-guests:not([hidden])) {
-        padding-bottom: calc(36px + env(safe-area-inset-bottom));
-    }
-
-    .sheet-guests {
-        line-height: 1.5;
-    }
-
-    .sheet-guests .sheet-detail__header {
-        margin: -3px -8px 20px calc(8px - var(--sheet-gutter));
-    }
-
-    .sheet-guests .guest-panel__row {
-        min-height: 72px;
-    }
-
-    .sheet-guests .guest-panel__row button {
-        touch-action: manipulation;
-    }
-
-    .sheet-guests .guest-panel__row button span {
-        border-color: #7893a1;
-    }
-
-    .sheet-guests .guest-panel__row [aria-disabled="true"] span {
-        border-color: var(--color-track);
-        color: #aabac3;
-    }
-
-    .sheet-guests .guest-panel__actions {
-        grid-template-columns: max(99px, 4rem) 1fr;
-        margin-top: 34px;
-        min-height: 56px;
-    }
-
-    .sheet-guests .guest-panel__reset {
-        color: var(--color-navy);
     }
 
     .sheet-calendar__summary {
@@ -395,32 +196,6 @@ html:has(.reservation-sheet:modal) {
 }
 
 @media (width < 768px) and (prefers-reduced-motion: no-preference) {
-    .reservation-sheet__property img {
-        transition: transform var(--transition-base) var(--ease-default);
-    }
-
-    .reservation-sheet__options [role="option"] {
-        transition: background-color var(--transition-fast), color var(--transition-fast);
-    }
-
-    .reservation-sheet__list {
-        transition: grid-template-rows var(--transition-base) var(--ease-default),
-                    opacity var(--transition-fast), display var(--transition-base) allow-discrete;
-    }
-
-    .reservation-sheet__list[hidden] {
-        grid-template-rows: 0fr;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    @starting-style {
-        .reservation-sheet__list:not([hidden]) {
-            grid-template-rows: 0fr;
-            opacity: 0;
-        }
-    }
-
     .reservation-sheet {
         transition: transform var(--transition-base) var(--ease-default);
     }

@@ -9,7 +9,7 @@ export function initBooking(panel) {
     const close = panel.querySelector('.booking__header button');
     const properties = panel.querySelectorAll('.booking__tabs button');
     const state = createReservationState();
-    const renderGuests = initGuestCounters(panel, state.current, updateCondition);
+    const renderGuests = initGuestCounters(panel, updateCondition);
     // 패널에서만 월·일과 요일을 붙여 표기하고 달력 내부 표기는 유지한다.
     const dateLabel = new Intl.DateTimeFormat('ko-KR', {
         month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC',

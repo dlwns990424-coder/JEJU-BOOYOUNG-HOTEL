@@ -3,18 +3,9 @@ import { initMobileCalendar } from './calendar/mobile-calendar.js';
 
 // 예약 패널과 달력의 버튼 스타일이 섞이지 않도록 기존 달력을 독립된 모달로 배치한다.
 export function initBookingCalendar(panel, state, render, dismiss) {
-    const template = document.querySelector('#reservation-template').content;
-    const calendar = template.querySelector('[data-calendar]').cloneNode(true);
-    const detail = template.querySelector('.sheet-calendar').cloneNode(true);
-    const sheet = document.createElement('dialog');
-    sheet.id = 'booking-calendar-sheet';
-    sheet.className = 'reservation-sheet';
-    sheet.setAttribute('aria-labelledby', 'sheet-calendar-title');
-    detail.hidden = false;
-    sheet.append(detail);
-    calendar.classList.add('booking-calendar');
-    sheet.classList.add('booking-calendar');
-    panel.after(calendar, sheet);
+    const calendar = document.getElementById('stay-calendar');
+    const sheet = document.getElementById('booking-calendar-sheet');
+    const detail = sheet.querySelector('.sheet-calendar');
 
     const trigger = panel.querySelector('.booking__dates');
     const mobile = matchMedia('(width < 768px)');

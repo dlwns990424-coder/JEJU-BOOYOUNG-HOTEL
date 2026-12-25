@@ -128,11 +128,6 @@ dialog.booking-confirm::backdrop {
     font-weight: 700;
 }
 
-.stay-confirm__done,
-.reservation-sheet__search {
-    --highlight: var(--color-ocean);
-}
-
 .stay-confirm__done {
     width: 100%;
     min-height: 52px;

@@ -1,27 +1,20 @@
 import { propertyNames } from './state.js';
 import { calculateNights, formatDate } from './utils.js';
 
-// 기존 예약 바와 같은 요일 표기에 연도를 더한다.
+// 확인 창에서는 날짜와 요일에 연도까지 표시한다.
 function formatStayDate(date) {
     return `${date.slice(0, 4)}.${formatDate(date)}`;
 }
 
 export function initConfirmation(root, state) {
-    const panelSearch = root.querySelector('.booking__search');
-    const trigger = panelSearch || root.querySelector('.reservation__search');
-    const dialog = panelSearch
-        ? document.querySelector('#reservation-template').content.querySelector('#confirm-dialog').cloneNode(true)
-        : root.querySelector('#confirm-dialog');
-    if (panelSearch) {
-        dialog.classList.add('booking-confirm');
-        root.after(dialog);
-    }
+    const trigger = root.querySelector('.booking__search');
+    const dialog = document.getElementById('confirm-dialog');
     const view = dialog.querySelector('.stay-confirm');
     const close = view.querySelector('.stay-confirm__close');
     const mobile = matchMedia('(width < 768px)');
 
-    // 같은 요약 화면을 현재 기기의 대화상자에 넣고 적용된 조건만 읽어 표시한다.
-    function prepare(container) {
+    // 예약 패널에서 확정한 조건만 읽어 표시한다.
+    function prepare() {
         const { property, checkIn, checkOut, rooms, adults, children } = state.current;
         const labels = {
             property: propertyNames[property],
@@ -35,7 +28,6 @@ export function initConfirmation(root, state) {
         for (const item of view.querySelectorAll('[data-summary]')) {
             item.textContent = labels[item.dataset.summary];
         }
-        container.append(view);
     }
 
     // 패널에서 연 요약은 화면 크기가 바뀌어도 같은 내용과 포커스를 유지한다.
@@ -45,10 +37,9 @@ export function initConfirmation(root, state) {
     }
 
     trigger.addEventListener('click', () => {
-        if ((!panelSearch && mobile.matches) || dialog.open) return;
-        if (panelSearch) syncLayout();
-        prepare(dialog);
-        view.hidden = false;
+        if (dialog.open) return;
+        syncLayout();
+        prepare();
         dialog.showModal();
         dialog.scrollTop = 0;
         close.focus({ preventScroll: true });
@@ -57,7 +48,7 @@ export function initConfirmation(root, state) {
     // 모바일에서는 시트가 내려간 뒤 닫아 기존 전환 효과를 끝까지 보여 준다.
     async function dismiss() {
         if (!dialog.open || dialog.classList.contains('is-closing')) return;
-        if (panelSearch && mobile.matches) {
+        if (mobile.matches) {
             dialog.classList.add('is-closing');
             await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
             dialog.classList.remove('is-closing');
@@ -86,14 +77,8 @@ export function initConfirmation(root, state) {
         startedOutside = false;
     });
     dialog.addEventListener('close', () => {
-        if ((panelSearch || !mobile.matches) && !dialog.open) trigger.focus({ preventScroll: true });
+        if (!dialog.open) trigger.focus({ preventScroll: true });
     });
-    mobile.addEventListener('change', () => {
-        if (panelSearch) return syncLayout();
-        if (!mobile.matches || !dialog.open) return;
-        dialog.close();
-        root.querySelector('.reservation__mobile').focus({ preventScroll: true });
-    });
+    mobile.addEventListener('change', syncLayout);
     trigger.disabled = false;
-    return { view, prepare, close };
 }
