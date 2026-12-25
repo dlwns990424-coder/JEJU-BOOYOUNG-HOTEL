@@ -17,6 +17,7 @@
     <script defer src="./js/experience.js"></script>
     <script defer src="./js/offers.js"></script>
     <script defer src="./js/location.js"></script>
+    <script defer src="./js/footer.js"></script>
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -832,12 +833,27 @@
             </div>
 
             <div class="footer__controls">
-                <button class="footer__select" type="button" disabled>
+                <button class="footer__select" type="button" aria-expanded="false" aria-controls="family-sites" disabled>
                     <span lang="en">FAMILY SITE</span>
                     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                         <path d="M4 11.5 9 6.5l5 5"/>
                     </svg>
                 </button>
+                <ul class="footer__sites" id="family-sites" aria-label="패밀리사이트 (새 창)" inert>
+                    <li><a href="https://www.booyoung.co.kr" target="_blank" rel="noopener noreferrer">(주)부영</a></li>
+                    <li><a href="https://www.sarangeuro.co.kr/main/main.htm" target="_blank" rel="noopener noreferrer">사랑으로 부영</a></li>
+                    <li><a href="https://www.mdysresort.com" target="_blank" rel="noopener noreferrer">무주덕유산리조트</a></li>
+                    <li><a href="https://www.o2resort.com" target="_blank" rel="noopener noreferrer">오투리조트</a></li>
+                    <li><a href="http://www.booyoungcc.co.kr/index.asp" target="_blank" rel="noopener noreferrer">제주부영CC</a></li>
+                    <li><a href="https://www.scbooyoungcc.co.kr" target="_blank" rel="noopener noreferrer">순천부영CC</a></li>
+                    <li><a href="https://www.njbooyoungcc.co.kr" target="_blank" rel="noopener noreferrer">나주부영CC</a></li>
+                    <li><a href="https://www.maestrocc.co.kr" target="_blank" rel="noopener noreferrer">안성마에스트로CC</a></li>
+                    <li><a href="http://www.theclassicresort.com" target="_blank" rel="noopener noreferrer">제주 더 클래식 골프 &amp; 리조트</a></li>
+                    <li><a href="http://www.seagamesgc.com" target="_blank" rel="noopener noreferrer">라오시게임즈GC</a></li>
+                    <li><a href="https://www.siemreapbooyoungcc.com" target="_blank" rel="noopener noreferrer">씨엠립 부영CC</a></li>
+                    <li><a href="https://mokdong.aesiang.co.kr" target="_blank" rel="noopener noreferrer">목동애시앙</a></li>
+                    <li><a href="https://donong.aesiang.co.kr" target="_blank" rel="noopener noreferrer">도농애시앙</a></li>
+                </ul>
             </div>
 
             <small class="footer__copyright" lang="en">© JEJU BOOYOUNG HOTEL &amp; RESORT. <span>All rights reserved.</span></small>
