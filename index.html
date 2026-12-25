@@ -252,7 +252,7 @@
                 <path d="M0 6H21L16 1M21 6L16 11"/>
             </svg>
         </button>
-        <dialog class="booking" id="booking" aria-label="객실 예약">
+        <dialog class="booking" id="booking" aria-label="객실 예약" closedby="none">
             <header class="booking__header">
                 <span lang="en">Reservation</span>
                 <button type="button" aria-label="예약 닫기" autofocus>×</button>
@@ -265,11 +265,10 @@
                 </div>
             </div>
             <div class="booking__group">
-                <div class="booking__dates">
-                    <label>체크인<input type="date" name="checkIn" disabled></label>
-                    <label>체크아웃<input type="date" name="checkOut" disabled></label>
-                </div>
-                <p class="booking__nights"></p>
+                <button type="button" class="booking__dates" aria-haspopup="dialog" aria-controls="stay-calendar" aria-expanded="false" disabled>
+                    <span>체크인/아웃</span>
+                    <span class="booking__range"><time></time> ~ <time></time> / <span class="booking__nights"></span></span>
+                </button>
             </div>
             <div class="booking__group">
                     <div class="booking__row">

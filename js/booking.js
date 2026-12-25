@@ -1,20 +1,30 @@
 import { createReservationState } from './reservation/state.js';
-import { calculateNights } from './reservation/utils.js';
+import { calculateNights, parseDate } from './reservation/utils.js';
+import { initBookingCalendar } from './reservation/booking-calendar.js';
 
 export function initBooking(panel) {
     const trigger = document.querySelector('.booking-trigger');
     const close = panel.querySelector('.booking__header button');
     const properties = panel.querySelectorAll('.booking__tabs button');
     const state = createReservationState();
+    // 패널에서만 월·일과 요일을 붙여 표기하고 달력 내부 표기는 유지한다.
+    const dateLabel = new Intl.DateTimeFormat('ko-KR', {
+        month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC',
+    });
 
     // 숙소와 예약 요약은 같은 확정값을 사용해 패널을 다시 열어도 일치시킨다.
     function render(values) {
         for (const button of properties) {
             button.setAttribute('aria-pressed', String(button.dataset.property === values.property));
         }
-        for (const field of panel.querySelectorAll('input[name], output[name]')) {
+        for (const field of panel.querySelectorAll('output[name]')) {
             field.value = values[field.name];
         }
+        const dates = [values.checkIn, values.checkOut];
+        panel.querySelectorAll('.booking__dates time').forEach((time, index) => {
+            time.dateTime = dates[index];
+            time.textContent = dateLabel.format(parseDate(dates[index])).replace(/\s*\(/, '(');
+        });
         panel.querySelector('.booking__nights').textContent =
             calculateNights(values.checkIn, values.checkOut) + '박';
     }
@@ -29,6 +39,7 @@ export function initBooking(panel) {
     }
 
     render(state.current);
+    initBookingCalendar(panel, state, render, dismiss);
     for (const button of properties) {
         button.disabled = false;
         button.addEventListener('click', selectProperty);
@@ -47,15 +58,41 @@ export function initBooking(panel) {
         await Promise.allSettled(panel.getAnimations().map(animation => animation.finished));
         panel.close();
         panel.classList.remove('is-closing');
+        trigger.focus({ preventScroll: true });
     }
 
+    // 문서 스크롤과 패널 내부 스크롤을 구분하고, 달력 편집 중에는 닫지 않는다.
+    function dismissOnScroll() {
+        if (panel.open && !document.querySelector('.booking-calendar[open]')) dismiss();
+    }
+
+    window.addEventListener('scroll', dismissOnScroll, { passive: true });
+
+    // 페이지의 맨 위·아래에서도 바깥쪽 휠과 세로 스와이프에 반응한다.
+    function isOutside({ clientX, clientY }) {
+        const rect = panel.getBoundingClientRect();
+        return clientX < rect.left || clientY < rect.top;
+    }
+
+    panel.addEventListener('wheel', event => {
+        if (!event.ctrlKey && event.deltaY && isOutside(event)) dismissOnScroll();
+    }, { passive: true });
+
+    let touchStart;
+    panel.addEventListener('touchstart', ({ touches }) => {
+        touchStart = touches.length === 1 && isOutside(touches[0]) ? touches[0] : null;
+    }, { passive: true });
+    panel.addEventListener('touchmove', ({ touches }) => {
+        if (!touchStart || touches.length !== 1) return;
+        const dx = Math.abs(touches[0].clientX - touchStart.clientX);
+        const dy = Math.abs(touches[0].clientY - touchStart.clientY);
+        if (dy > 10 && dy > dx) dismissOnScroll();
+    }, { passive: true });
+
     close.addEventListener('click', dismiss);
-    panel.addEventListener('cancel', event => {
-        event.preventDefault();
-        dismiss();
+    // 단순 클릭과 Esc는 예약 패널을 닫지 않는다.
+    panel.addEventListener('keydown', event => {
+        if (event.key === 'Escape') event.preventDefault();
     });
-    panel.addEventListener('click', event => {
-        const bounds = panel.getBoundingClientRect();
-        if (event.target === panel && (event.clientX < bounds.left || event.clientY < bounds.top)) dismiss();
-    });
+    panel.addEventListener('cancel', event => event.preventDefault());
 }

@@ -4,8 +4,7 @@ import { addMonths, getMonthStart } from './dates.js';
 import { getToday } from '../utils.js';
 import { initDayFocus } from './focus.js';
 
-export function initCalendar(root, state, { open, apply, cancel }) {
-    const calendar = root.querySelector('[data-calendar]');
+export function initCalendar(root, state, { open, apply, cancel, calendar = root.querySelector('[data-calendar]') }) {
     const trigger = root.querySelector('[aria-controls="stay-calendar"]');
     const prev = calendar.querySelector('.calendar__prev');
     const next = calendar.querySelector('.calendar__next');
@@ -20,7 +19,7 @@ export function initCalendar(root, state, { open, apply, cancel }) {
 
     // 글자 확대나 줄바꿈으로 높이가 바뀌면 실제 콘텐츠와 패딩을 기준으로 판단한다.
     function needsModal() {
-        if (!desktop.matches) return true;
+        if (root.matches(':modal') || !desktop.matches) return true;
         const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
         const space = root.getBoundingClientRect().top - headerBottom;
         return space < calendar.scrollHeight + 16;
@@ -48,12 +47,13 @@ export function initCalendar(root, state, { open, apply, cancel }) {
     }
 
     trigger.addEventListener('click', () => {
+        if (mobile.matches) return;
         if (calendar.open) {
             cancel();
             return;
         }
         visibleMonth = getMonthStart(state.current.checkIn);
-        const modal = !desktop.matches;
+        const modal = root.matches(':modal') || !desktop.matches;
         // 닫힘 전환이 끝날 때까지 모달의 중앙 위치를 유지한다.
         calendar.classList.toggle('is-modal', modal);
         draft = open(trigger, calendar, modal);

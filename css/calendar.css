@@ -381,3 +381,23 @@ html:has(.reservation-calendar:modal) {
 
 /* 닫힘 전환 중에도 아래의 예약 바를 가로막지 않는다. */
 .reservation-calendar:not([open]) { pointer-events: none; }
+
+/* 예약 패널에서 연 달력에만 어두운 배색을 적용한다. */
+dialog.booking-calendar {
+    --color-navy: #fff;
+    --color-white: #102432;
+    --color-description: #c0d0d8;
+    --color-charcoal: #f2f7f9;
+    --color-mist: #284557;
+    --color-track: #415765;
+    --color-ocean: #96d9ef;
+    color: white;
+    background: #102432ed;
+    backdrop-filter: blur(24px);
+}
+
+.booking-calendar, .booking-calendar .sheet-calendar { --range-color: #356079; }
+dialog.booking-calendar::backdrop { background: transparent; }
+.booking-calendar img { filter: brightness(0) invert(1); }
+.booking-calendar .calendar__day.is-past { color: #889ca9; }
+.booking-calendar .calendar__actions .calendar__apply:enabled:active { background: #c0d0d8; }

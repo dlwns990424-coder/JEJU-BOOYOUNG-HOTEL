@@ -18,8 +18,6 @@
 
 .booking-trigger:hover { background: var(--color-navy); }
 
-html:has(.booking[open]) { overflow: hidden; }
-
 .booking {
     position: fixed;
     inset: auto 0 0 auto;
@@ -50,7 +48,7 @@ html:has(.booking[open]) { overflow: hidden; }
     font: 400 1.75rem var(--font-display);
 }
 
-.booking button, .booking input {
+.booking button {
     color: white;
     opacity: 1;
     font: 500 0.9375rem var(--font-body);
@@ -78,23 +76,23 @@ html:has(.booking[open]) { overflow: hidden; }
     color: var(--color-navy);
 }
 
-.booking__dates {
+.booking .booking__dates {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.booking__group p { line-height: 1.6; }
-
-.booking input {
-    display: block;
-    background: none;
-    border: none;
-    margin-top: 14px;
     width: 100%;
-    min-width: 0;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    gap: 14px;
 }
+
+.booking__range {
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.booking__range time { white-space: nowrap; }
 
 .booking__row span { flex: 1; }
 .booking__row button { width: 40px; font-size: 1.375rem; }
