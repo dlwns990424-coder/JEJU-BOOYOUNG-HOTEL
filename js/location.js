@@ -9,9 +9,16 @@ function initLocation(section) {
     // 연속으로 복사하면 마지막 결과를 기준으로 2초 동안 안내한다.
     function showToast(message) {
         clearTimeout(timer);
-        toast.textContent = message;
+        toast.replaceChildren(message);
         toast.classList.add('is-visible');
-        timer = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+        timer = setTimeout(hideToast, 2000);
+    }
+
+    // 사라지는 효과가 끝나면 접근성 트리에서도 이전 안내를 지운다.
+    async function hideToast() {
+        toast.classList.remove('is-visible');
+        await Promise.allSettled(toast.getAnimations().map(animation => animation.finished));
+        if (!toast.classList.contains('is-visible')) toast.textContent = '';
     }
 
     // 표시된 주소만 복사하고 브라우저가 복사를 차단하면 직접 선택할 수 있도록 안내한다.

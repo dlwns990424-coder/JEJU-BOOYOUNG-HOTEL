@@ -1072,6 +1072,29 @@
     }
 }
 
+/* 글자 확대 시 정보 영역이 좁아지면 지도와 세로로 배치한다. */
+.location > .container {
+    container: location / inline-size;
+}
+
+@container location (width < 38rem) {
+    .location__layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .location__map {
+        justify-self: center;
+    }
+}
+
+@container (width < 15rem) {
+    .location__details dd {
+        padding-right: 0;
+        text-wrap: balance;
+    }
+}
+
 @media (width < 768px) {
     .location__details {
         font-size: 0.875rem;
