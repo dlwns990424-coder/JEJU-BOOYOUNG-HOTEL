@@ -16,6 +16,7 @@
     <script defer src="./js/rooms.js"></script>
     <script defer src="./js/experience.js"></script>
     <script defer src="./js/offers.js"></script>
+    <script defer src="./js/location.js"></script>
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -749,13 +750,18 @@
                         <dl class="location__details">
                             <div>
                                 <dt>주소</dt>
-                                <dd>제주특별자치도 서귀포시 중문관광로 222
-                                    <button type="button" class="location__copy" disabled>주소 복사</button>
+                                <dd class="location__address">
+                                    <span>제주특별자치도 서귀포시 중문관광로 222</span>
+                                    <button type="button" class="location__copy" aria-label="호텔 주소 복사">
+                                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M6 1.5h5.5L15.5 5.5V13H6zM11.5 1.5v4h4M3 5H2.5v11.5H12V16"/>
+                                        </svg>
+                                    </button>
                                 </dd>
                             </div>
                             <div>
                                 <dt>대표전화</dt>
-                                <dd><a href="tel:0647315500">064-731-5500</a></dd>
+                                <dd>064-731-5500</dd>
                             </div>
                             <div>
                                 <dt>체크인 · 아웃</dt>
@@ -785,6 +791,7 @@
                         <figcaption>위치 안내용 약도</figcaption>
                     </figure>
                 </div>
+                <p class="location__toast" role="status" aria-atomic="true"></p>
             </div>
         </section>
     </main>
