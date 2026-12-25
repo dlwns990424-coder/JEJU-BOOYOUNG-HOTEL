@@ -481,16 +481,22 @@ html {
 
 .footer__info {
     grid-area: info;
+    text-align: center;
 }
 
 .footer__links {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
+    row-gap: 0.35em;
     color: var(--color-footer-label);
     list-style: none;
 }
 
 .footer__links li > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     cursor: pointer;
 }
 
@@ -504,10 +510,6 @@ html {
     .footer__links li > *:hover {
         color: var(--color-white);
     }
-}
-
-.footer__links a:focus-visible {
-    color: var(--color-white);
 }
 
 .footer a:focus-visible {
@@ -622,13 +624,15 @@ html {
 @media (width < 768px) {
     .footer__sites {
         right: auto;
-        left: 0;
+        left: 50%;
+        translate: -50% 0;
         width: 224px;
     }
 }
 
 .footer__copyright {
     grid-area: copyright;
+    text-align: center;
     font-size: 0.75rem;
     line-height: 1.4;
 }
@@ -666,6 +670,7 @@ html {
 
     .footer__logo {
         display: grid;
+        justify-self: center;
         align-items: center;
         min-height: 67px;
     }
@@ -684,6 +689,7 @@ html {
     }
 
     .footer__select {
+        margin-inline: auto;
         max-width: max(180px, 7rem);
         min-height: 44px;
     }
@@ -711,7 +717,7 @@ html {
 }
 
 /* 확대 시 정책 메뉴가 여러 줄에 걸리면 구분점 대신 여백 사용 */
-@container footer (width < 19rem) or ((width >= 768px) and (width < 27rem)) {
+@container footer (width < 19rem) or ((width >= 768px) and (width < 35rem)) {
     .footer__links {
         column-gap: 0.6em;
     }
