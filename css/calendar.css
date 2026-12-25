@@ -397,7 +397,7 @@ dialog:is(.booking-calendar, .booking-confirm) {
 }
 
 .booking-calendar, .booking-calendar .sheet-calendar { --range-color: #356079; }
-dialog:is(.booking-calendar, .booking-confirm)::backdrop { background: transparent; }
+dialog.booking-calendar::backdrop { background: transparent; }
 .booking-calendar img { filter: brightness(0) invert(1); }
 .booking-calendar .calendar__day.is-past { color: #889ca9; }
 .booking-calendar .calendar__actions .calendar__apply:enabled:active { background: #c0d0d8; }

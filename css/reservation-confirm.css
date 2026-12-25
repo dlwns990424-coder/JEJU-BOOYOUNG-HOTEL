@@ -22,6 +22,10 @@ html:has(.confirm-dialog:modal) {
     background: rgb(0 0 0 / 40%);
 }
 
+dialog.booking-confirm::backdrop {
+    background: rgb(0 0 0 / 35%);
+}
+
 .stay-confirm {
     container: summary / inline-size;
     color: var(--color-navy);

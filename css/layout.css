@@ -737,6 +737,13 @@ html {
     }
 }
 
+/* 작은 모바일에서는 푸터 위의 고정 버튼이 헤더에 닿지 않도록 하단 여백만 줄인다. */
+@media (width < 375px) and (height < 596px) {
+    .footer__inner {
+        padding-bottom: clamp(20px, 100dvh - 536px, 60px);
+    }
+}
+
 /* 확대 시에도 정보 영역의 중심을 유지하도록 한 열로 전환한다. */
 @media (width >= 768px) {
     @container footer (width < 44rem) {

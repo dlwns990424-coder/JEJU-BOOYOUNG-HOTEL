@@ -7,6 +7,34 @@ if (header) initHeader(header);
 const panel = document.querySelector('#booking');
 if (panel) initBooking(panel);
 
+// 푸터가 버튼에 닿을 때만 두 버튼을 함께 올려 12px 간격을 유지한다.
+function initFloatingActions(actions, footer) {
+    let frame = null;
+
+    function updatePosition() {
+        frame = null;
+        const visibleHeight = window.innerHeight - footer.getBoundingClientRect().top;
+        actions.style.setProperty('--footer-clearance', Math.max(0, visibleHeight + 12) + 'px');
+    }
+
+    // 스크롤과 콘텐츠 높이 변경이 겹쳐도 프레임마다 한 번만 계산한다.
+    function scheduleUpdate() {
+        if (frame === null) frame = requestAnimationFrame(updatePosition);
+    }
+
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(document.querySelector('main'));
+    observer.observe(footer);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    updatePosition();
+}
+
+const actions = document.querySelector('.floating-actions');
+const footer = document.querySelector('.footer');
+if (actions && footer) initFloatingActions(actions, footer);
+
 let topFrame;
 
 // 이동 거리에 관계없이 최대 350ms 동안 감속하고 직접 스크롤하면 중단한다.
