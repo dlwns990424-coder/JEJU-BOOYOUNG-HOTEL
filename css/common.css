@@ -141,14 +141,27 @@ body {
 .skip-link {
     position: fixed;
     z-index: 1000;
-    inset: 8px auto auto 8px;
-    padding: 0.75rem 1rem;
+    inset: 0 0 auto;
+    margin-inline: auto;
+    width: min(400px, 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: max(44px, 2.5rem);
+    padding: 8px 18px;
+    border-radius: 0 0 4px 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
     background: var(--color-navy);
     color: var(--color-white);
     transform: translateY(calc(-100% - 16px));
 }
 
 .skip-link:focus {
+    outline: 2px solid white;
+    outline-offset: -3px;
+    box-shadow: none;
     transform: none;
 }
 

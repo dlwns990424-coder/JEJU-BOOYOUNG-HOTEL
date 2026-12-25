@@ -35,6 +35,10 @@ function initAccordion(body) {
         body.scrollTop += Math.min(offset, Math.max(0, overflow));
     }
 
+    // 접힌 목록은 부모의 inert로 제외하고 펼친 항목만 Tab으로 탐색한다.
+    for (const item of body.querySelectorAll('.mobile-menu__submenu li')) {
+        item.tabIndex = 0;
+    }
     for (const button of buttons) {
         button.addEventListener('click', toggleSubmenu);
         button.disabled = false;
@@ -90,7 +94,7 @@ export function initMobileMenu(header, desktop, closeHeaderPanels) {
     // 열린 언어 목록까지 포함해 양 끝에서만 Tab 이동을 직접 연결한다.
     function cycleFocus(event) {
         if (event.key !== 'Tab' || event.ctrlKey || event.altKey || event.metaKey) return;
-        const buttons = [...menu.querySelectorAll('button:enabled')].filter(button =>
+        const buttons = [...menu.querySelectorAll('button:enabled, [tabindex="0"]')].filter(button =>
             !button.closest('[hidden], [inert]') && button.getClientRects().length
         );
         const first = buttons[0];

@@ -99,20 +99,27 @@ export function initHeader(header) {
         else if (rect.bottom > bounds.bottom) panel.scrollTop += rect.bottom - bounds.bottom;
     }
 
+    // 메가 메뉴의 DOM은 제목과 목록이 분리되어 있어 분류별 탐색 순서를 따로 만든다.
+    const tabOrder = [];
     for (const trigger of triggers) {
         const list = document.getElementById(trigger.getAttribute('aria-controls'));
         const items = [...list.children];
+        tabOrder.push(trigger, ...items);
         trigger.disabled = false;
         trigger.addEventListener('pointerenter', event => {
             if (canHover(event)) openGnb(trigger);
         });
-        trigger.addEventListener('click', () => {
+        trigger.addEventListener('click', event => {
+            if (event.detail === 0) {
+                openGnb(trigger);
+                focusItem(items[0]);
+                return;
+            }
             if (!panel.hidden && active === trigger) closeGnb();
             else openGnb(trigger);
         });
         trigger.addEventListener('focus', () => {
-            // 클릭 직전의 포커스로 새 분류가 이미 열린 것으로 처리되지 않게 한다.
-            if (!panel.hidden && trigger.matches(':focus-visible')) setActiveItem(trigger);
+            if (trigger.matches(':focus-visible')) openGnb(trigger);
         });
         trigger.addEventListener('keydown', event => {
             if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
@@ -133,6 +140,17 @@ export function initHeader(header) {
         });
         list.addEventListener('focusin', () => setActiveItem(trigger));
     }
+
+    // 양 끝은 브라우저에 맡겨 로고와 언어 선택 버튼으로 빠져나갈 수 있게 한다.
+    nav.addEventListener('keydown', event => {
+        if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey || panel.hidden) return;
+        const index = tabOrder.indexOf(event.target);
+        const next = tabOrder[index + (event.shiftKey ? -1 : 1)];
+        if (index < 0 || !next) return;
+        event.preventDefault();
+        if (panel.contains(next)) focusItem(next);
+        else next.focus({ preventScroll: true });
+    });
 
     nav.addEventListener('pointerenter', () => clearTimeout(closeTimer));
     nav.addEventListener('pointerleave', scheduleClose);
