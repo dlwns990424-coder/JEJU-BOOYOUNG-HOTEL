@@ -7,8 +7,15 @@ function formatStayDate(date) {
 }
 
 export function initConfirmation(root, state) {
-    const trigger = root.querySelector('.reservation__search');
-    const dialog = root.querySelector('#confirm-dialog');
+    const panelSearch = root.querySelector('.booking__search');
+    const trigger = panelSearch || root.querySelector('.reservation__search');
+    const dialog = panelSearch
+        ? document.querySelector('#reservation-template').content.querySelector('#confirm-dialog').cloneNode(true)
+        : root.querySelector('#confirm-dialog');
+    if (panelSearch) {
+        dialog.classList.add('booking-confirm');
+        root.after(dialog);
+    }
     const view = dialog.querySelector('.stay-confirm');
     const close = view.querySelector('.stay-confirm__close');
     const mobile = matchMedia('(width < 768px)');
@@ -31,13 +38,36 @@ export function initConfirmation(root, state) {
         container.append(view);
     }
 
+    // 패널에서 연 요약은 화면 크기가 바뀌어도 같은 내용과 포커스를 유지한다.
+    function syncLayout() {
+        dialog.classList.toggle('reservation-sheet', mobile.matches);
+        dialog.classList.toggle('confirm-dialog', !mobile.matches);
+    }
+
     trigger.addEventListener('click', () => {
-        if (mobile.matches || dialog.open) return;
+        if ((!panelSearch && mobile.matches) || dialog.open) return;
+        if (panelSearch) syncLayout();
         prepare(dialog);
         view.hidden = false;
         dialog.showModal();
         dialog.scrollTop = 0;
         close.focus({ preventScroll: true });
+    });
+
+    // 모바일에서는 시트가 내려간 뒤 닫아 기존 전환 효과를 끝까지 보여 준다.
+    async function dismiss() {
+        if (!dialog.open || dialog.classList.contains('is-closing')) return;
+        if (panelSearch && mobile.matches) {
+            dialog.classList.add('is-closing');
+            await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
+            dialog.classList.remove('is-closing');
+        }
+        dialog.close();
+    }
+
+    dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        dismiss();
     });
 
     // 모달의 빈 여백을 눌렀을 때는 닫지 않는다.
@@ -52,13 +82,14 @@ export function initConfirmation(root, state) {
         startedOutside = outside(event);
     });
     dialog.addEventListener('click', event => {
-        if (event.target.closest('button') || (startedOutside && outside(event))) dialog.close();
+        if (event.target.closest('button') || (startedOutside && outside(event))) dismiss();
         startedOutside = false;
     });
     dialog.addEventListener('close', () => {
-        if (!mobile.matches && !dialog.open) trigger.focus({ preventScroll: true });
+        if ((panelSearch || !mobile.matches) && !dialog.open) trigger.focus({ preventScroll: true });
     });
     mobile.addEventListener('change', () => {
+        if (panelSearch) return syncLayout();
         if (!mobile.matches || !dialog.open) return;
         dialog.close();
         root.querySelector('.reservation__mobile').focus({ preventScroll: true });

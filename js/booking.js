@@ -2,6 +2,7 @@ import { createReservationState } from './reservation/state.js';
 import { calculateNights, parseDate } from './reservation/utils.js';
 import { initBookingCalendar } from './reservation/booking-calendar.js';
 import { initGuestCounters } from './reservation/guests.js';
+import { initConfirmation } from './reservation/confirm.js';
 
 export function initBooking(panel) {
     const trigger = document.querySelector('.booking-trigger');
@@ -39,6 +40,7 @@ export function initBooking(panel) {
 
     render(state.current);
     initBookingCalendar(panel, state, render, dismiss);
+    initConfirmation(panel, state);
     for (const button of properties) {
         button.disabled = false;
         button.addEventListener('click', () => updateCondition('property', button.dataset.property));
@@ -62,7 +64,7 @@ export function initBooking(panel) {
 
     // 문서 스크롤과 패널 내부 스크롤을 구분하고, 달력 편집 중에는 닫지 않는다.
     function dismissOnScroll() {
-        if (panel.open && !document.querySelector('.booking-calendar[open]')) dismiss();
+        if (panel.open && !document.querySelector('.booking-calendar[open], .booking-confirm[open]')) dismiss();
     }
 
     window.addEventListener('scroll', dismissOnScroll, { passive: true });
