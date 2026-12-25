@@ -40,7 +40,7 @@
     --font-body: "Pretendard", "Malgun Gothic", sans-serif;
     --font-display: "Cormorant Garamond", Georgia, serif;
     --size-body: 1rem;
-    --size-section-title: 4rem;
+    --size-section-title: 3.5rem;
     --size-button: 1rem;
 
     --content-max: 1440px;
@@ -164,7 +164,7 @@ body {
 /* 태블릿 이하 */
 @media (max-width: 1024px) {
     :root {
-        --size-section-title: 3rem;
+        --size-section-title: 2.75rem;
         --size-button: 0.9375rem;
     }
 
@@ -179,7 +179,7 @@ body {
         --page-margin: 20px;
         --grid-gap: 16px;
         --size-body: 0.9375rem;
-        --size-section-title: 2.25rem;
+        --size-section-title: 2rem;
         --size-button: 0.875rem;
     }
 

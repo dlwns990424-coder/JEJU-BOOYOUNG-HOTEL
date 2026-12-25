@@ -95,6 +95,23 @@
     }
 }
 
+/* 메인 콘텐츠 섹션 공통 여백 */
+:is(.rooms, .experience, .offers, .location) {
+    padding-block: 80px;
+}
+
+@media (max-width: 1024px) {
+    :is(.rooms, .experience, .offers, .location) {
+        padding-block: 60px;
+    }
+}
+
+@media (width < 768px) {
+    :is(.rooms, .experience, .offers, .location) {
+        padding-block: 40px;
+    }
+}
+
 /* Rooms */
 .rooms,
 .location {
@@ -103,7 +120,6 @@
 }
 
 .rooms {
-    padding-block: 100px 101px;
     color: var(--color-navy);
     text-align: center;
     letter-spacing: normal;
@@ -327,10 +343,6 @@
 }
 
 @media (max-width: 1024px) {
-    .rooms {
-        padding-block: 80px 100px;
-    }
-
     .rooms::before,
     .location::before {
         background-size: auto 400px;
@@ -383,10 +395,6 @@
 }
 
 @media (width < 768px) {
-    .rooms {
-        padding-block: 40px;
-    }
-
     .rooms::before {
         background-size: auto clamp(280px, 67vw, 360px);
         background-position: center bottom 45px;
@@ -473,7 +481,6 @@
 /* Experience */
 .experience {
     container: experience / inline-size;
-    padding-block: 100px 108px;
 }
 
 /* 작은 화면에서 확대된 영문 제목의 마지막 글자가 떨어지지 않게 한다. */
@@ -598,10 +605,6 @@
 }
 
 @media (max-width: 1024px) {
-    .experience {
-        padding-block: 80px;
-    }
-
     .experience__list {
         grid-template-columns: minmax(0, 13fr) minmax(0, 12fr);
         row-gap: 80px;
@@ -627,7 +630,6 @@
 
 @media (width < 768px) {
     .experience {
-        padding-block: 40px;
         text-align: center;
     }
 
@@ -656,7 +658,6 @@
 
 /* Special Offers */
 .offers {
-    padding-block: 100px;
     background: var(--color-mist);
     text-align: center;
 }
@@ -806,10 +807,6 @@
 }
 
 @media (max-width: 1024px) {
-    .offers {
-        padding-block: 70px 60px;
-    }
-
     .offers__description {
         display: block;
         margin-top: 20px;
@@ -861,10 +858,6 @@
 }
 
 @media (width < 768px) {
-    .offers {
-        padding-block: 40px;
-    }
-
     .offers__description {
         margin-top: 10px;
         font-size: 1rem;
@@ -937,7 +930,6 @@
 /* Location */
 .location {
     --stone-offset: 50px;
-    padding-block: 76px 82px;
     color: var(--color-navy);
 }
 
@@ -1110,10 +1102,6 @@
 }
 
 @media (max-width: 1100px) {
-    .location {
-        padding-block: 52px;
-    }
-
     .location__layout {
         gap: 4%;
         margin-top: 36px;
@@ -1157,10 +1145,6 @@
 @media (width < 768px) {
     .location__details {
         font-size: 0.875rem;
-    }
-
-    .location {
-        padding-block: 40px 45px;
     }
 
     .location::before {
