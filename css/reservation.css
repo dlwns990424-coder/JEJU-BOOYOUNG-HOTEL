@@ -14,68 +14,6 @@
     line-height: 1.625rem;
 }
 
-/* 헤더와 예약 바 아래에서만 배경을 가리고, 모달이 뜨면 자체 배경에 맡긴다. */
-.main-visual:has(.reservation.is-docked)::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 18;
-    background: rgb(0 0 0 / 25%);
-}
-
-.main-visual:has(.is-docked dialog:modal)::after {
-    visibility: hidden;
-}
-
-/* 모달 전환 중에도 두 배경이 겹치거나 잠시 밝아지지 않게 한다. */
-.reservation.is-docked dialog::backdrop {
-    transition: none;
-}
-
-/* 같은 예약 바를 헤더 아래에서 사용할 때도 기존 열 너비를 유지한다. */
-.reservation.is-docked {
-    position: fixed;
-    inset: var(--header-height, 80px) 0 auto;
-    z-index: 19;
-    width: 100%;
-    padding-block: 16px;
-    border-top: 1px solid var(--color-track);
-}
-
-.is-docked .reservation__bar {
-    width: min(1200px, 100% - 2 * var(--page-margin));
-    margin-inline: auto;
-}
-
-.is-docked .reservation__property-list {
-    inset: calc(100% + 8px) 0 auto;
-}
-
-@media (height < 420px) {
-    .reservation.is-docked {
-        max-height: calc(100dvh - var(--header-height, 80px));
-        overflow-y: auto;
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .main-visual:has(.reservation.is-docked)::after {
-        transition: opacity 220ms ease-out;
-    }
-
-    @starting-style {
-        .main-visual:has(.reservation.is-docked)::after { opacity: 0; }
-    }
-
-    .reservation.is-docked {
-        animation: booking-enter 220ms ease-out;
-    }
-
-    @keyframes booking-enter {
-        from { opacity: 0; translate: 0 -8px; }
-    }
-}
-
 .reservation__bar {
     display: grid;
     grid-template-columns: 22fr 46fr 32fr 20fr;

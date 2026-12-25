@@ -86,8 +86,7 @@ html {
 }
 
 .header.is-scrolled,
-.header.is-language-open,
-.header.is-booking-open {
+.header.is-language-open {
     --header-light: 1;
     color: var(--color-ocean);
 }
@@ -426,12 +425,6 @@ html {
     }
 
     .header__utility {
-        grid-area: 1 / 1;
-        justify-self: start;
-        margin: 0 0 0 -10px;
-    }
-
-    .header__utility > li:not(.header__reservation) {
         display: none;
     }
 }

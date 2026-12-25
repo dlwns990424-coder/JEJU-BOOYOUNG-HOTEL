@@ -49,30 +49,7 @@ export function initReservation(root) {
     preserveModalScroll(root, mobile);
     const mobileTrigger = root.querySelector('.reservation__mobile');
     let active = null;
-    let preview = null;
     render(root, state.current);
-
-    // 실제 입력은 한 곳에서만 처리하고, 딤 아래에는 현재 조건만 표시한다.
-    function showVisualPreview(visible) {
-        if (!visible) {
-            preview?.remove();
-            preview = null;
-            return;
-        }
-        preview = document.createElement('div');
-        preview.className = 'reservation reservation--preview';
-        preview.inert = true;
-        const bar = root.querySelector('.reservation__bar').cloneNode(true);
-        // 선택 목록과 제어 관계를 복사하지 않아 ID와 접근성 정보가 중복되지 않는다.
-        bar.querySelector('.reservation__property-list').remove();
-        for (const button of bar.querySelectorAll('button')) {
-            button.removeAttribute('aria-controls');
-            button.removeAttribute('aria-expanded');
-            button.removeAttribute('aria-haspopup');
-        }
-        preview.append(bar);
-        root.after(preview);
-    }
 
     // 다른 선택창으로 이동할 때는 이전 버튼으로 포커스를 돌리지 않는다.
     function close(restoreFocus = true) {
@@ -82,9 +59,8 @@ export function initReservation(root) {
         if (panel instanceof HTMLDialogElement) panel.close();
         else panel.hidden = true;
         trigger.setAttribute('aria-expanded', 'false');
-        // 헤더 예약 바는 헤더에서 직접 포커스를 복구하므로 중간에 본문으로 이동하지 않는다.
         if (mobile.matches && trigger.matches('.reservation__field')) {
-            if (!root.classList.contains('is-docked')) mobileTrigger.focus({ preventScroll: true });
+            mobileTrigger.focus({ preventScroll: true });
         } else if (restoreFocus) trigger.focus();
     }
 
@@ -111,7 +87,6 @@ export function initReservation(root) {
         if (event && !active?.panel.contains(event.currentTarget)) return;
         const values = state.apply();
         render(root, values);
-        if (preview) render(preview, values);
         close();
     }
 
@@ -145,5 +120,5 @@ export function initReservation(root) {
     initGuests(root, state.current, { open, apply, cancel });
     const confirmation = initConfirmation(root, state);
     const openSheet = initMobileReservation(root, state, { apply, cancel, confirmation });
-    return { root, openSheet, cancel, showVisualPreview };
+    return { root, openSheet, cancel };
 }

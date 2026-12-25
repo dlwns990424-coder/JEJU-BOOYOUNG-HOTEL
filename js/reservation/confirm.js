@@ -61,10 +61,7 @@ export function initConfirmation(root, state) {
     mobile.addEventListener('change', () => {
         if (!mobile.matches || !dialog.open) return;
         dialog.close();
-        // 헤더에서 연 확인 창은 헤더 예약 버튼으로 복귀한다.
-        if (!root.classList.contains('is-docked')) {
-            root.querySelector('.reservation__mobile').focus({ preventScroll: true });
-        }
+        root.querySelector('.reservation__mobile').focus({ preventScroll: true });
     });
     trigger.disabled = false;
     return { view, prepare, close };
