@@ -1,12 +1,14 @@
 import { createReservationState } from './reservation/state.js';
 import { calculateNights, parseDate } from './reservation/utils.js';
 import { initBookingCalendar } from './reservation/booking-calendar.js';
+import { initGuestCounters } from './reservation/guests.js';
 
 export function initBooking(panel) {
     const trigger = document.querySelector('.booking-trigger');
     const close = panel.querySelector('.booking__header button');
     const properties = panel.querySelectorAll('.booking__tabs button');
     const state = createReservationState();
+    const renderGuests = initGuestCounters(panel, state.current, updateCondition);
     // 패널에서만 월·일과 요일을 붙여 표기하고 달력 내부 표기는 유지한다.
     const dateLabel = new Intl.DateTimeFormat('ko-KR', {
         month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC',
@@ -17,9 +19,7 @@ export function initBooking(panel) {
         for (const button of properties) {
             button.setAttribute('aria-pressed', String(button.dataset.property === values.property));
         }
-        for (const field of panel.querySelectorAll('output[name]')) {
-            field.value = values[field.name];
-        }
+        renderGuests(values);
         const dates = [values.checkIn, values.checkOut];
         panel.querySelectorAll('.booking__dates time').forEach((time, index) => {
             time.dateTime = dates[index];
@@ -29,12 +29,11 @@ export function initBooking(panel) {
             calculateNights(values.checkIn, values.checkOut) + '박';
     }
 
-    // 숙소만 즉시 확정하고 기존 일정과 객실·인원 값은 유지한다.
-    function selectProperty(event) {
-        const { property } = event.currentTarget.dataset;
-        if (property === state.current.property) return;
+    // 숙소와 수량은 별도 적용 버튼 없이 변경한 조건만 즉시 확정한다.
+    function updateCondition(key, value) {
+        if (state.current[key] === value) return;
         const draft = state.begin();
-        draft.property = property;
+        draft[key] = value;
         render(state.apply());
     }
 
@@ -42,7 +41,7 @@ export function initBooking(panel) {
     initBookingCalendar(panel, state, render, dismiss);
     for (const button of properties) {
         button.disabled = false;
-        button.addEventListener('click', selectProperty);
+        button.addEventListener('click', () => updateCondition('property', button.dataset.property));
     }
 
     trigger.disabled = false;

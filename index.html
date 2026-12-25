@@ -270,26 +270,7 @@
                     <span class="booking__range"><time></time> ~ <time></time> / <span class="booking__nights"></span></span>
                 </button>
             </div>
-            <div class="booking__group">
-                    <div class="booking__row">
-                        <span>객실</span>
-                        <button type="button" aria-label="객실 감소" disabled>−</button>
-                        <output name="rooms"></output>
-                        <button type="button" aria-label="객실 증가" disabled>+</button>
-                    </div>
-                    <div class="booking__row">
-                        <span>성인</span>
-                        <button type="button" aria-label="성인 감소" disabled>−</button>
-                        <output name="adults"></output>
-                        <button type="button" aria-label="성인 증가" disabled>+</button>
-                    </div>
-                    <div class="booking__row">
-                        <span>아동</span>
-                        <button type="button" aria-label="아동 감소" disabled>−</button>
-                        <output name="children"></output>
-                        <button type="button" aria-label="아동 증가" disabled>+</button>
-                    </div>
-            </div>
+            <div class="booking__group booking__guests" role="group" aria-label="객실 및 인원"></div>
             <button type="button" class="booking__search" disabled>객실 검색</button>
         </dialog>
 

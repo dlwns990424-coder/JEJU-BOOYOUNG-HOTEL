@@ -94,8 +94,21 @@
 
 .booking__range time { white-space: nowrap; }
 
-.booking__row span { flex: 1; }
-.booking__row button { width: 40px; font-size: 1.375rem; }
+.booking__row > span { flex: 1; }
+.booking__row button, .booking__row button span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+}
+.booking__row button span::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+}
+.booking__row button[aria-disabled="true"] { color: #889ca9; cursor: default; }
+.booking__row button:not([aria-disabled="true"]):is(:hover, :active) { color: #96d9ef; }
 .booking__row output { width: 36px; text-align: center; font-size: 1rem; color: white; }
 .booking .booking__search {
     width: 100%;

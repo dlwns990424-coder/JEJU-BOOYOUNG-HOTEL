@@ -4,15 +4,15 @@ const fields = [
     { key: 'children', label: '아동', min: 0 },
 ];
 
-// PC와 모바일에서 같은 수량 버튼을 쓰되, 열 때 전달받은 임시값만 수정한다.
-export function initGuestCounters(panel, defaults) {
-    const rows = panel.querySelector('.guest-panel__rows');
+// 기존 선택창은 임시값을 편집하고, 예약 패널은 버튼 조작 시 변경한 항목만 전달한다.
+export function initGuestCounters(panel, defaults, onChange) {
+    const rows = panel.querySelector('.guest-panel__rows, .booking__guests');
     let draft;
 
     // 버튼은 한 번만 만들고 수량과 최소값 상태만 바꿔 키보드 포커스를 유지한다.
     const counters = fields.map(({ key, label, min }) => {
         const row = document.createElement('div');
-        row.className = 'guest-panel__row';
+        row.className = onChange ? 'booking__row' : 'guest-panel__row';
         row.innerHTML = `
             <span>${label}</span>
             <button type="button" aria-label="${label} 줄이기"><span aria-hidden="true"></span></button>
@@ -28,19 +28,25 @@ export function initGuestCounters(panel, defaults) {
             minus.setAttribute('aria-disabled', String(draft[key] === min));
         }
 
-        minus.addEventListener('click', () => {
-            if (draft[key] > min) update(draft[key] - 1);
-        });
-        plus.addEventListener('click', () => update(draft[key] + 1));
+        // 초기 렌더링과 사용자 입력을 구분해 상태 갱신이 반복되지 않도록 한다.
+        function change(delta) {
+            const count = draft[key] + delta;
+            if (count < min) return;
+            if (onChange) onChange(key, count);
+            else update(count);
+        }
+
+        minus.addEventListener('click', () => change(-1));
+        plus.addEventListener('click', () => change(1));
         return (values) => update(values[key]);
     });
 
-    panel.querySelector('.guest-panel__reset').addEventListener('click', () => {
+    panel.querySelector('.guest-panel__reset')?.addEventListener('click', () => {
         counters.forEach(render => render(defaults));
     });
 
     return function begin(values) {
-        draft = values;
+        draft = onChange ? { ...values } : values;
         counters.forEach(render => render(draft));
     };
 }
