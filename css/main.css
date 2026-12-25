@@ -741,7 +741,7 @@
 
 .offer-card__title {
     color: var(--color-navy);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.4;
 }
@@ -844,7 +844,7 @@
     }
 
     .offer-card__title {
-        font-size: 1.375rem;
+        font-size: 1.125rem;
     }
 
     .offers__controls {
@@ -896,7 +896,7 @@
     }
 
     .offer-card__title {
-        font-size: 1.25rem;
+        font-size: 1.0625rem;
     }
 
     .offer-card__period {
