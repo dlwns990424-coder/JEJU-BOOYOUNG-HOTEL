@@ -490,6 +490,31 @@ html {
     list-style: none;
 }
 
+.footer__links li > * {
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .footer__links li > * {
+        transition: color 0.3s ease;
+    }
+}
+
+@media (hover: hover) {
+    .footer__links li > *:hover {
+        color: var(--color-white);
+    }
+}
+
+.footer__links a:focus-visible {
+    color: var(--color-white);
+}
+
+.footer a:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
 .footer__links li + li::before {
     content: "·";
     margin-inline: 0.25em;
@@ -500,8 +525,7 @@ html {
     font-style: normal;
 }
 
-.footer__number,
-.footer__address a {
+.footer__number {
     display: inline-block;
 }
 
