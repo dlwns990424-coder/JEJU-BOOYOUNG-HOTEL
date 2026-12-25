@@ -13,7 +13,7 @@ function initOffers(list) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const viewport = list.closest('.offers__viewport');
     const status = list.closest('.offers').querySelector('.offers__status');
-    const mobile = matchMedia('(width < 768px)');
+    const controls = list.closest('.offers').querySelector('.offers__controls');
     let lastAnnounced = items[0];
     let drag = null;
     let target = items[0];
@@ -26,17 +26,6 @@ function initOffers(list) {
         const current = items.indexOf(item) + 1;
         list.dataset.current = String(current);
         track.style.setProperty('--offer-progress', current / items.length);
-    }
-
-    // 화살표가 숨겨지는 모바일에서만 카드 영역을 탭 이동 순서에 추가한다.
-    function syncKeyboard() {
-        if (mobile.matches) {
-            viewport.tabIndex = 0;
-            viewport.setAttribute('aria-describedby', 'offers-help');
-        } else {
-            viewport.removeAttribute('tabindex');
-            viewport.removeAttribute('aria-describedby');
-        }
     }
 
     // 전환이 끝난 뒤 온전히 보이는 카드만 읽도록 하고, 취소나 리사이즈 시 중복 안내를 막는다.
@@ -181,10 +170,9 @@ function initOffers(list) {
     }, true);
     window.addEventListener('blur', resetInput);
 
-    syncKeyboard();
-    mobile.addEventListener('change', syncKeyboard);
-    viewport.addEventListener('keydown', event => {
-        if (!mobile.matches || event.target !== viewport || event.altKey || event.ctrlKey || event.metaKey) return;
+    // 이동 버튼에 포커스가 있을 때만 방향키를 처리해 목록의 중복 탭 이동을 피한다.
+    controls.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
         move(event.key === 'ArrowLeft' ? -1 : 1);
@@ -196,7 +184,7 @@ function initOffers(list) {
     observer.observe(items[0]);
     reducedMotion.addEventListener('change', resetInput);
 
-    for (const button of list.closest('.offers').querySelectorAll('.offers__arrow')) {
+    for (const button of controls.querySelectorAll('.offers__arrow')) {
         const step = button.classList.contains('offers__arrow--next') ? 1 : -1;
         button.addEventListener('click', () => move(step));
         button.disabled = false;

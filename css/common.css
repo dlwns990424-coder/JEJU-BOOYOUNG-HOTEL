@@ -94,18 +94,18 @@ body {
     height: 24px;
 }
 
-/* 연결된 링크와 활성 버튼에만 상호작용 적용 */
-.button--underline:where(a[href], button:enabled) {
+/* 비활성 VIEW MORE도 마우스를 올리면 동일한 시각 효과만 제공한다. */
+.button--underline {
     transition: color var(--transition-base) var(--ease-default);
 }
 
-.button--underline:where(a[href], button:enabled) svg {
+.button--underline svg {
     transition: transform var(--transition-base) var(--ease-default);
     transform: var(--arrow-shift, none);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .button--underline:where(a[href], button:enabled):hover {
+    .button--underline:hover {
         color: var(--color-ocean);
         --arrow-shift: translate(3px, -3px);
     }
@@ -124,8 +124,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .button--underline:where(a[href], button:enabled),
-    .button--underline:where(a[href], button:enabled) svg {
+    .button--underline,
+    .button--underline svg {
         transition: none;
         transform: none;
     }
