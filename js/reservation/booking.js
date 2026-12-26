@@ -93,9 +93,9 @@ export function initBooking(panel) {
     }, { passive: true });
 
     close.addEventListener('click', dismiss);
-    // 단순 클릭과 Esc는 예약 패널을 닫지 않는다.
-    panel.addEventListener('keydown', event => {
-        if (event.key === 'Escape') event.preventDefault();
+    // Esc로 닫을 때도 닫기 버튼과 같은 퇴장 효과와 포커스 복귀를 사용한다.
+    panel.addEventListener('cancel', event => {
+        event.preventDefault();
+        dismiss();
     });
-    panel.addEventListener('cancel', event => event.preventDefault());
 }

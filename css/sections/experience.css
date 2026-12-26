@@ -79,6 +79,12 @@
         animation: experience-enter 0.9s ease-out var(--entry-delay, 0s) backwards;
     }
 
+    /* 키보드로 진입한 링크는 등장 지연 없이 포커스 표시까지 즉시 보여 준다. */
+    .experience__item:is(.is-waiting, .is-entering) > .button--underline:focus-visible {
+        opacity: 1;
+        animation: none;
+    }
+
     @keyframes experience-enter {
         from {
             opacity: 0;
