@@ -26,30 +26,18 @@ export function createReservationState() {
         adults: 2,
         children: 0,
     });
-    let draft = null;
 
     return {
         get current() {
             return confirmed;
         },
 
-        // 선택창을 열 때마다 복사본을 전달한다. 취소한 값은 다음 창으로 넘어가지 않는다.
-        begin() {
-            draft = { ...confirmed };
-            return draft;
-        },
-
-        // 검사를 통과해야만 확정한다. 실패하면 임시값을 남겨 수정할 수 있게 한다.
-        apply() {
-            if (!draft) throw new Error('먼저 예약 조건 편집을 시작해 주세요.');
-            validate(draft);
-            confirmed = Object.freeze({ ...draft });
-            draft = null;
+        // 변경된 조건만 합치고 검증이 끝난 뒤에만 기존 확정값을 교체한다.
+        apply(changes) {
+            const next = { ...confirmed, ...changes };
+            validate(next);
+            confirmed = Object.freeze(next);
             return confirmed;
-        },
-
-        cancel() {
-            draft = null;
         },
     };
 }

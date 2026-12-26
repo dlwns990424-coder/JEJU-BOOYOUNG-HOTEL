@@ -36,9 +36,7 @@ export function initBooking(panel) {
     // 숙소와 수량은 별도 적용 버튼 없이 변경한 조건만 즉시 확정한다.
     function updateCondition(key, value) {
         if (state.current[key] === value) return;
-        const draft = state.begin();
-        draft[key] = value;
-        render(state.apply());
+        render(state.apply({ [key]: value }));
     }
 
     render(state.current);

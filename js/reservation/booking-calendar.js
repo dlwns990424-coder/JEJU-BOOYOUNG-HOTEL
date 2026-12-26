@@ -1,5 +1,4 @@
 import { initCalendar } from './calendar/calendar.js';
-import { initMobileCalendar } from './calendar/mobile-calendar.js';
 
 // 예약 패널과 달력의 버튼 스타일이 섞이지 않도록 기존 달력을 독립된 모달로 배치한다.
 export function initBookingCalendar(panel, state, render, dismiss) {
@@ -10,39 +9,23 @@ export function initBookingCalendar(panel, state, render, dismiss) {
     const trigger = panel.querySelector('.booking__dates');
     const mobile = hotelUI.mobile;
 
-    // PC와 태블릿은 기존 달력에서 임시값을 편집하고 적용할 때만 패널을 갱신한다.
-    function open() {
-        calendar.showModal();
-        trigger.setAttribute('aria-expanded', 'true');
-        return state.begin();
-    }
-
     function finish(dialog) {
         dialog.close();
         trigger.setAttribute('aria-expanded', 'false');
         trigger.focus({ preventScroll: true });
     }
 
-    initCalendar(panel, state, {
-        calendar,
-        open,
-        apply() {
-            render(state.apply());
-            finish(calendar);
-        },
-        cancel() {
-            state.cancel();
-            finish(calendar);
-        },
-    });
+    // 달력에서 선택한 날짜만 반영해 숙소와 인원은 그대로 유지한다.
+    function applyDates(dates) {
+        render(state.apply(dates));
+        if (sheet.open) closeSheet();
+        else finish(calendar);
+    }
 
-    // 모바일 달력은 자체 임시값을 사용하므로 확정된 날짜 두 개만 공통 상태에 반영한다.
-    const picker = initMobileCalendar(detail, dates => {
-        Object.assign(state.begin(), dates);
-        render(state.apply());
-        closeSheet();
-    });
+    const picker = initCalendar(calendar, { onApply: applyDates });
+    const sheetPicker = initCalendar(detail, { onApply: applyDates, isSheet: true });
 
+    // 모바일은 닫힘 애니메이션이 끝난 뒤 예약 패널로 포커스를 돌린다.
     async function closeSheet(closePanel = false) {
         if (!sheet.open || sheet.classList.contains('is-closing')) return;
         sheet.classList.add('is-closing');
@@ -52,13 +35,36 @@ export function initBookingCalendar(panel, state, render, dismiss) {
         if (closePanel) dismiss();
     }
 
+    // 모바일 시트는 열기 전에, PC·태블릿은 모달을 연 뒤 날짜를 배치한다.
     trigger.addEventListener('click', () => {
-        if (!mobile.matches) return;
-        picker.begin(state.current);
-        sheet.showModal();
-        sheet.scrollTop = 0;
+        if (calendar.open) return finish(calendar);
+        if (mobile.matches) {
+            sheetPicker.begin(state.current);
+            sheet.showModal();
+            sheet.scrollTop = 0;
+        } else {
+            calendar.showModal();
+            picker.begin(state.current);
+        }
         trigger.setAttribute('aria-expanded', 'true');
     });
+    trigger.disabled = false;
+
+    calendar.querySelector('.calendar__close').addEventListener('click', () => finish(calendar));
+    calendar.addEventListener('cancel', event => {
+        event.preventDefault();
+        finish(calendar);
+    });
+
+    // 모달 내부의 여백을 클릭했을 때는 닫지 않는다.
+    calendar.addEventListener('click', event => {
+        if (event.target !== calendar || !calendar.matches(':modal')) return;
+        const { left, right, top, bottom } = calendar.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+            finish(calendar);
+        }
+    });
+
     detail.querySelector('.sheet-detail__back').addEventListener('click', () => closeSheet());
     detail.querySelector('.sheet-detail__close').addEventListener('click', () => closeSheet(true));
     sheet.addEventListener('cancel', event => {
@@ -67,6 +73,7 @@ export function initBookingCalendar(panel, state, render, dismiss) {
     });
 
     function syncMode() {
+        if (mobile.matches && calendar.open) finish(calendar);
         if (!mobile.matches) closeSheet();
         trigger.setAttribute('aria-controls', mobile.matches ? sheet.id : calendar.id);
     }
