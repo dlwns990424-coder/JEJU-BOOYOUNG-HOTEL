@@ -7,14 +7,16 @@ if (header) initHeader(header);
 const panel = document.querySelector('#booking');
 if (panel) initBooking(panel);
 
-// 푸터가 버튼에 닿을 때만 두 버튼을 함께 올려 12px 간격을 유지한다.
+// 푸터 위 12px을 확보하되 낮은 화면에서는 헤더 아래 12px에서 멈춘다.
 function initFloatingActions(actions, footer) {
     let frame = null;
 
     function updatePosition() {
         frame = null;
         const visibleHeight = window.innerHeight - footer.getBoundingClientRect().top;
-        actions.style.setProperty('--footer-clearance', Math.max(0, visibleHeight + 12) + 'px');
+        const limit = window.innerHeight - (header?.offsetHeight ?? 0) - actions.offsetHeight - 12;
+        const clearance = Math.max(0, Math.min(visibleHeight + 12, limit));
+        actions.style.setProperty('--footer-clearance', clearance + 'px');
     }
 
     // 스크롤과 콘텐츠 높이 변경이 겹쳐도 프레임마다 한 번만 계산한다.
@@ -25,6 +27,8 @@ function initFloatingActions(actions, footer) {
     const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(document.querySelector('main'));
     observer.observe(footer);
+    observer.observe(actions);
+    if (header) observer.observe(header);
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
     window.addEventListener('pageshow', scheduleUpdate);

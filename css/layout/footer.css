@@ -282,6 +282,43 @@
     }
 }
 
+/* 낮은 가로 화면에서는 로고와 패밀리사이트를 같은 열에 배치한다. */
+@media (orientation: landscape) and (width < 768px) and (height <= 540px) {
+    .footer__inner {
+        min-height: auto;
+        padding-block: 12px;
+        row-gap: 8px;
+    }
+
+    .footer__logo {
+        width: min(156px, 100%);
+        min-height: 0;
+        margin-bottom: 0;
+    }
+
+    .footer__address,
+    .footer__controls,
+    .footer__copyright { margin-top: 0; }
+
+    @container footer (width >= 29rem) {
+        .footer__inner {
+            grid-template-areas: "links logo" "address controls" "copyright copyright";
+            grid-template-columns: minmax(0, 1fr) clamp(116px, 24vw, 156px);
+            align-items: center;
+            padding-block: 6px;
+            row-gap: 4px;
+        }
+    }
+}
+
+@media (768px <= width <= 1024px) and (height < 390px) {
+    .footer__inner {
+        min-height: 0;
+        padding-block: 6px;
+        row-gap: 6px;
+    }
+}
+
 /* 확대 시에도 정보 영역의 중심을 유지하도록 한 열로 전환한다. */
 @media (width >= 768px) {
     @container footer (width < 44rem) {
