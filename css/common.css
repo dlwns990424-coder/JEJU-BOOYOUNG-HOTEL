@@ -94,7 +94,7 @@ body {
     height: 1.5em;
 }
 
-/* 비활성 VIEW MORE도 마우스를 올리면 동일한 시각 효과만 제공한다. */
+/* VIEW MORE 링크의 색상과 화살표 전환 */
 .button--underline {
     transition: color var(--transition-base) var(--ease-default);
 }
@@ -111,14 +111,14 @@ body {
     }
 }
 
-.button--underline:where(a[href], button:enabled):focus-visible {
+.button--underline:focus-visible {
     color: var(--color-ocean);
     outline-offset: 5px;
     box-shadow: 0 0 0 5px var(--color-white);
     --arrow-shift: translate(3px, -3px);
 }
 
-.button--underline:where(a[href], button:enabled):active {
+.button--underline:active {
     color: var(--color-ocean);
     transition-duration: var(--transition-fast);
 }

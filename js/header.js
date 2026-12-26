@@ -103,7 +103,7 @@ export function initHeader(header) {
     const tabOrder = [];
     for (const trigger of triggers) {
         const list = document.getElementById(trigger.getAttribute('aria-controls'));
-        const items = [...list.children];
+        const items = [...list.querySelectorAll('a[href]')];
         tabOrder.push(trigger, ...items);
         trigger.disabled = false;
         trigger.addEventListener('pointerenter', event => {
