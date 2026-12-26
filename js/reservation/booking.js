@@ -2,7 +2,6 @@ import { createReservationState } from './state.js';
 import { calculateNights, parseDate } from './utils.js';
 import { initBookingCalendar } from './booking-calendar.js';
 import { initGuestCounters } from './guests.js';
-import { initConfirmation } from './confirm.js';
 
 export function initBooking(panel) {
     const trigger = document.querySelector('.booking-trigger');
@@ -41,8 +40,7 @@ export function initBooking(panel) {
 
     render(state.current);
     panel.querySelector('.booking__range').replaceChildren(dates[0], ' ~ ', dates[1], ' / ', nights);
-    initBookingCalendar(panel, state, render, dismiss);
-    initConfirmation(panel, state);
+    const closeCalendar = initBookingCalendar(panel, state, render, dismiss);
     for (const button of properties) {
         button.disabled = false;
         button.addEventListener('click', () => updateCondition('property', button.dataset.property));
@@ -50,52 +48,37 @@ export function initBooking(panel) {
 
     trigger.disabled = false;
     trigger.addEventListener('click', () => {
-        panel.showModal();
+        panel.show();
         panel.scrollTop = 0;
     });
 
-    // 닫힘 효과가 끝날 때까지 모달 포커스를 유지하고 모션 감소 시 즉시 닫는다.
+    // 다른 버튼을 누른 경우에는 해당 버튼의 포커스를 유지한다.
     async function dismiss() {
         if (!panel.open || panel.classList.contains('is-closing')) return;
+        closeCalendar();
         panel.classList.add('is-closing');
         await hotelUI.waitForAnimations(panel.getAnimations());
+        const restore = panel.contains(document.activeElement);
         panel.close();
         panel.classList.remove('is-closing');
-        trigger.focus({ preventScroll: true });
+        if (restore) trigger.focus({ preventScroll: true });
     }
 
     // 문서 스크롤과 패널 내부 스크롤을 구분하고, 달력 편집 중에는 닫지 않는다.
     function dismissOnScroll() {
-        if (panel.open && !document.querySelector('.booking-calendar[open], .booking-confirm[open]')) dismiss();
+        if (panel.open && !document.querySelector('.booking-calendar[open]')) dismiss();
     }
 
     window.addEventListener('scroll', dismissOnScroll, { passive: true });
 
-    // 페이지의 맨 위·아래에서도 바깥쪽 휠과 세로 스와이프에 반응한다.
-    function isOutside({ clientX, clientY }) {
-        const rect = panel.getBoundingClientRect();
-        return clientX < rect.left || clientY < rect.top;
-    }
-
-    panel.addEventListener('wheel', event => {
-        if (!event.ctrlKey && event.deltaY && isOutside(event)) dismissOnScroll();
-    }, { passive: true });
-
-    let touchStart;
-    panel.addEventListener('touchstart', ({ touches }) => {
-        touchStart = touches.length === 1 && isOutside(touches[0]) ? touches[0] : null;
-    }, { passive: true });
-    panel.addEventListener('touchmove', ({ touches }) => {
-        if (!touchStart || touches.length !== 1) return;
-        const dx = Math.abs(touches[0].clientX - touchStart.clientX);
-        const dy = Math.abs(touches[0].clientY - touchStart.clientY);
-        if (dy > 10 && dy > dx) dismissOnScroll();
-    }, { passive: true });
-
     close.addEventListener('click', dismiss);
-    // Esc로 닫을 때도 닫기 버튼과 같은 퇴장 효과와 포커스 복귀를 사용한다.
-    panel.addEventListener('cancel', event => {
-        event.preventDefault();
-        dismiss();
-    });
+
+    // 예약 영역 안에서만 Esc를 처리하고 가장 위에 열린 창부터 닫는다.
+    for (const dialog of [panel, ...document.querySelectorAll('.booking-calendar')]) {
+        dialog.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
+            event.preventDefault();
+            if (!closeCalendar()) dismiss();
+        });
+    }
 }

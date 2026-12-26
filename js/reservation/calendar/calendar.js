@@ -43,8 +43,10 @@ export function initCalendar(calendar, { onApply, isSheet = false }) {
         refresh();
         if (isSheet) return;
         calendar.scrollTop = 0;
+        const body = calendar.querySelector('.calendar__body');
+        body.scrollTop = 0;
         // 낮은 화면에서는 첫 날짜로 자동 스크롤해 월 제목을 가리지 않도록 한다.
-        if (calendar.scrollHeight > calendar.clientHeight) {
+        if (body.scrollHeight > body.clientHeight || calendar.scrollHeight > calendar.clientHeight) {
             calendar.querySelector('.calendar__close').focus({ preventScroll: true });
         } else {
             focusDay(months.querySelector('[tabindex="0"]'));

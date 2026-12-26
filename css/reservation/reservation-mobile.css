@@ -1,39 +1,39 @@
-/* 모바일 객실 예약 시트 */
+/* 모바일 달력용 하단 시트 */
+.reservation-sheet {
+    --sheet-gutter: clamp(16px, 8vw - 7.2px, 24px);
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    margin: 0;
+    padding: 12px var(--sheet-gutter) calc(52px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-weight: 500;
+    word-break: keep-all;
+}
+
+.reservation-sheet::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+
+.reservation-sheet::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 13px;
+    border-radius: 2px;
+    background: var(--color-track);
+}
+
 @media (width < 768px) {
-    .reservation-sheet {
-        --sheet-gutter: clamp(16px, 8vw - 7.2px, 24px);
-        position: fixed;
-        inset: auto 0 0;
-        width: 100%;
-        max-width: none;
-        max-height: calc(100vh - 16px);
-        max-height: calc(100dvh - 16px);
-        margin: 0;
-        padding: 12px var(--sheet-gutter) calc(52px + env(safe-area-inset-bottom));
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        border: 0;
-        border-radius: 16px 16px 0 0;
-        background: var(--color-white);
-        color: var(--color-navy);
-        font-weight: 500;
-        word-break: keep-all;
-    }
-
-    .reservation-sheet::backdrop {
-        background: rgb(0 0 0 / 40%);
-    }
-
-    .reservation-sheet::before {
-        content: "";
-        display: block;
-        width: 40px;
-        height: 4px;
-        margin: 0 auto 13px;
-        border-radius: 2px;
-        background: var(--color-track);
-    }
-
     .reservation-sheet__label {
         display: block;
         margin-bottom: 6px;
@@ -183,11 +183,7 @@
 }
 
 /* 모달이 실제로 닫히면 배경 스크롤도 자동으로 복원된다. */
-html:has(.reservation-sheet:modal) {
-    overflow: hidden;
-}
-
-@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
     .reservation-sheet {
         transition: transform var(--transition-base) var(--ease-default);
     }

@@ -2,29 +2,40 @@
 .reservation-calendar {
     --range-color: #dceef4;
     --date-size: max(36px, 1.75rem);
-    width: min(100%, max(800px, 30rem));
+    width: max(650px, 35rem);
+    max-width: calc(100% - var(--booking-width));
     padding: 0 32px 25px;
     border: 0;
-    background: var(--color-white);
     color: var(--color-navy);
     box-shadow: 0 4px 20px rgb(23 59 80 / 12%);
     font-size: 1rem;
     line-height: 1.5;
     position: fixed;
-    inset: 0;
-    margin: auto;
-    max-height: calc(100dvh - 32px);
+    inset: auto var(--booking-width) 0 auto;
+    margin: 0;
+    height: var(--panel-height, auto);
+    /* 닫힘 페이드 중에도 달력의 행 높이를 유지한다. */
+    grid-template-rows: auto minmax(88px, 1fr) auto;
+    max-height: calc(100dvh - 16px);
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: 80px 8px;
 }
 
-/* 낮은 창에서 날짜를 스크롤해도 닫기 버튼은 화면에 남긴다. */
-.reservation-calendar .calendar__header {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: var(--color-white);
+/* 낮은 화면에서도 날짜가 투명한 제목 뒤로 비치지 않도록 본문만 스크롤한다. */
+.reservation-calendar[open] {
+    display: grid;
+}
+
+.reservation-calendar .calendar__body {
+    display: grid;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.reservation-calendar .calendar__month {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
 }
 
 .reservation-calendar::backdrop {
@@ -88,7 +99,7 @@
 .calendar__months {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px;
+    gap: 24px;
     text-align: center;
 }
 
@@ -284,14 +295,10 @@
     }
 }
 
-html:has(.reservation-calendar:modal) {
-    overflow: hidden;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     .reservation-calendar,
     .reservation-calendar::backdrop {
-        transition: opacity var(--transition-fast), translate var(--transition-fast),
+        transition: opacity var(--transition-fast),
                     display var(--transition-fast) allow-discrete, overlay var(--transition-fast) allow-discrete;
         opacity: 0;
     }
@@ -319,6 +326,42 @@ html:has(.reservation-calendar:modal) {
     to { opacity: 1; }
 }
 
+/* PC 달력의 상단과 하단 버튼을 오른쪽 예약 패널에 맞춘다. */
+@media (width > 1024px) {
+    .reservation-calendar {
+        --date-size: max(32px, 1.5rem);
+        padding: 0 26px max(30px, env(safe-area-inset-bottom));
+        font-size: 0.875rem;
+    }
+
+    .calendar__header {
+        min-height: 76px;
+        box-shadow: 0 1px #ffffff36;
+    }
+
+    .calendar__header h2 { font-size: 1.0625rem; }
+    .calendar__close { margin-right: 0; font-weight: 500; }
+    .calendar__body { margin-block: 10px; }
+    .calendar__months { gap: 38px; }
+    .calendar__month h3 { font-size: 1rem; }
+    .calendar__weekdays { min-height: 24px; font-size: 0.75rem; }
+    .calendar__days { grid-auto-rows: minmax(var(--date-size), auto); }
+    .calendar__footer { padding-top: 20px; }
+    .calendar__summary, .calendar__actions { gap: 12px; }
+    .calendar__summary [data-calendar-range] { min-width: 0; }
+    .calendar__actions button {
+        width: 110px;
+        border-radius: 3px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+    .calendar__actions .calendar__reset {
+        border: 1px solid var(--color-track);
+        padding-inline: 12px;
+        font-weight: 500;
+    }
+}
+
 @media (width <= 1024px) {
     .reservation-calendar {
         width: min(max(448px, 19rem), 100% - 32px);
@@ -333,6 +376,7 @@ html:has(.reservation-calendar:modal) {
     .calendar__close { margin-right: -12px; }
     .calendar__body { margin-bottom: 8px; }
     .calendar__months { grid-template-columns: 1fr; }
+    .reservation-calendar .calendar__days { grid-auto-rows: minmax(max(40px, var(--date-size)), auto); }
 
     .calendar__footer {
         display: grid;
@@ -362,8 +406,8 @@ html:has(.reservation-calendar:modal) {
 /* 닫힘 전환 중에도 아래의 예약 패널을 가로막지 않는다. */
 .reservation-calendar:not([open]) { pointer-events: none; }
 
-/* 예약 패널에서 연 달력과 조건 확인 창에 같은 배색을 적용한다. */
-dialog:is(.booking-calendar, .booking-confirm) {
+/* 예약 패널에서 연 달력에 같은 배색을 적용한다. */
+dialog.booking-calendar {
     --color-navy: #fff;
     --color-white: #102432;
     --color-description: #c0d0d8;
