@@ -63,7 +63,7 @@
                     <div class="gnb__columns">
                         <ul class="gnb__submenu" id="gnb-about" aria-labelledby="gnb-about-trigger">
                             <li><a href="./coming-soon.html">호텔 소개</a></li>
-                            <li><a href="./coming-soon.html">오시는 길</a></li>
+                            <li><a href="#location">오시는 길</a></li>
                             <li><a href="./coming-soon.html">제주 관광정보</a></li>
                         </ul>
                         <ul class="gnb__submenu" id="gnb-accommodation" aria-labelledby="gnb-accommodation-trigger">
@@ -148,7 +148,7 @@
                         <div class="mobile-menu__submenu" id="menu-about" inert>
                             <ul>
                                 <li><a href="./coming-soon.html">호텔 소개</a></li>
-                                <li><a href="./coming-soon.html">오시는 길</a></li>
+                                <li><a href="#location">오시는 길</a></li>
                                 <li><a href="./coming-soon.html">제주 관광정보</a></li>
                             </ul>
                         </div>
@@ -669,7 +669,7 @@
             </div>
         </section>
 
-        <section class="location" id="location" aria-labelledby="location-title">
+        <section class="location" id="location" tabindex="-1" aria-labelledby="location-title">
             <div class="container">
                 <h2 class="section-title" id="location-title" lang="en">Location</h2>
                 <div class="location__layout">
@@ -751,11 +751,13 @@
                     <li><a href="./coming-soon.html">이용약관</a></li>
                     <li><a href="./coming-soon.html">개인정보처리방침</a></li>
                 </ul>
-                <address class="footer__address">
-                    <p>제주특별자치도 서귀포시 중문관광로 222</p>
-                    <span>대표전화 : <span class="footer__number">064-731-5500</span></span>
+                <div class="footer__address">
+                    <address>
+                        <p>제주특별자치도 서귀포시 중문관광로 222</p>
+                        <span>대표전화 : <span class="footer__number">064-731-5500</span></span>
+                    </address>
                     <span>사업자등록번호 : <span class="footer__number">853-85-00037</span></span>
-                </address>
+                </div>
             </div>
 
             <div class="footer__controls">

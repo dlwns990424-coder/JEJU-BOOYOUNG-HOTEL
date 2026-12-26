@@ -549,6 +549,10 @@ html {
 
 .footer__address {
     margin-top: 14px;
+}
+
+.footer__address address {
+    display: inline;
     font-style: normal;
 }
 
