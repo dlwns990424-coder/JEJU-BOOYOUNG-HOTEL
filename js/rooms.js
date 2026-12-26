@@ -31,8 +31,7 @@ function initGallery(panel, announce) {
         if (!touch) event.preventDefault();
         panel.setPointerCapture(event.pointerId);
         drag = {
-            id: event.pointerId, x: event.clientX, y: event.clientY,
-            samples: [{ x: event.clientX, time: event.timeStamp }],
+            ...sliderInput.start(event),
             horizontal: false,
             clickStep: event.target === images[current] ? 0
                 : event.target === images[(current + 1) % count] ? 1 : -1,
@@ -60,20 +59,6 @@ function initGallery(panel, announce) {
         render(current);
     }
 
-    // 누르고 기다린 시간은 제외하고 마지막 100ms의 이동만 속도 판정에 사용한다.
-    function recordPoint(event) {
-        const samples = drag.samples;
-        const time = event.timeStamp;
-        const last = samples[samples.length - 1];
-        // 정지 후 첫 이동은 직전 한 프레임부터 계산해 긴 대기 시간이 섞이지 않게 한다.
-        if (event.type === 'pointermove' && time - last.time > 100) {
-            samples.length = 0;
-            samples.push({ x: last.x, time: time - 16 });
-        }
-        while (samples.length > 1 && samples[1].time <= time - 100) samples.shift();
-        samples.push({ x: event.clientX, time });
-    }
-
     // 기존 전환을 실제로 가로채는 순간에만 사진의 현재 위치와 겹침 순서를 저장한다.
     function interruptMotion() {
         drag.snapshot = images.map((image, i) => {
@@ -88,12 +73,11 @@ function initGallery(panel, announce) {
     // 8px 미만의 흔들림은 클릭으로 보고 세로 이동은 브라우저 스크롤에 맡긴다.
     function trackDrag(event) {
         if (drag?.id !== event.pointerId) return;
-        recordPoint(event);
+        sliderInput.record(drag, event);
         if (!drag.horizontal) {
-            const dx = Math.abs(event.clientX - drag.x);
-            const dy = Math.abs(event.clientY - drag.y);
-            if (Math.max(dx, dy) < 8) return;
-            if (dy >= dx) return clearDrag();
+            const axis = sliderInput.axis(drag, event);
+            if (!axis) return;
+            if (axis === 'vertical') return clearDrag();
             drag.horizontal = true;
             if (motion) interruptMotion();
         }
@@ -151,13 +135,7 @@ function initGallery(panel, announce) {
             if (clickStep) requestMove(clickStep);
             return;
         }
-        const dx = event.clientX - drag.x;
-        const distance = Math.abs(dx);
-        const first = drag.samples[0];
-        const elapsed = Math.min(100, event.timeStamp - first.time);
-        const recent = (event.clientX - first.x) * Math.sign(dx);
-        const flick = distance >= 20 && recent >= 12 && recent > elapsed * 0.55;
-        const step = distance >= drag.width * 0.15 || flick ? -Math.sign(dx) : 0;
+        const step = sliderInput.step(drag, event, drag.width, { minFlick: 20, maxElapsed: 100 });
         if (!drag.preview) {
             clearDrag();
             if (step) move(step);
@@ -303,12 +281,7 @@ function initGallery(panel, announce) {
     }
 
     // 객실 탭 전환과 구분해 갤러리와 이동 버튼에서만 방향키로 슬라이드를 바꾼다.
-    panel.addEventListener('keydown', event => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        requestMove(event.key === 'ArrowLeft' ? -1 : 1);
-    });
+    sliderInput.bindArrows(panel, requestMove);
 
     render(0);
     for (const button of panel.querySelectorAll('.rooms__arrow')) {

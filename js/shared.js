@@ -12,3 +12,51 @@ const hotelUI = Object.freeze({
         return Promise.allSettled(animations.map(animation => animation.finished));
     },
 });
+
+// 슬라이드별 포인터 캡처와 화면 전환은 각 섹션에서 처리한다.
+const sliderInput = Object.freeze({
+    start(event) {
+        const { pointerId: id, clientX: x, clientY: y, timeStamp: time } = event;
+        return { id, x, y, samples: [{ x, time }] };
+    },
+
+    // 8px 미만의 흔들림은 무시하고 세로 움직임은 페이지 스크롤에 맡긴다.
+    axis(drag, event) {
+        const dx = Math.abs(event.clientX - drag.x);
+        const dy = Math.abs(event.clientY - drag.y);
+        if (Math.max(dx, dy) < 8) return null;
+        return dy >= dx ? 'vertical' : 'horizontal';
+    },
+
+    // 최근 100ms를 기록한다. 멈췄다가 다시 움직이면 직전 한 프레임부터 계산한다.
+    record({ samples }, event, { resetOnRelease = false } = {}) {
+        const time = event.timeStamp;
+        const last = samples[samples.length - 1];
+        if ((event.type === 'pointermove' || resetOnRelease) && time - last.time > 100) {
+            samples.length = 0;
+            samples.push({ x: last.x, time: time - 16 });
+        }
+        while (samples[1]?.time <= time - 100) samples.shift();
+        samples.push({ x: event.clientX, time });
+    },
+
+    // 너비의 15% 이상 이동하거나 빠르게 튕긴 경우에만 한 칸 이동한다.
+    step(drag, event, width, { minFlick = 0, maxElapsed = Infinity } = {}) {
+        const dx = event.clientX - drag.x;
+        const first = drag.samples[0];
+        const elapsed = Math.min(maxElapsed, event.timeStamp - first.time);
+        const recent = (event.clientX - first.x) * Math.sign(dx);
+        const flick = Math.abs(dx) >= minFlick && recent >= 12 && recent > elapsed * 0.55;
+        return Math.abs(dx) >= width * 0.15 || flick ? -Math.sign(dx) : 0;
+    },
+
+    // 좌우 방향키만 처리해 Tab, Enter 및 브라우저 단축키를 유지한다.
+    bindArrows(element, move) {
+        element.addEventListener('keydown', event => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            move(event.key === 'ArrowLeft' ? -1 : 1);
+        });
+    },
+});

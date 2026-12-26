@@ -124,22 +124,15 @@ function initOffers(list) {
         if (drag?.id !== event.pointerId) return;
         const dx = event.clientX - drag.x;
         if (drag.origin === undefined) {
-            const dy = Math.abs(event.clientY - drag.y);
-            if (Math.max(Math.abs(dx), dy) < 8) return;
-            if (dy >= Math.abs(dx)) return releasePointer();
+            const axis = sliderInput.axis(drag, event);
+            if (!axis) return;
+            if (axis === 'vertical') return releasePointer();
             // 실제 가로 드래그가 시작된 경우에만 포인터를 잡아 일반 클릭은 링크에 전달한다.
             swiped = true;
             viewport.setPointerCapture(event.pointerId);
             beginSwipe();
         }
-        // 최근 움직임만 기록해 오래 누른 뒤 짧게 튕기는 동작도 구분한다.
-        const time = event.timeStamp;
-        if (time - drag.last.time > 100) {
-            drag.samples = [{ x: drag.last.x, time: time - 16 }];
-        }
-        drag.last = { x: event.clientX, time };
-        drag.samples.push(drag.last);
-        while (drag.samples[1]?.time <= time - 100) drag.samples.shift();
+        sliderInput.record(drag, event, { resetOnRelease: true });
         drag.offset = Math.min(0, Math.max(-2 * distance, drag.origin + dx));
         list.style.setProperty('--offer-offset', `${drag.offset}px`);
     }
@@ -149,14 +142,10 @@ function initOffers(list) {
         trackSwipe(event);
         if (drag?.id !== event.pointerId) return;
         if (drag.origin === undefined) return releasePointer();
-        const dx = event.clientX - drag.x;
-        const first = drag.samples[0];
-        const recent = (event.clientX - first.x) * Math.sign(dx);
-        const flick = recent >= 12 && recent > (event.timeStamp - first.time) * 0.55;
-        const change = flick || Math.abs(dx) >= target.offsetWidth * 0.15;
+        const step = sliderInput.step(drag, event, target.offsetWidth);
         const { offset } = drag;
         releasePointer();
-        settle(offset, change ? 1 - Math.sign(dx) : 1, change ? 500 : 200);
+        settle(offset, 1 + step, step ? 500 : 200);
     }
 
     function releasePointer() {
@@ -176,8 +165,7 @@ function initOffers(list) {
     viewport.addEventListener('dragstart', event => event.preventDefault());
     viewport.addEventListener('pointerdown', event => {
         if (drag || !event.isPrimary || event.button !== 0 || !distance) return;
-        const start = { x: event.clientX, time: event.timeStamp };
-        drag = { id: event.pointerId, x: start.x, y: event.clientY, samples: [start], last: start };
+        drag = sliderInput.start(event);
         swiped = false;
     });
     viewport.addEventListener('click', event => {
@@ -200,15 +188,8 @@ function initOffers(list) {
     window.addEventListener('blur', resetInput);
 
     // 상품 링크와 이동 버튼에서만 방향키를 처리하고 Tab과 Enter의 기본 동작은 유지한다.
-    function navigateOffers(event) {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        move(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-
-    list.addEventListener('keydown', navigateOffers);
-    controls.addEventListener('keydown', navigateOffers);
+    sliderInput.bindArrows(list, move);
+    sliderInput.bindArrows(controls, move);
 
     measureStep();
     const observer = new ResizeObserver(measureStep);
