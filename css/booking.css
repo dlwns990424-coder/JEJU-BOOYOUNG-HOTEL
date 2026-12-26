@@ -81,9 +81,10 @@
 }
 
 .booking button { min-height: 44px; }
+.booking__header h2 { font: inherit; }
 .booking__header button { width: 44px; font-size: 1.75rem; }
 .booking__group { border-top: 1px solid #ffffff36; padding: 20px 0; }
-.booking__group, .booking__group h2 {
+.booking__group, .booking__group h3 {
     font: 400 0.875rem var(--font-body);
     color: #c0d0d8;
 }

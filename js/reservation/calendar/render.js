@@ -41,7 +41,7 @@ function createDay(cell) {
 function createMonth(start, today) {
     const month = document.createElement('div');
     month.className = 'calendar__month';
-    const title = document.createElement('h4');
+    const title = document.createElement('h3');
     title.textContent = `${start.slice(0, 4)}년 ${Number(start.slice(5, 7))}월`;
     const days = document.createElement('div');
     days.className = 'calendar__days';
@@ -110,6 +110,6 @@ export function renderCalendar(calendar, values, monthCount, start = getMonthSta
     }
     calendar.querySelector('[data-months]').replaceChildren(months);
     calendar.querySelector('[data-month-status]').textContent =
-        Array.from(calendar.querySelectorAll('h4'), title => title.textContent).join(', ');
+        Array.from(calendar.querySelectorAll('.calendar__month h3'), title => title.textContent).join(', ');
     renderSelection(calendar, values);
 }

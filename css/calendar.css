@@ -44,7 +44,7 @@
     min-height: 72px;
 }
 
-.calendar__header h3 {
+.calendar__header h2 {
     margin: 0;
     font-size: 1.25rem;
     line-height: 1.4;
@@ -89,7 +89,7 @@
     text-align: center;
 }
 
-.calendar__month h4 {
+.calendar__month h3 {
     display: grid;
     place-items: center;
     min-height: 44px;

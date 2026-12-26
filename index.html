@@ -261,11 +261,11 @@
         </div>
         <dialog class="booking" id="booking" aria-label="객실 예약" closedby="none">
             <header class="booking__header">
-                <span lang="en">Reservation</span>
+                <h2 lang="en">Reservation</h2>
                 <button type="button" aria-label="예약 닫기" autofocus>×</button>
             </header>
             <div class="booking__group">
-                <h2 id="booking-property">숙소 선택</h2>
+                <h3 id="booking-property">숙소 선택</h3>
                 <div class="booking__tabs" role="group" aria-labelledby="booking-property">
                     <button type="button" data-property="hotel" aria-pressed="true" disabled>부영호텔</button>
                     <button type="button" data-property="resort" aria-pressed="false" disabled>부영리조트</button>
@@ -274,7 +274,7 @@
             <div class="booking__group">
                 <button type="button" class="booking__dates" aria-haspopup="dialog" aria-controls="stay-calendar" aria-expanded="false" disabled>
                     <span>체크인/아웃</span>
-                    <span class="booking__range"><time></time> ~ <time></time> / <span class="booking__nights"></span></span>
+                    <span class="booking__range">숙박 일정 선택</span>
                 </button>
             </div>
             <div class="booking__group booking__guests" role="group" aria-label="객실 및 인원"></div>
@@ -283,7 +283,7 @@
 
         <dialog class="reservation-calendar booking-calendar" id="stay-calendar" aria-labelledby="calendar-title">
             <div class="calendar__header">
-                <h3 id="calendar-title">숙박 일정 선택</h3>
+                <h2 id="calendar-title">숙박 일정 선택</h2>
                 <button type="button" class="calendar__close" aria-label="달력 닫기">×</button>
             </div>
             <div class="calendar__body">
@@ -315,7 +315,7 @@
                     <button type="button" class="sheet-detail__back" aria-label="객실 예약으로 돌아가기">
                         <img src="img/reservation/chevron.svg" width="20" height="20" alt="">
                     </button>
-                    <h3 id="sheet-calendar-title">숙박 일정 선택</h3>
+                    <h2 id="sheet-calendar-title">숙박 일정 선택</h2>
                     <button type="button" class="sheet-detail__close" aria-label="객실 예약 닫기">×</button>
                 </div>
                 <div class="sheet-calendar__summary" aria-live="polite" aria-atomic="true">
@@ -344,7 +344,7 @@
         <dialog class="confirm-dialog booking-confirm" id="confirm-dialog" aria-labelledby="confirm-title">
             <section class="stay-confirm">
                 <div class="stay-confirm__header">
-                    <h3 id="confirm-title">예약 조건 확인</h3>
+                    <h2 id="confirm-title">예약 조건 확인</h2>
                     <button class="stay-confirm__close" type="button" aria-label="예약 조건 확인 닫기">×</button>
                 </div>
                 <dl class="stay-confirm__details">

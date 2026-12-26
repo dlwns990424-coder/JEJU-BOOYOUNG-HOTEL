@@ -15,19 +15,22 @@ export function initBooking(panel) {
         month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC',
     });
 
+    // 날짜를 채운 뒤 화면에 삽입하고 이후에는 기존 요소의 값만 갱신한다.
+    const dates = [document.createElement('time'), document.createElement('time')];
+    const nights = document.createElement('span');
+    nights.className = 'booking__nights';
+
     // 숙소와 예약 요약은 같은 확정값을 사용해 패널을 다시 열어도 일치시킨다.
     function render(values) {
         for (const button of properties) {
             button.setAttribute('aria-pressed', String(button.dataset.property === values.property));
         }
         renderGuests(values);
-        const dates = [values.checkIn, values.checkOut];
-        panel.querySelectorAll('.booking__dates time').forEach((time, index) => {
-            time.dateTime = dates[index];
-            time.textContent = dateLabel.format(parseDate(dates[index])).replace(/\s*\(/, '(');
+        [values.checkIn, values.checkOut].forEach((date, index) => {
+            dates[index].dateTime = date;
+            dates[index].textContent = dateLabel.format(parseDate(date)).replace(/\s*\(/, '(');
         });
-        panel.querySelector('.booking__nights').textContent =
-            calculateNights(values.checkIn, values.checkOut) + '박';
+        nights.textContent = calculateNights(values.checkIn, values.checkOut) + '박';
     }
 
     // 숙소와 수량은 별도 적용 버튼 없이 변경한 조건만 즉시 확정한다.
@@ -39,6 +42,7 @@ export function initBooking(panel) {
     }
 
     render(state.current);
+    panel.querySelector('.booking__range').replaceChildren(dates[0], ' ~ ', dates[1], ' / ', nights);
     initBookingCalendar(panel, state, render, dismiss);
     initConfirmation(panel, state);
     for (const button of properties) {
