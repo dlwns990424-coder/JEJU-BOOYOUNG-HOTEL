@@ -17,7 +17,7 @@ function initLocation(section) {
     // 사라지는 효과가 끝나면 접근성 트리에서도 이전 안내를 지운다.
     async function hideToast() {
         toast.classList.remove('is-visible');
-        await Promise.allSettled(toast.getAnimations().map(animation => animation.finished));
+        await hotelUI.waitForAnimations(toast.getAnimations());
         if (!toast.classList.contains('is-visible')) toast.textContent = '';
     }
 

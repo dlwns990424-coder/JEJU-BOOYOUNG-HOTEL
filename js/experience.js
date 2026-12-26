@@ -3,7 +3,7 @@
 function initExperience() {
     const textSelector = '.experience__title, .experience__description, .button--underline';
     const pending = new Set(document.querySelectorAll('.experience__media, .experience__item'));
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = hotelUI.reducedMotion;
     if (!pending.size || reduced.matches || !('IntersectionObserver' in window)) return;
 
     let observer;

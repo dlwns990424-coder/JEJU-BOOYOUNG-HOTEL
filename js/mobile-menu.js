@@ -24,7 +24,7 @@ function initAccordion(body) {
         setExpanded(button, true);
 
         const transitions = body.getAnimations({ subtree: true });
-        await Promise.allSettled(transitions.map(animation => animation.finished));
+        await hotelUI.waitForAnimations(transitions);
         if (active !== button) return;
         const bounds = body.getBoundingClientRect();
         const title = button.getBoundingClientRect();
@@ -76,8 +76,7 @@ export function initMobileMenu(header, desktop, closeHeaderPanels) {
     async function closeMenu() {
         if (!menu.open || menu.classList.contains('is-closing')) return;
         menu.classList.add('is-closing');
-        const transitions = menu.getAnimations().map(animation => animation.finished);
-        await Promise.allSettled(transitions);
+        await hotelUI.waitForAnimations(menu.getAnimations());
         if (menu.classList.contains('is-closing')) finishClose();
     }
 

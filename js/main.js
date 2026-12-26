@@ -46,7 +46,7 @@ function scrollToTop() {
     cancelAnimationFrame(topFrame);
     const start = window.scrollY;
     const duration = Math.min(350, Math.sqrt(start) * 12);
-    if (start <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (start <= 0 || hotelUI.reducedMotion.matches) {
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
     }

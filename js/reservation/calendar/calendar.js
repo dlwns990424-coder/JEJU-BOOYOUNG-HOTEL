@@ -8,10 +8,10 @@ export function initCalendar(root, state, { open, apply, cancel, calendar }) {
     const trigger = root.querySelector('[aria-controls="stay-calendar"]');
     const prev = calendar.querySelector('.calendar__prev');
     const next = calendar.querySelector('.calendar__next');
-    const desktop = window.matchMedia('(width > 1024px)');
-    const mobile = window.matchMedia('(width < 768px)');
+    const desktop = hotelUI.desktop;
+    const mobile = hotelUI.mobile;
     const months = calendar.querySelector('[data-months]');
-    const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+    const canHover = hotelUI.canHover;
     let draft;
     let hoverDate = null;
     let visibleMonth;

@@ -10,7 +10,7 @@ function initOffers(list) {
     updateProgress(items[0]);
     if (items.length < 2) return;
 
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedMotion = hotelUI.reducedMotion;
     const viewport = list.closest('.offers__viewport');
     const status = list.closest('.offers').querySelector('.offers__status');
     const controls = list.closest('.offers').querySelector('.offers__controls');

@@ -8,7 +8,7 @@ export function initBookingCalendar(panel, state, render, dismiss) {
     const detail = sheet.querySelector('.sheet-calendar');
 
     const trigger = panel.querySelector('.booking__dates');
-    const mobile = matchMedia('(width < 768px)');
+    const mobile = hotelUI.mobile;
 
     // PC와 태블릿은 기존 달력에서 임시값을 편집하고 적용할 때만 패널을 갱신한다.
     function open() {
@@ -46,7 +46,7 @@ export function initBookingCalendar(panel, state, render, dismiss) {
     async function closeSheet(closePanel = false) {
         if (!sheet.open || sheet.classList.contains('is-closing')) return;
         sheet.classList.add('is-closing');
-        await Promise.allSettled(sheet.getAnimations().map(animation => animation.finished));
+        await hotelUI.waitForAnimations(sheet.getAnimations());
         finish(sheet);
         sheet.classList.remove('is-closing');
         if (closePanel) dismiss();

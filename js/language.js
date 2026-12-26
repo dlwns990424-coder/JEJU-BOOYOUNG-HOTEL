@@ -33,12 +33,12 @@ export function initLanguage(header, closeGnb, menuToggle) {
 
     // 회전 중 여러 번 크기가 바뀌어도 선택값은 유지하고 포커스만 화면 안으로 돌린다.
     window.addEventListener('resize', () => {
-        if (!menu.open || matchMedia('(width > 1024px)').matches) return;
+        if (!menu.open || hotelUI.desktop.matches) return;
         closeMobile(true);
         const focused = document.activeElement;
         if (menu.contains(focused)) focused.scrollIntoView({ block: 'nearest' });
     });
-    matchMedia('(width < 768px)').addEventListener('change', event => {
+    hotelUI.mobile.addEventListener('change', event => {
         if (!event.matches) return;
         // 모바일에서는 지구본이 숨겨지므로 언어 선택이 있는 전체 메뉴로 연결한다.
         if (group.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });

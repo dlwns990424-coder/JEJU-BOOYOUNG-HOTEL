@@ -60,7 +60,7 @@ export function initBooking(panel) {
     async function dismiss() {
         if (!panel.open || panel.classList.contains('is-closing')) return;
         panel.classList.add('is-closing');
-        await Promise.allSettled(panel.getAnimations().map(animation => animation.finished));
+        await hotelUI.waitForAnimations(panel.getAnimations());
         panel.close();
         panel.classList.remove('is-closing');
         trigger.focus({ preventScroll: true });

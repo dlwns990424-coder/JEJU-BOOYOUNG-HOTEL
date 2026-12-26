@@ -8,7 +8,7 @@ function initGallery(panel, announce) {
     let pendingStep = 0;
     const items = [...panel.querySelectorAll('.rooms__item')];
     const images = items.map(item => item.querySelector('img'));
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedMotion = hotelUI.reducedMotion;
     const count = items.length;
     const page = panel.querySelector('.rooms__current');
     const track = panel.querySelector('.rooms__track');
@@ -287,7 +287,7 @@ function initGallery(panel, announce) {
             [{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' }
         ));
         motion = animations;
-        await Promise.allSettled(animations.map(animation => animation.finished));
+        await hotelUI.waitForAnimations(animations);
         if (motion !== animations) return;
         stopMotion();
         const nextStep = pendingStep;

@@ -30,7 +30,7 @@ export function initHeader(header) {
     const nav = header.querySelector('.gnb');
     const panel = nav.querySelector('.gnb__panel');
     const triggers = [...nav.querySelectorAll('.gnb__trigger')];
-    const desktop = matchMedia('(width > 1024px)');
+    const desktop = hotelUI.desktop;
     const menuToggle = header.querySelector('.header__menu-toggle');
     let closeTimer;
     let active;

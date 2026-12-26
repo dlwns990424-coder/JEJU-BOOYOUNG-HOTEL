@@ -11,7 +11,7 @@ export function initConfirmation(root, state) {
     const dialog = document.getElementById('confirm-dialog');
     const view = dialog.querySelector('.stay-confirm');
     const close = view.querySelector('.stay-confirm__close');
-    const mobile = matchMedia('(width < 768px)');
+    const mobile = hotelUI.mobile;
 
     // 예약 패널에서 확정한 조건만 읽어 표시한다.
     function prepare() {
@@ -50,7 +50,7 @@ export function initConfirmation(root, state) {
         if (!dialog.open || dialog.classList.contains('is-closing')) return;
         if (mobile.matches) {
             dialog.classList.add('is-closing');
-            await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
+            await hotelUI.waitForAnimations(dialog.getAnimations());
             dialog.classList.remove('is-closing');
         }
         dialog.close();
