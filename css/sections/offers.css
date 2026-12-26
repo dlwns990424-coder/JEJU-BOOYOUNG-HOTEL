@@ -42,7 +42,6 @@
     background: var(--color-white);
 }
 
-/* 원본 안내지의 상단 사진만 노출 */
 .offer-card__image {
     position: relative;
     aspect-ratio: 460 / 320;
@@ -51,18 +50,10 @@
 
 .offer-card__image img {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 101%;
-    max-width: none;
-}
-
-.offers__item--room-service .offer-card__image img {
-    width: 115%;
-}
-
-.offers__item--gambas .offer-card__image img {
-    width: 106%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -71,7 +62,7 @@
     }
 
     .offers__viewport:not(.is-dragging) .offer-card:focus-visible .offer-card__image img {
-        transform: translateX(-50%) scale(1.05);
+        transform: scale(1.05);
     }
 
     .offers__viewport.is-dragging .offer-card__image img {
@@ -81,7 +72,7 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .offers__viewport:not(.is-dragging) .offer-card:hover .offer-card__image img {
-        transform: translateX(-50%) scale(1.05);
+        transform: scale(1.05);
     }
 }
 
@@ -184,15 +175,6 @@
         aspect-ratio: 400 / 250;
     }
 
-    .offers__item .offer-card__image img {
-        width: 115%;
-        margin-top: -5%;
-    }
-
-    .offers__item--single .offer-card__image img {
-        margin-top: -14%;
-    }
-
     .offer-card__content {
         padding: 16px 20px 17px;
     }
@@ -235,15 +217,6 @@
         aspect-ratio: 290 / 180;
     }
 
-    .offers__item .offer-card__image img {
-        width: 103%;
-        margin-top: 0;
-    }
-
-    .offers__item--single .offer-card__image img {
-        margin-top: -4%;
-    }
-
     .offer-card__content {
         gap: 10px;
         padding: 16px;
@@ -267,16 +240,4 @@
     .offers__arrow svg {
         width: 32px;
     }
-}
-
-/* 새 포스터의 하단 안내문이 카드에 노출되지 않도록 사진 영역만 표시한다. */
-.offers__item--christmas .offer-card__image img,
-.offers__item--fondue .offer-card__image img,
-.offers__item--jeju-drinks .offer-card__image img {
-    width: var(--photo-width, 106%);
-    margin-top: 0;
-}
-
-.offers__item--christmas {
-    --photo-width: 120%;
 }
