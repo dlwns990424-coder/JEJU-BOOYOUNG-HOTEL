@@ -63,12 +63,12 @@
 
     .experience__description {
         --entry-x: -40px;
-        --entry-delay: 0.15s;
+        --entry-delay: 0.12s;
     }
 
     .experience .button--underline {
         --entry-x: -30px;
-        --entry-delay: 0.3s;
+        --entry-delay: 0.24s;
     }
 
     .experience__item.is-waiting > :is(.experience__title, .experience__description, .button--underline) {
@@ -76,7 +76,7 @@
     }
 
     .experience__item.is-entering > :is(.experience__title, .experience__description, .button--underline) {
-        animation: experience-enter 0.9s ease-out var(--entry-delay, 0s) backwards;
+        animation: experience-enter 0.75s ease-out var(--entry-delay, 0s) backwards;
     }
 
     /* 키보드로 진입한 링크는 등장 지연 없이 포커스 표시까지 즉시 보여 준다. */
