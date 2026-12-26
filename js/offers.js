@@ -58,6 +58,17 @@ function initOffers(list) {
         distance = step;
     }
 
+    // 카드 재배치 전에 이웃 상품으로 포커스를 넘겨 슬라이드 안의 같은 위치에서 탐색한다.
+    function focusAdjacentCard(step) {
+        const current = document.activeElement.closest('.offers__item');
+        if (!current || !list.contains(current)) return;
+        const next = items[(items.indexOf(current) + step + items.length) % items.length];
+        next.setAttribute('aria-hidden', 'false');
+        const link = next.querySelector('.offer-card');
+        link.tabIndex = 0;
+        link.focus({ preventScroll: true });
+    }
+
     // 이전 이동은 마지막 카드를 먼저 앞에 놓고, 다음 이동은 전환 후 첫 카드를 뒤로 보낸다.
     function move(step) {
         if (drag) return;
@@ -66,6 +77,7 @@ function initOffers(list) {
             return;
         }
         if (step < 0) list.prepend(list.lastElementChild);
+        focusAdjacentCard(step);
         settle(step < 0 ? -distance : 0, step > 0 ? 1 : 0, 500);
     }
 
@@ -187,13 +199,16 @@ function initOffers(list) {
     }, true);
     window.addEventListener('blur', resetInput);
 
-    // 이동 버튼에 포커스가 있을 때만 방향키를 처리해 목록의 중복 탭 이동을 피한다.
-    controls.addEventListener('keydown', event => {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+    // 상품 링크와 이동 버튼에서만 방향키를 처리하고 Tab과 Enter의 기본 동작은 유지한다.
+    function navigateOffers(event) {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
         move(event.key === 'ArrowLeft' ? -1 : 1);
-    });
+    }
+
+    list.addEventListener('keydown', navigateOffers);
+    controls.addEventListener('keydown', navigateOffers);
 
     measureStep();
     const observer = new ResizeObserver(measureStep);

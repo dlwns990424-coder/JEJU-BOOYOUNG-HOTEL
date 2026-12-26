@@ -1,0 +1,353 @@
+/* Rooms */
+
+.rooms {
+    color: var(--color-navy);
+    text-align: center;
+    letter-spacing: normal;
+}
+
+.rooms__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-block: 60px 54px;
+}
+
+.rooms__tabs button {
+    min-width: max-content;
+    width: 112px;
+    min-height: 44px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--color-tab-border);
+    color: var(--color-tab-inactive);
+    font-size: var(--size-button);
+    letter-spacing: 0.03em;
+}
+
+.rooms__tabs [aria-selected="true"] {
+    border-color: currentColor;
+    color: var(--color-navy);
+    font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rooms__tabs [aria-selected="false"]:enabled:hover {
+        color: var(--color-ocean);
+        border-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rooms__tabs button {
+        transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    /* 처음 표시된 객실은 그대로 두고 탭을 바꿀 때만 전환한다. */
+    .rooms__gallery.is-selected:not([hidden]) {
+        animation: rooms-fade var(--transition-base) ease-out;
+    }
+
+    @keyframes rooms-fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+.rooms::before {
+    background-position: center bottom 72px;
+}
+
+/* 사진, 페이지 이동, 현재 객실 정보 순으로 행을 나눈다. */
+.rooms__gallery:focus-visible {
+    outline: none;
+}
+
+.rooms__gallery:focus-visible .rooms__item--current img {
+    outline: 3px solid var(--color-navy);
+    outline-offset: -4px;
+}
+
+.rooms__gallery:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.rooms__gallery.is-dragging,
+.rooms__item img {
+    cursor: pointer;
+}
+
+/* 사진만 이동시키고 컨트롤과 설명은 기존 그리드 위치에 유지한다. */
+.rooms__gallery.is-moving {
+    position: relative;
+    grid-template-rows: var(--photo-height) auto auto;
+    overflow-x: clip;
+}
+
+.rooms__gallery.is-moving .rooms__item img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    margin: 0;
+    justify-self: start;
+    align-self: start;
+}
+
+.rooms__item:not([hidden]) {
+    display: contents;
+}
+
+.rooms__item img {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    grid-area: 1 / 1;
+    width: 27.778%;
+    margin-top: 6.528%;
+    aspect-ratio: 400 / 352;
+    object-fit: cover;
+}
+
+.rooms__item--next img {
+    justify-self: end;
+}
+
+.rooms__item--current img {
+    justify-self: center;
+    z-index: 1;
+    width: 47.222%;
+    margin-top: 0;
+    aspect-ratio: 680 / 540;
+}
+
+.rooms__item:not(.rooms__item--current) figcaption {
+    display: none;
+}
+
+.rooms__item figcaption {
+    container: room-info / inline-size;
+    grid-area: 3 / 1;
+    font-size: 2.5rem;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.rooms__item h3 {
+    font: 500 1em/1.2 var(--font-display);
+    align-content: center;
+}
+
+.rooms__item p {
+    font-size: 1rem;
+    line-height: 1.625rem;
+    min-height: 3.25rem;
+    margin: 12px 0 32px;
+    color: var(--color-description);
+    letter-spacing: -0.01em;
+}
+
+.rooms__controls {
+    grid-area: 2 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: min(100%, 676px);
+    min-height: 44px;
+    margin: 26px auto 24px;
+}
+
+.rooms__arrow {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 44px;
+}
+
+.rooms__arrow--next svg {
+    transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rooms__arrow:hover {
+        color: var(--color-ocean);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rooms__arrow {
+        transition: color var(--transition-fast);
+    }
+}
+
+.rooms svg {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+}
+
+.rooms__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(240px, 55%);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.rooms__track {
+    flex: 1;
+    height: 2px;
+    background: var(--color-track);
+}
+
+.rooms__track::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--color-ocean);
+    transform-origin: left;
+    transform: scaleX(calc(var(--current, 1) / var(--total)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rooms__track::before {
+        transition: transform 500ms cubic-bezier(.25,.75,.25,1);
+    }
+}
+
+.rooms__more {
+    vertical-align: top;
+}
+
+@media (width <= 1024px) {
+    .rooms__tabs {
+        margin-block: 40px 48px;
+    }
+
+    .rooms__tabs button {
+        width: 104px;
+    }
+
+    .rooms__item img {
+        width: 31.78%;
+        margin-top: 3.39%;
+        aspect-ratio: 300 / 256;
+    }
+
+    .rooms__item--current img {
+        width: 50.847%;
+        margin-top: 0;
+        aspect-ratio: 3 / 2;
+    }
+
+    .rooms__item figcaption {
+        font-size: 2rem;
+    }
+
+    .rooms__item p {
+        font-size: 0.9375rem;
+        line-height: 1.5rem;
+        min-height: 3rem;
+        margin-bottom: 28px;
+    }
+
+    .rooms__controls {
+        max-width: 568px;
+        margin-block: 22px 20px;
+    }
+
+    .rooms__arrow {
+        width: 48px;
+    }
+
+    .rooms__arrow svg {
+        width: 44px;
+    }
+}
+
+@media (width < 768px) {
+    .rooms::before {
+        background-size: auto clamp(280px, 67vw, 360px);
+        background-position: center bottom 45px;
+    }
+
+    .rooms .container {
+        max-width: 560px;
+    }
+
+    .rooms__tabs {
+        margin-block: 30px 32px;
+    }
+
+    .rooms__tabs button {
+        width: 96px;
+    }
+
+    .rooms__item img {
+        align-self: center;
+        width: 30%;
+        margin: 0;
+        aspect-ratio: 3 / 4;
+    }
+
+    .rooms__item--current img {
+        width: 68%;
+        aspect-ratio: 300 / 220;
+    }
+
+    .rooms__item figcaption {
+        font-size: 1.625rem;
+    }
+
+    .rooms__item p {
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+        min-height: 2.75rem;
+        margin-block: 10px 24px;
+    }
+
+    .rooms__controls {
+        max-width: 400px;
+        gap: min(16px, 5%);
+        margin-block: 16px;
+    }
+
+    .rooms__arrow {
+        width: 44px;
+    }
+
+    .rooms__arrow svg {
+        width: 36px;
+    }
+
+    .rooms__pagination {
+        width: min(170px, 55%);
+        gap: 9px;
+        font-size: 0.75rem;
+    }
+}
+
+/* 객실명이 두 줄이 되는 폭에서는 짧은 제목도 같은 높이로 중앙 정렬한다. */
+@container room-info (width < 12em) {
+    .rooms__item h3 {
+        min-height: 2lh;
+    }
+}
+
+/* 글자 확대 시 설명이 길어져도 잘리지 않도록 최소 높이만 확보한다. */
+@container room-info (width < 16rem) {
+    .rooms__item p {
+        align-content: center;
+        min-height: 4lh;
+        word-break: normal;
+    }
+}
+
+@container room-info (width < 12rem) {
+    .rooms__item h3 {
+        min-height: 3lh;
+    }
+}

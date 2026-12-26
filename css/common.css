@@ -191,3 +191,52 @@ body {
         padding-bottom: 14px;
     }
 }
+
+/* 메인 콘텐츠 섹션 공통 여백 */
+:is(.rooms, .experience, .offers, .location) {
+    padding-block: 80px;
+}
+
+@media (width <= 1024px) {
+    :is(.rooms, .experience, .offers, .location) {
+        padding-block: 60px;
+    }
+}
+
+@media (width < 768px) {
+    :is(.rooms, .experience, .offers, .location) {
+        padding-block: 40px;
+    }
+}
+
+/* Rooms와 Location 공통 화강암 배경 */
+.rooms,
+.location {
+    position: relative;
+    isolation: isolate;
+}
+
+.rooms::before,
+.location::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("../img/decor/stone-wall.png") center calc(86.65% + var(--stone-offset, 0px)) / 100% auto no-repeat;
+    opacity: 0.2;
+}
+
+@media (width <= 1024px) {
+    .rooms::before,
+    .location::before {
+        background-size: auto 400px;
+        background-position: center bottom calc(72px - var(--stone-offset, 0px));
+    }
+}
+
+/* Experience와 Special Offers 설명 색상 */
+.experience__description,
+.offers__description,
+.offer-card__title + p {
+    color: var(--color-description);
+}
