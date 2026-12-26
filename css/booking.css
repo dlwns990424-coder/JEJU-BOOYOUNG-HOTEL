@@ -9,7 +9,7 @@
     pointer-events: none;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .floating-actions { right: 3vw; }
 }
 
@@ -146,7 +146,7 @@
     font-weight: 600;
 }
 
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
     .booking-trigger {
         width: 46px;
     }

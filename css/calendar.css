@@ -50,6 +50,9 @@
     line-height: 1.4;
 }
 
+/* PC·태블릿 달력과 모바일 예약 시트의 공통 아이콘 버튼 */
+.sheet-detail__back,
+.sheet-detail__close,
 .calendar__close,
 .calendar__prev,
 .calendar__next {
@@ -316,7 +319,7 @@ html:has(.reservation-calendar:modal) {
     to { opacity: 1; }
 }
 
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
     .reservation-calendar {
         width: min(max(448px, 19rem), 100% - 32px);
         padding: 0 28px 24px;

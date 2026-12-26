@@ -141,7 +141,7 @@ dialog.booking-confirm::backdrop {
     outline-offset: -5px;
 }
 
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
     .confirm-dialog {
         width: min(464px, 100% - 32px);
         padding: 0 28px 28px;

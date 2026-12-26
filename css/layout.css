@@ -408,7 +408,7 @@ html {
 }
 
 /* 태블릿: 로고와 메뉴를 한 줄에 배치 */
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
     .header__inner {
         grid-template-columns: auto 1fr auto;
         min-height: 64px;
@@ -669,7 +669,7 @@ html {
     display: inline-block;
 }
 
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
     .footer__inner {
         grid-template-columns: minmax(0, 1fr) fit-content(calc(100% - 378px)) minmax(0, 1fr);
         min-height: 193px;
