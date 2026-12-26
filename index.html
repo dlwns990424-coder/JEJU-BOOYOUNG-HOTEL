@@ -370,7 +370,8 @@
                     <button type="button" lang="en" role="tab" id="tab-resort" aria-selected="false" aria-controls="rooms-resort" tabindex="-1" disabled>RESORT</button>
                 </div>
 
-                <div class="rooms__gallery" id="rooms-hotel" role="tabpanel" aria-labelledby="tab-hotel" tabindex="0">
+                <span hidden id="rooms-help">좌우 방향키로 이전 또는 다음 객실을 확인하세요.</span>
+                <div class="rooms__gallery" id="rooms-hotel" role="tabpanel" aria-describedby="rooms-help" aria-labelledby="tab-hotel" tabindex="0">
                     <figure class="rooms__item rooms__item--current">
                         <img draggable="false" src="img/rooms/hotel/deluxe.jpg" alt="바다가 보이는 창가에 안락의자와 테이블이 놓인 객실" loading="lazy">
                         <figcaption>
@@ -433,7 +434,7 @@
                     </div>
                 </div>
 
-                <div class="rooms__gallery" id="rooms-resort" role="tabpanel" aria-labelledby="tab-resort" tabindex="0" hidden>
+                <div class="rooms__gallery" id="rooms-resort" role="tabpanel" aria-describedby="rooms-help" aria-labelledby="tab-resort" tabindex="0" hidden>
                     <figure class="rooms__item rooms__item--current">
                         <img draggable="false" src="img/rooms/resort/prestige-suite.jpg" alt="침실 옆으로 바다 전망의 거실이 이어지는 객실" loading="lazy">
                         <figcaption>
@@ -559,7 +560,7 @@
                 <div class="offers__viewport" role="group" aria-label="특별 혜택 상품 목록">
                     <ul class="offers__list">
                         <li class="offers__item offers__item--single">
-                            <article class="offer-card">
+                            <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
                                     <img src="img/experience/dining/dia-single.jpg" alt="돌솥밥과 국, 여러 반찬을 곁들인 한 상" loading="lazy">
                                 </div>
@@ -571,10 +572,10 @@
                                         <time datetime="2026-01-01">2026.01.01</time> ~ <time datetime="2026-12-31">2026.12.31</time>
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                         <li class="offers__item offers__item--room-service">
-                            <article class="offer-card">
+                            <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
                                     <img src="img/experience/dining/dia-room-service.jpg" alt="객실로 제공되는 도시락과 곁들임 요리" loading="lazy">
                                 </div>
@@ -586,10 +587,10 @@
                                         <time datetime="2026-01-01">2026.01.01</time> ~ <time datetime="2026-12-31">2026.12.31</time>
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                         <li class="offers__item offers__item--gambas">
-                            <article class="offer-card">
+                            <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
                                     <img src="img/experience/dining/ruby-gambas.jpg" alt="새우 감바스와 바게트, 와인 두 잔" loading="lazy">
                                 </div>
@@ -601,10 +602,10 @@
                                         <time datetime="2026-01-01">2026.01.01</time> ~ <time datetime="2026-12-31">2026.12.31</time>
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                         <li class="offers__item offers__item--christmas">
-                            <article class="offer-card">
+                            <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
                                     <img src="img/experience/dining/christmas.jpg" alt="소고기 등심스테이크와 훈제연어, 디저트가 차려진 식탁" loading="lazy">
                                 </div>
@@ -616,10 +617,10 @@
                                         <time datetime="2026-12-24">2026.12.24</time> ~ <time datetime="2027-01-02">2027.01.02</time>
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                         <li class="offers__item offers__item--fondue">
-                            <article class="offer-card">
+                            <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
                                     <img src="img/experience/dining/fondue.jpg" alt="치즈 퐁듀에 곁들일 빵과 새우, 레드와 화이트 와인" loading="lazy">
                                 </div>
@@ -631,10 +632,10 @@
                                         <time datetime="2026-12-24">2026.12.24</time> ~ <time datetime="2027-01-02">2027.01.02</time>
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                         <li class="offers__item offers__item--jeju-drinks">
-                            <article class="offer-card">
+                            <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
                                     <img src="img/experience/dining/jeju-drinks.jpg" alt="제주 위트에일과 우도 땅콩 막걸리, 감귤 막걸리, 한라산 소주" loading="lazy">
                                 </div>
@@ -646,7 +647,7 @@
                                         <time datetime="2026-12-01">2026.12.01</time> ~ <time datetime="2027-02-28">2027.02.28</time>
                                     </p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                     </ul>
                 </div>

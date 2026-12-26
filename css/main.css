@@ -187,6 +187,15 @@
 }
 
 /* 사진, 페이지 이동, 현재 객실 정보 순으로 행을 나눈다. */
+.rooms__gallery:focus-visible {
+    outline: none;
+}
+
+.rooms__gallery:focus-visible .rooms__item--current img {
+    outline: 3px solid var(--color-navy);
+    outline-offset: -4px;
+}
+
 .rooms__gallery:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -687,7 +696,13 @@
     min-width: 0;
 }
 
+.offer-card:focus-visible {
+    outline-offset: -3px;
+}
+
 .offer-card {
+    color: inherit;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -717,17 +732,23 @@
     width: 106%;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
     .offer-card__image img {
         transition: transform 0.5s ease;
     }
 
-    .offers__viewport:not(.is-dragging) .offer-card:hover .offer-card__image img {
+    .offers__viewport:not(.is-dragging) .offer-card:focus-visible .offer-card__image img {
         transform: translateX(-50%) scale(1.05);
     }
 
     .offers__viewport.is-dragging .offer-card__image img {
         transition: none;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .offers__viewport:not(.is-dragging) .offer-card:hover .offer-card__image img {
+        transform: translateX(-50%) scale(1.05);
     }
 }
 

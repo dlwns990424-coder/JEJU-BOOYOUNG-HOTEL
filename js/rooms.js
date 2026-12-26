@@ -302,6 +302,14 @@ function initGallery(panel, announce) {
         else move(step);
     }
 
+    // 객실 탭 전환과 구분해 갤러리와 이동 버튼에서만 방향키로 슬라이드를 바꾼다.
+    panel.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        requestMove(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
     render(0);
     for (const button of panel.querySelectorAll('.rooms__arrow')) {
         const step = button.classList.contains('rooms__arrow--next') ? 1 : -1;

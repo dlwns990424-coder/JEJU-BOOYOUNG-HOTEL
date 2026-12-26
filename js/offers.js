@@ -16,6 +16,7 @@ function initOffers(list) {
     const controls = list.closest('.offers').querySelector('.offers__controls');
     let lastAnnounced = items[0];
     let drag = null;
+    let swiped = false;
     let target = items[0];
     let distance = 0;
     let motion = null;
@@ -34,6 +35,12 @@ function initOffers(list) {
         for (const item of items) {
             const box = item.getBoundingClientRect();
             const visible = box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+            const link = item.querySelector('.offer-card');
+            link.tabIndex = visible ? 0 : -1;
+            // 화면 밖으로 밀린 링크에 키보드 포커스가 남지 않도록 한다.
+            if (!visible && link === document.activeElement) {
+                target.querySelector('.offer-card').focus({ preventScroll: true });
+            }
             item.setAttribute('aria-hidden', String(!visible));
         }
         if (lastAnnounced === target) return;
@@ -108,6 +115,9 @@ function initOffers(list) {
             const dy = Math.abs(event.clientY - drag.y);
             if (Math.max(Math.abs(dx), dy) < 8) return;
             if (dy >= Math.abs(dx)) return releasePointer();
+            // 실제 가로 드래그가 시작된 경우에만 포인터를 잡아 일반 클릭은 링크에 전달한다.
+            swiped = true;
+            viewport.setPointerCapture(event.pointerId);
             beginSwipe();
         }
         // 최근 움직임만 기록해 오래 누른 뒤 짧게 튕기는 동작도 구분한다.
@@ -156,12 +166,19 @@ function initOffers(list) {
         if (drag || !event.isPrimary || event.button !== 0 || !distance) return;
         const start = { x: event.clientX, time: event.timeStamp };
         drag = { id: event.pointerId, x: start.x, y: event.clientY, samples: [start], last: start };
-        viewport.setPointerCapture(event.pointerId);
+        swiped = false;
+    });
+    viewport.addEventListener('click', event => {
+        if (swiped && event.detail) event.preventDefault();
+    });
+    viewport.addEventListener('pointerleave', event => {
+        if (drag?.id === event.pointerId && drag.origin === undefined) releasePointer();
     });
     viewport.addEventListener('pointermove', trackSwipe);
     viewport.addEventListener('pointerup', endSwipe);
     for (const type of ['pointercancel', 'lostpointercapture']) {
         viewport.addEventListener(type, event => {
+            if (event.type === 'lostpointercapture' && event.target !== viewport) return;
             if (drag?.id === event.pointerId) resetInput();
         });
     }
