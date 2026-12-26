@@ -27,7 +27,6 @@
     --color-mist: #f2f7f9;
     --color-charcoal: #262d33;
     --color-white: #fff;
-    --color-sand: #d9cbb8;
     --color-track: #d4dfe4;
     --color-tab-inactive: #767676;
     --color-tab-border: #e5e5e5;
@@ -45,11 +44,9 @@
 
     --content-max: 1440px;
     --page-margin: 40px;
-    --grid-gap: 24px;
 
     --transition-fast: 0.2s;
     --transition-base: 0.3s;
-    --transition-slow: 0.6s;
     --ease-default: ease;
 }
 
@@ -87,19 +84,12 @@ body {
     font: 500 0.875rem/1.4 var(--font-body);
     letter-spacing: 0.01em;
     text-decoration: none;
+    transition: color var(--transition-base) var(--ease-default);
 }
 
 .button--underline svg {
     width: 2em;
     height: 1.5em;
-}
-
-/* VIEW MORE 링크의 색상과 화살표 전환 */
-.button--underline {
-    transition: color var(--transition-base) var(--ease-default);
-}
-
-.button--underline svg {
     transition: transform var(--transition-base) var(--ease-default);
     transform: var(--arrow-shift, none);
 }
@@ -190,7 +180,6 @@ body {
 @media (width < 768px) {
     :root {
         --page-margin: 20px;
-        --grid-gap: 16px;
         --size-body: 0.9375rem;
         --size-section-title: 2rem;
         --size-button: 0.875rem;
