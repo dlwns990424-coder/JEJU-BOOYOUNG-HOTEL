@@ -1,5 +1,5 @@
-import { initHeader } from './header.js';
-import { initBooking } from './booking.js';
+import { initHeader } from './layout/header.js';
+import { initBooking } from './reservation/booking.js';
 
 const header = document.querySelector('.header');
 if (header) initHeader(header);

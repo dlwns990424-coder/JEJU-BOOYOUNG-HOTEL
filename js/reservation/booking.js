@@ -1,8 +1,8 @@
-import { createReservationState } from './reservation/state.js';
-import { calculateNights, parseDate } from './reservation/utils.js';
-import { initBookingCalendar } from './reservation/booking-calendar.js';
-import { initGuestCounters } from './reservation/guests.js';
-import { initConfirmation } from './reservation/confirm.js';
+import { createReservationState } from './state.js';
+import { calculateNights, parseDate } from './utils.js';
+import { initBookingCalendar } from './booking-calendar.js';
+import { initGuestCounters } from './guests.js';
+import { initConfirmation } from './confirm.js';
 
 export function initBooking(panel) {
     const trigger = document.querySelector('.booking-trigger');
