@@ -30,7 +30,6 @@
 @media (width <= 1024px) {
     .main-visual {
         min-height: 500px;
-        max-height: 750px;
     }
 
     .main-visual__media::after {
