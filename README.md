@@ -1,5 +1,7 @@
 # 제주 부영호텔&리조트 홈페이지 리뉴얼
 
+**[리뉴얼 사이트 바로가기](https://dlwns990424-coder.github.io/JEJU-BOOYOUNG-HOTEL/)**
+
 제주의 바다와 객실 사진을 중심으로 [제주 부영호텔&리조트](https://www.booyoungjejuhotel.com/) 메인 페이지를 재구성한 개인 웹 퍼블리싱 프로젝트입니다. 객실 사진을 비교하고 숙박 조건을 선택하는 과정을 마우스, 터치, 키보드로 구현했습니다.
 
 ![노트북, 태블릿, 스마트폰에 표시된 제주 부영호텔 메인 화면](docs/images/preview.webp)
