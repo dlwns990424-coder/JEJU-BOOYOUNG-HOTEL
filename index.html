@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="css/reservation/calendar.css" media="print" onload="this.onload=null;this.media='all'">
     <link rel="stylesheet" href="css/reservation/reservation-mobile.css" media="print" onload="this.onload=null;this.media='all'">
     <noscript>
+        <style>img[data-src] { display: none; }</style>
         <link rel="stylesheet" href="css/layout/footer.css">
         <link rel="stylesheet" href="css/layout/mobile-menu.css">
         <link rel="stylesheet" href="css/sections/experience.css">
@@ -33,6 +34,7 @@
     <script defer src="./js/layout/intro.js"></script>
     <script defer src="./js/shared.js"></script>
     <script defer src="./js/sections/rooms.js"></script>
+    <script defer src="./js/sections/section-images.js"></script>
     <script defer src="./js/sections/experience.js"></script>
     <script defer src="./js/sections/offers.js"></script>
     <script defer src="./js/sections/location.js"></script>
@@ -511,8 +513,9 @@
                 <div class="experience__list">
                     <article class="experience__item" id="dining">
                         <div class="experience__media">
-                            <img class="experience__image" src="img/experience/dining/restaurant.webp"
-                                 alt="통유리창을 따라 테이블이 놓인 레스토랑" loading="lazy">
+                            <img class="experience__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/experience/dining/restaurant.webp"
+                                 alt="통유리창을 따라 테이블이 놓인 레스토랑">
+                            <noscript><img class="experience__image" src="img/experience/dining/restaurant.webp" alt="통유리창을 따라 테이블이 놓인 레스토랑" loading="lazy"></noscript>
                         </div>
                         <h3 class="experience__title" lang="en">Dining</h3>
                         <p class="experience__description">제주의 풍미와 함께 여유로운 미식의 시간을 즐겨보세요.</p>
@@ -526,14 +529,15 @@
 
                     <article class="experience__item" id="facilities">
                         <div class="experience__media">
-                            <img class="experience__image" src="img/experience/facilities/outdoor-pool-ocean-view.webp"
-                                 srcset="img/experience/facilities/outdoor-pool-ocean-view-520.webp 520w,
+                            <img class="experience__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/experience/facilities/outdoor-pool-ocean-view.webp"
+                                 data-srcset="img/experience/facilities/outdoor-pool-ocean-view-520.webp 520w,
                                          img/experience/facilities/outdoor-pool-ocean-view-704.webp 704w,
                                          img/experience/facilities/outdoor-pool-ocean-view.webp 1254w"
                                  sizes="(width < 768px) min(520px, 100vw - 40px),
                                         (width <= 1024px) calc(46vw - 36.8px),
                                         min(685px, 47.6vw - 38px)"
-                                 alt="야자수 너머로 제주 바다가 보이는 야외 수영장" loading="lazy">
+                                 alt="야자수 너머로 제주 바다가 보이는 야외 수영장">
+                            <noscript><img class="experience__image" src="img/experience/facilities/outdoor-pool-ocean-view.webp" alt="야자수 너머로 제주 바다가 보이는 야외 수영장" loading="lazy"></noscript>
                         </div>
                         <h3 class="experience__title" lang="en">Facilities</h3>
                         <p class="experience__description">푸른 바다를 바라보며 일상에서 벗어난 휴식을 경험해 보세요.</p>
@@ -547,8 +551,9 @@
 
                     <article class="experience__item" id="wedding">
                         <div class="experience__media">
-                            <img class="experience__image" src="img/experience/wedding/wedding.webp"
-                                 alt="바다를 향해 꽃 장식과 흰 의자를 배치한 야외 예식장" loading="lazy">
+                            <img class="experience__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/experience/wedding/wedding.webp"
+                                 alt="바다를 향해 꽃 장식과 흰 의자를 배치한 야외 예식장">
+                            <noscript><img class="experience__image" src="img/experience/wedding/wedding.webp" alt="바다를 향해 꽃 장식과 흰 의자를 배치한 야외 예식장" loading="lazy"></noscript>
                         </div>
                         <h3 class="experience__title" lang="en">Wedding &amp; Banquet</h3>
                         <p class="experience__description">제주의 아름다운 풍경 속에서 소중한 순간을 기념하세요.</p>
@@ -573,7 +578,8 @@
                         <li class="offers__item">
                             <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
-                                    <img src="img/offers/dia-single.webp" alt="돌솥밥과 국, 여러 반찬을 곁들인 한 상" loading="lazy">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/offers/dia-single.webp" alt="돌솥밥과 국, 여러 반찬을 곁들인 한 상">
+                                    <noscript><img src="img/offers/dia-single.webp" alt="돌솥밥과 국, 여러 반찬을 곁들인 한 상" loading="lazy"></noscript>
                                 </div>
                                 <div class="offer-card__content">
                                     <h3 class="offer-card__title">셰프 단품 특선</h3>
@@ -588,7 +594,8 @@
                         <li class="offers__item">
                             <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
-                                    <img src="img/offers/dia-room-service.webp" alt="객실로 제공되는 도시락과 곁들임 요리" loading="lazy">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/offers/dia-room-service.webp" alt="객실로 제공되는 도시락과 곁들임 요리">
+                                    <noscript><img src="img/offers/dia-room-service.webp" alt="객실로 제공되는 도시락과 곁들임 요리" loading="lazy"></noscript>
                                 </div>
                                 <div class="offer-card__content">
                                     <h3 class="offer-card__title">인룸 다이닝 서비스</h3>
@@ -603,7 +610,8 @@
                         <li class="offers__item">
                             <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
-                                    <img src="img/offers/ruby-gambas.webp" alt="새우 감바스와 바게트, 와인 두 잔" loading="lazy">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/offers/ruby-gambas.webp" alt="새우 감바스와 바게트, 와인 두 잔">
+                                    <noscript><img src="img/offers/ruby-gambas.webp" alt="새우 감바스와 바게트, 와인 두 잔" loading="lazy"></noscript>
                                 </div>
                                 <div class="offer-card__content">
                                     <h3 class="offer-card__title">새우 감바스 세트</h3>
@@ -618,7 +626,8 @@
                         <li class="offers__item">
                             <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
-                                    <img src="img/offers/christmas.webp" alt="소고기 등심스테이크와 훈제연어, 디저트가 차려진 식탁" loading="lazy">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/offers/christmas.webp" alt="소고기 등심스테이크와 훈제연어, 디저트가 차려진 식탁">
+                                    <noscript><img src="img/offers/christmas.webp" alt="소고기 등심스테이크와 훈제연어, 디저트가 차려진 식탁" loading="lazy"></noscript>
                                 </div>
                                 <div class="offer-card__content">
                                     <h3 class="offer-card__title">특선 양식 세트</h3>
@@ -633,7 +642,8 @@
                         <li class="offers__item">
                             <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
-                                    <img src="img/offers/fondue.webp" alt="치즈 퐁듀에 곁들일 빵과 새우, 레드와 화이트 와인" loading="lazy">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/offers/fondue.webp" alt="치즈 퐁듀에 곁들일 빵과 새우, 레드와 화이트 와인">
+                                    <noscript><img src="img/offers/fondue.webp" alt="치즈 퐁듀에 곁들일 빵과 새우, 레드와 화이트 와인" loading="lazy"></noscript>
                                 </div>
                                 <div class="offer-card__content">
                                     <h3 class="offer-card__title">치즈 퐁듀 &amp; 와인 세트</h3>
@@ -648,7 +658,8 @@
                         <li class="offers__item">
                             <a class="offer-card" href="./coming-soon.html" draggable="false">
                                 <div class="offer-card__image">
-                                    <img src="img/offers/jeju-drinks.webp" alt="제주 위트에일과 우도 땅콩 막걸리, 감귤 막걸리, 한라산 소주" loading="lazy">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/offers/jeju-drinks.webp" alt="제주 위트에일과 우도 땅콩 막걸리, 감귤 막걸리, 한라산 소주">
+                                    <noscript><img src="img/offers/jeju-drinks.webp" alt="제주 위트에일과 우도 땅콩 막걸리, 감귤 막걸리, 한라산 소주" loading="lazy"></noscript>
                                 </div>
                                 <div class="offer-card__content">
                                     <h3 class="offer-card__title">제주 술 할인 이벤트</h3>
