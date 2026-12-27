@@ -1,0 +1,51 @@
+.intro:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: white;
+    transition: opacity 650ms ease;
+}
+
+.intro.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 로고가 사라지기 시작할 때 기존 메인 문구 애니메이션을 재생한다. */
+body:has(.intro:not([hidden], .is-leaving)) .main-visual__copy > * {
+    animation-play-state: paused;
+}
+
+.intro__brand {
+    position: relative;
+    width: min(65vw, 350px);
+    animation: intro-enter 550ms ease-out both;
+}
+
+.intro__brand::before,
+.intro__brand::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 28px);
+    left: 20%;
+    width: 60%;
+    height: 2px;
+    background: #deeaee;
+}
+
+.intro__brand::after {
+    background: #287e9f;
+    transform-origin: left;
+    animation: intro-fill 1.25s ease-in-out both;
+}
+
+@keyframes intro-enter {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes intro-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
