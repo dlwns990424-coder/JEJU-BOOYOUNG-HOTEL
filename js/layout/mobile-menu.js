@@ -101,7 +101,7 @@ export function initMobileMenu(header, desktop, closeHeaderPanels) {
 
     menu.addEventListener('keydown', cycleFocus);
     // 메뉴가 닫혀 스크롤 잠금이 풀린 뒤 오시는 길로 이동한다.
-    menu.querySelector('a[href="#location"]').addEventListener('click', async event => {
+    menu.querySelector('a[href="#location"]')?.addEventListener('click', async event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         await closeMenu();

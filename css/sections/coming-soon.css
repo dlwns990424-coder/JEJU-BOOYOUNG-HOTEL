@@ -1,0 +1,50 @@
+.header {
+    --header-light: 1;
+    color: var(--color-ocean);
+}
+
+.coming-soon {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: calc(var(--header-height, 80px) + 48px) 20px 48px;
+    text-align: center;
+    color: var(--color-navy);
+}
+
+.coming-soon::before {
+    content: "";
+    position: absolute;
+    inset: var(--header-height, 80px) 0 0;
+    z-index: -1;
+    background: url("../../img/decor/stone-wall.webp") center bottom / max(100%, 930px) auto no-repeat;
+    mask-image: linear-gradient(transparent 38%, black 90%);
+    opacity: 0.2;
+}
+
+.coming-soon h2 {
+    margin-bottom: 24px;
+    font: 500 clamp(2.5rem, 12vw, 5.375rem)/1.1 var(--font-display);
+    letter-spacing: -0.035em;
+}
+
+.coming-soon p {
+    font: 500 clamp(1rem, 4vw, 1.25rem)/1.65 var(--font-body);
+}
+
+.coming-soon .button--underline {
+    margin-top: 44px;
+    gap: 26px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .coming-soon__content {
+        animation: coming-soon-enter 650ms ease-out both;
+    }
+}
+
+@keyframes coming-soon-enter {
+    from { opacity: 0; transform: translateY(10px); }
+}

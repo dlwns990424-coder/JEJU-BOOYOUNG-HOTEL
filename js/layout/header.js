@@ -152,7 +152,7 @@ export function initHeader(header) {
         else next.focus({ preventScroll: true });
     });
 
-    nav.querySelector('a[href="#location"]').addEventListener('click', closeGnb);
+    nav.querySelector('a[href="#location"]')?.addEventListener('click', closeGnb);
     nav.addEventListener('pointerenter', () => clearTimeout(closeTimer));
     nav.addEventListener('pointerleave', scheduleClose);
     nav.addEventListener('focusout', event => {

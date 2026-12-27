@@ -5,11 +5,237 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>페이지 준비 중 | 제주 부영호텔&amp;리조트</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/layout/header.css">
+    <link rel="stylesheet" href="css/layout/mobile-menu.css">
+    <link rel="stylesheet" href="css/sections/coming-soon.css">
+    <script defer src="./js/shared.js"></script>
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-    <main>
-        <h1>페이지를 준비하고 있습니다.</h1>
-        <a href="./index.html">메인 페이지로 돌아가기</a>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <header class="header">
+        <div class="header__inner">
+            <h1 class="header__logo">
+                <a href="./index.html">
+                    <img class="header__logo-white" src="img/logo/logo-header-white.webp" width="1500" height="240" alt="제주 부영호텔 앤 리조트 홈">
+                    <img class="header__logo-color" src="img/logo/logo-header-color.webp" width="1500" height="240" alt="">
+                </a>
+            </h1>
+
+            <nav class="gnb" aria-label="주 메뉴">
+                <ul class="gnb__list">
+                    <li class="gnb__item">
+                        <button class="gnb__trigger" type="button" lang="en" disabled
+                            id="gnb-about-trigger" aria-expanded="false" aria-controls="gnb-about">ABOUT US</button>
+                    </li>
+                    <li class="gnb__item">
+                        <button class="gnb__trigger" type="button" lang="en" disabled
+                            id="gnb-accommodation-trigger" aria-expanded="false" aria-controls="gnb-accommodation">ROOMS</button>
+                    </li>
+                    <li class="gnb__item">
+                        <button class="gnb__trigger" type="button" lang="en" disabled
+                            id="gnb-dining-trigger" aria-expanded="false" aria-controls="gnb-dining">DINING</button>
+                    </li>
+                    <li class="gnb__item">
+                        <button class="gnb__trigger" type="button" lang="en" disabled
+                            id="gnb-facilities-trigger" aria-expanded="false" aria-controls="gnb-facilities">FACILITIES</button>
+                    </li>
+                    <li class="gnb__item">
+                        <button class="gnb__trigger" type="button" lang="en" disabled
+                            id="gnb-wedding-trigger" aria-expanded="false" aria-controls="gnb-wedding">WEDDING</button>
+                    </li>
+                    <li class="gnb__item">
+                        <button class="gnb__trigger" type="button" lang="en" disabled
+                            id="gnb-special-trigger" aria-expanded="false" aria-controls="gnb-special">OFFERS</button>
+                    </li>
+                </ul>
+                <div class="gnb__panel" hidden>
+                    <div class="gnb__columns">
+                        <ul class="gnb__submenu" id="gnb-about" aria-labelledby="gnb-about-trigger">
+                            <li><a href="./coming-soon.html">호텔 소개</a></li>
+                            <li><a href="./index.html#location">오시는 길</a></li>
+                            <li><a href="./coming-soon.html">제주 관광정보</a></li>
+                        </ul>
+                        <ul class="gnb__submenu" id="gnb-accommodation" aria-labelledby="gnb-accommodation-trigger">
+                            <li><a href="./coming-soon.html">호텔</a></li>
+                            <li><a href="./coming-soon.html">리조트</a></li>
+                        </ul>
+                        <ul class="gnb__submenu" id="gnb-dining" aria-labelledby="gnb-dining-trigger">
+                            <li><a href="./coming-soon.html">다이아몬드</a></li>
+                            <li><a href="./coming-soon.html">루비</a></li>
+                            <li><a href="./coming-soon.html">펄</a></li>
+                            <li><a href="./coming-soon.html">원앙</a></li>
+                        </ul>
+                        <ul class="gnb__submenu" id="gnb-facilities" aria-labelledby="gnb-facilities-trigger">
+                            <li><a href="./coming-soon.html">실내수영장</a></li>
+                            <li><a href="./coming-soon.html">실외수영장</a></li>
+                            <li><a href="./coming-soon.html">사우나</a></li>
+                            <li><a href="./coming-soon.html">피트니스</a></li>
+                            <li><a href="./coming-soon.html">키즈카페</a></li>
+                            <li><a href="./coming-soon.html">마사지</a></li>
+                            <li><a href="./coming-soon.html">부대시설</a></li>
+                        </ul>
+                        <ul class="gnb__submenu" id="gnb-wedding" aria-labelledby="gnb-wedding-trigger">
+                            <li><a href="./coming-soon.html">웨딩홀</a></li>
+                            <li><a href="./coming-soon.html">우정홀</a></li>
+                            <li><a href="./coming-soon.html">에메랄드</a></li>
+                            <li><a href="./coming-soon.html">사파이어</a></li>
+                            <li><a href="./coming-soon.html">보드룸 Ⅰ</a></li>
+                            <li><a href="./coming-soon.html">보드룸 Ⅱ</a></li>
+                            <li><a href="./coming-soon.html">보드룸 Ⅲ</a></li>
+                        </ul>
+                        <ul class="gnb__submenu" id="gnb-special" aria-labelledby="gnb-special-trigger">
+                            <li><a href="./coming-soon.html">패키지</a></li>
+                            <li><a href="./coming-soon.html">프로모션</a></li>
+                            <li><a href="./coming-soon.html">이벤트</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <ul class="header__utility">
+                <li><a href="./coming-soon.html" lang="en">LOGIN</a></li>
+                <li><a href="./coming-soon.html" lang="en">JOIN</a></li>
+                <li class="header__language">
+                    <button class="header__icon" type="button" aria-label="언어 선택, 현재 한국어"
+                        aria-expanded="false" aria-controls="header-languages" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                            <path d="M3 12h18"/>
+                        </svg>
+                    </button>
+                    <ul class="header__languages" id="header-languages" aria-label="언어" hidden>
+                        <li><button type="button" lang="ko" aria-pressed="true">한국어</button></li>
+                        <li><button type="button" lang="en" aria-pressed="false">English</button></li>
+                        <li><button type="button" lang="zh" aria-pressed="false">中文</button></li>
+                        <li><button type="button" lang="ja" aria-pressed="false">日本語</button></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <button class="header__menu-toggle" type="button" aria-label="전체 메뉴" disabled
+                aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5H20 M4 12H20 M4 19H20" stroke="currentColor"
+                          stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <dialog class="mobile-menu" id="mobile-menu" aria-label="전체 메뉴">
+        <div class="mobile-menu__top">
+            <img src="img/logo/logo-header-color.webp" width="194" height="31" alt="제주 부영호텔 앤 리조트">
+            <button class="mobile-menu__close" type="button" aria-label="전체 메뉴 닫기" disabled></button>
+        </div>
+        <div class="mobile-menu__body">
+            <nav aria-label="주 메뉴">
+                <ul>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-about">ABOUT US</button>
+                        <div class="mobile-menu__submenu" id="menu-about" inert>
+                            <ul>
+                                <li><a href="./coming-soon.html">호텔 소개</a></li>
+                                <li><a href="./index.html#location">오시는 길</a></li>
+                                <li><a href="./coming-soon.html">제주 관광정보</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-accommodation">ROOMS</button>
+                        <div class="mobile-menu__submenu" id="menu-accommodation" inert>
+                            <ul>
+                                <li><a href="./coming-soon.html">호텔</a></li>
+                                <li><a href="./coming-soon.html">리조트</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-dining">DINING</button>
+                        <div class="mobile-menu__submenu" id="menu-dining" inert>
+                            <ul>
+                                <li><a href="./coming-soon.html">다이아몬드</a></li>
+                                <li><a href="./coming-soon.html">루비</a></li>
+                                <li><a href="./coming-soon.html">펄</a></li>
+                                <li><a href="./coming-soon.html">원앙</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-facilities">FACILITIES</button>
+                        <div class="mobile-menu__submenu" id="menu-facilities" inert>
+                            <ul>
+                                <li><a href="./coming-soon.html">실내수영장</a></li>
+                                <li><a href="./coming-soon.html">실외수영장</a></li>
+                                <li><a href="./coming-soon.html">사우나</a></li>
+                                <li><a href="./coming-soon.html">피트니스</a></li>
+                                <li><a href="./coming-soon.html">키즈카페</a></li>
+                                <li><a href="./coming-soon.html">마사지</a></li>
+                                <li><a href="./coming-soon.html">부대시설</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-wedding">WEDDING</button>
+                        <div class="mobile-menu__submenu" id="menu-wedding" inert>
+                            <ul>
+                                <li><a href="./coming-soon.html">웨딩홀</a></li>
+                                <li><a href="./coming-soon.html">우정홀</a></li>
+                                <li><a href="./coming-soon.html">에메랄드</a></li>
+                                <li><a href="./coming-soon.html">사파이어</a></li>
+                                <li><a href="./coming-soon.html">보드룸 Ⅰ</a></li>
+                                <li><a href="./coming-soon.html">보드룸 Ⅱ</a></li>
+                                <li><a href="./coming-soon.html">보드룸 Ⅲ</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="mobile-menu__item">
+                        <button class="mobile-menu__trigger" type="button" lang="en" disabled
+                            aria-expanded="false" aria-controls="menu-special">OFFERS</button>
+                        <div class="mobile-menu__submenu" id="menu-special" inert>
+                            <ul>
+                                <li><a href="./coming-soon.html">패키지</a></li>
+                                <li><a href="./coming-soon.html">프로모션</a></li>
+                                <li><a href="./coming-soon.html">이벤트</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-menu__utility">
+                <a href="./coming-soon.html" lang="en">LOGIN</a>
+                <a href="./coming-soon.html" lang="en">JOIN</a>
+                <div class="mobile-menu__language">
+                    <button class="mobile-menu__language-toggle" type="button" disabled
+                        aria-expanded="false" aria-controls="menu-languages" aria-label="언어 선택, 현재 한국어">
+                        <span lang="ko">한국어</span>
+                    </button>
+                    <ul class="header__languages" id="menu-languages" aria-label="언어" hidden inert></ul>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <main class="coming-soon" id="main" tabindex="-1">
+        <div class="coming-soon__content">
+            <h2 lang="en">Coming Soon</h2>
+            <p>페이지를 준비하고 있습니다.</p>
+            <a class="button--underline" href="./index.html">
+                메인으로 돌아가기
+                <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <path d="M5 17 21 3M8 3h13v13"/>
+                </svg>
+            </a>
+        </div>
     </main>
 </body>
 </html>
