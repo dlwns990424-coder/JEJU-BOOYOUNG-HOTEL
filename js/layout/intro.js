@@ -18,7 +18,7 @@
     const ready = Promise.allSettled([
         document.querySelector('.main-visual__media img').decode(),
         document.fonts.load('400 80px "Cormorant Garamond"'),
-        document.fonts.load('500 16px Pretendard'),
+        document.fonts.load('500 16px "Jeju Sans"'),
         ...intro.getAnimations({ subtree: true }).map(animation => animation.finished),
     ]);
     const limit = new Promise(resolve => setTimeout(resolve, 3000));

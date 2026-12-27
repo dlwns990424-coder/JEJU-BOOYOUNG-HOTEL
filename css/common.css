@@ -1,7 +1,16 @@
 /* 로컬 웹폰트 */
 @font-face {
+    font-family: "Jeju Sans";
+    src: url("../fonts/pretendard/jeju-sans-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* 서브셋에 없는 글자는 원본으로 보완하고, 원본이 지원하지 않는 한자는 제외한다. */
+@font-face {
     font-family: "Pretendard";
     src: url("../fonts/pretendard/pretendard-variable.woff2") format("woff2");
+    unicode-range: U+0000-4DFF, U+A000-10FFFF;
     font-weight: 100 900;
     font-display: swap;
 }
@@ -36,7 +45,7 @@
     --color-footer-text: #b9c2cb;
     --color-footer-label: #d6dce2;
 
-    --font-body: "Pretendard", "Malgun Gothic", sans-serif;
+    --font-body: "Jeju Sans", "Pretendard", "Malgun Gothic", sans-serif;
     --font-display: "Cormorant Garamond", Georgia, serif;
     --size-body: 1rem;
     --size-section-title: 3.5rem;
