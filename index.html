@@ -250,6 +250,8 @@
     <main id="main" tabindex="-1">
         <section class="main-visual" aria-labelledby="visual-title">
             <picture class="main-visual__media">
+                <source media="(max-width: 600px) and (max-aspect-ratio: 4/5)"
+                        srcset="img/visual/pc/visual-01-portrait.webp" width="760" height="941">
                 <img src="img/visual/pc/visual-01.webp" width="1672" height="941"
                      fetchpriority="high" alt="야자수 사이로 제주 바다가 보이는 야외 수영장">
             </picture>
@@ -516,6 +518,12 @@
                     <article class="experience__item" id="facilities">
                         <div class="experience__media">
                             <img class="experience__image" src="img/experience/facilities/outdoor-pool-ocean-view.webp"
+                                 srcset="img/experience/facilities/outdoor-pool-ocean-view-520.webp 520w,
+                                         img/experience/facilities/outdoor-pool-ocean-view-704.webp 704w,
+                                         img/experience/facilities/outdoor-pool-ocean-view.webp 1254w"
+                                 sizes="(width < 768px) min(520px, 100vw - 40px),
+                                        (width <= 1024px) calc(46vw - 36.8px),
+                                        min(685px, 47.6vw - 38px)"
                                  alt="야자수 너머로 제주 바다가 보이는 야외 수영장" loading="lazy">
                         </div>
                         <h3 class="experience__title" lang="en">Facilities</h3>
