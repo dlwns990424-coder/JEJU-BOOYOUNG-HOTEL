@@ -42,12 +42,12 @@ function initChildAgeInfo(panel, row) {
     row.classList.add('booking__children');
     const label = row.firstElementChild;
     label.insertAdjacentHTML('beforeend', `
-        <button type="button" class="booking__help" aria-label="어린이 연령 정보"
+        <button type="button" class="booking__help" aria-label="아동 연령 정보"
             aria-expanded="false" aria-controls="child-age"></button>
         <span class="booking__age" id="child-age" hidden>
-            <strong>어린이 연령 정보</strong>
-            <span>· 어린이 : 4세~12세</span>
-            <button type="button" aria-label="어린이 연령 정보 닫기">×</button>
+            <strong>아동 연령 정보</strong>
+            <span>· 아동 : 4세~12세</span>
+            <button type="button" aria-label="아동 연령 정보 닫기">×</button>
         </span>`);
     const trigger = label.querySelector('.booking__help');
     const info = label.querySelector('.booking__age');
