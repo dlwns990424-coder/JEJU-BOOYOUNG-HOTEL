@@ -4,7 +4,7 @@
 const roomsRoot = document.querySelector('.rooms');
 if (roomsRoot) initRooms(roomsRoot);
 
-function initGallery(panel, announce) {
+function initGallery(panel, announce, moreLink) {
     let pendingStep = 0;
     const items = [...panel.querySelectorAll('.rooms__item')];
     const images = items.map(item => item.querySelector('img'));
@@ -128,11 +128,12 @@ function initGallery(panel, announce) {
     function endDrag(event) {
         trackDrag(event);
         if (drag?.id !== event.pointerId) return;
-        // 좌우 사진을 클릭하거나 탭하면 화살표와 같은 방식으로 한 칸 이동한다.
+        // 드래그 없이 누른 경우에만 중앙은 상세 링크로, 좌우는 이전·다음 객실로 이동한다.
         if (!drag.horizontal) {
             const { clickStep } = drag;
             clearDrag();
             if (clickStep) requestMove(clickStep);
+            else moreLink.click();
             return;
         }
         const step = sliderInput.step(drag, event, drag.width, { minFlick: 20, maxElapsed: 100 });
@@ -308,7 +309,8 @@ function initRooms(root) {
         const total = Number(panel.querySelector('.rooms__total').textContent);
         status.textContent = `${name}, 전체 ${total}개 객실 중 ${number}번째`;
     }
-    const reset = panels.map(panel => initGallery(panel, announce));
+    const moreLink = root.querySelector('.rooms__more');
+    const reset = panels.map(panel => initGallery(panel, announce, moreLink));
     let current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
 
     // 선택 상태와 노출 영역을 즉시 맞춰 연속 입력 시에도 마지막 선택만 표시한다.
