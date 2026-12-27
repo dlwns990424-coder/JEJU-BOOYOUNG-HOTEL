@@ -73,6 +73,24 @@ export function initBooking(panel) {
 
     close.addEventListener('click', dismiss);
 
+    // 모바일에서만 현재 창의 양 끝을 연결한다. 날짜 선택에 따라 적용 버튼이 비활성화될 수 있다.
+    function cycleMobileFocus(event) {
+        if (!hotelUI.mobile.matches || event.key !== 'Tab' || event.defaultPrevented ||
+            event.altKey || event.ctrlKey || event.metaKey) return;
+
+        const controls = [...event.currentTarget.querySelectorAll('button:enabled, a[href]')]
+            .filter(control => control.tabIndex >= 0 && control.getClientRects().length);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.target !== (event.shiftKey ? first : last)) return;
+
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    }
+
+    panel.addEventListener('keydown', cycleMobileFocus);
+    document.getElementById('booking-calendar-sheet').addEventListener('keydown', cycleMobileFocus);
+
     // 예약 영역 안에서만 Esc를 처리하고 가장 위에 열린 창부터 닫는다.
     for (const dialog of [panel, ...document.querySelectorAll('.booking-calendar')]) {
         dialog.addEventListener('keydown', event => {
