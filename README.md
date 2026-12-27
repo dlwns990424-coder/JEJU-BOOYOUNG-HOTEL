@@ -25,10 +25,17 @@
 
 ### 객실 탐색과 예약
 
-| [Rooms 슬라이드](docs/images/rooms.webp) | [예약 패널과 달력](docs/images/reservation.webp) |
-| --- | --- |
-| ![호텔 탭에서 두 번째 객실 Deluxe Family가 중앙에 표시된 모습](docs/images/rooms.webp) | ![12월과 1월에 걸친 3박 일정을 선택한 PC 예약 패널](docs/images/reservation.webp) |
-| 호텔 6종과 리조트 5종을 탭으로 구분했습니다. 좌우 사진을 누르면 한 칸씩 이동하고, 중앙 사진을 누르면 상세 링크가 열립니다. | 숙소와 객실 수, 인원을 조절할 수 있습니다. 달력에서 체크인과 체크아웃을 선택하면 숙박 일수가 계산됩니다. |
+#### [Rooms 슬라이드](docs/images/rooms.webp)
+
+호텔 6종과 리조트 5종을 탭으로 구분했습니다. 좌우 사진을 누르면 한 칸씩 이동하고, 중앙 사진을 누르면 상세 링크가 열립니다.
+
+![호텔 탭에서 두 번째 객실 Deluxe Family가 중앙에 표시된 모습](docs/images/rooms.webp)
+
+#### [예약 패널과 달력](docs/images/reservation.webp)
+
+숙소와 객실 수, 인원을 조절할 수 있습니다. 달력에서 체크인과 체크아웃을 선택하면 숙박 일수가 계산됩니다.
+
+![12월과 1월에 걸친 3박 일정을 선택한 PC 예약 패널](docs/images/reservation.webp)
 
 <details>
 <summary>PC 메가 메뉴와 모바일 아코디언 비교</summary>
