@@ -125,10 +125,16 @@ body {
 }
 
 /* 키보드 접근성 */
-:focus-visible {
+:where(html:not(.is-touch-input)) :focus-visible {
     outline: 3px solid var(--color-navy);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--color-white);
+}
+
+html.is-touch-input :is(button, a, dialog):focus-visible,
+html.is-touch-input .calendar__day:focus-visible span,
+html.is-touch-input .rooms__gallery:focus-visible .rooms__item--current img {
+    outline: none;
 }
 
 .skip-link {

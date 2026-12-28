@@ -40,7 +40,7 @@ export function initBooking(panel) {
 
     render(state.current);
     panel.querySelector('.booking__range').replaceChildren(dates[0], ' ~ ', dates[1], ' / ', nights);
-    const closeCalendar = initBookingCalendar(panel, state, render, dismiss);
+    const closeCalendar = initBookingCalendar(panel, state, render);
     for (const button of properties) {
         button.disabled = false;
         button.addEventListener('click', () => updateCondition('property', button.dataset.property));

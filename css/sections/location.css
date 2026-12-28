@@ -264,6 +264,25 @@
         padding-block: 13px;
     }
 
+    .location__details > div:has(.location__address) {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .location__details .location__address {
+        padding-right: 0;
+        gap: 0;
+    }
+
+    .location__address span {
+        font-size: clamp(0.75rem, 4.5cqi, 0.875rem);
+    }
+
+    @container (width < 18rem) {
+        .location__address span {
+            letter-spacing: -0.04em;
+        }
+    }
+
     .location__directions {
         margin-top: 14px;
     }

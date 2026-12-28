@@ -1,5 +1,13 @@
 'use strict';
 
+// 터치 후 자동으로 이동한 초점은 유지하고, 키보드를 쓰면 즉시 테두리를 복원한다.
+document.addEventListener('pointerdown', event => {
+    document.documentElement.classList.toggle('is-touch-input', event.pointerType === 'touch');
+}, true);
+document.addEventListener('keydown', () => {
+    document.documentElement.classList.remove('is-touch-input');
+}, true);
+
 // 일반 스크립트와 ES 모듈이 같은 화면 기준을 사용하도록 먼저 불러온다.
 const hotelUI = Object.freeze({
     mobile: matchMedia('(width < 768px)'),

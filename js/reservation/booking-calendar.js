@@ -1,7 +1,7 @@
 import { initCalendar } from './calendar/calendar.js';
 
 // 예약 패널과 달력의 버튼 스타일이 섞이지 않도록 기존 달력을 독립된 창로 배치한다.
-export function initBookingCalendar(panel, state, render, dismiss) {
+export function initBookingCalendar(panel, state, render) {
     const calendar = document.getElementById('stay-calendar');
     const sheet = document.getElementById('booking-calendar-sheet');
     const detail = sheet.querySelector('.sheet-calendar');
@@ -36,13 +36,12 @@ export function initBookingCalendar(panel, state, render, dismiss) {
     const sheetPicker = initCalendar(detail, { onApply: applyDates, isSheet: true });
 
     // 모바일은 닫힘 애니메이션이 끝난 뒤 예약 패널로 포커스를 돌린다.
-    async function closeSheet(closePanel = false) {
+    async function closeSheet() {
         if (!sheet.open || sheet.classList.contains('is-closing')) return;
         sheet.classList.add('is-closing');
         await hotelUI.waitForAnimations(sheet.getAnimations());
         finish(sheet);
         sheet.classList.remove('is-closing');
-        if (closePanel) dismiss();
     }
 
     // 모바일 시트는 열기 전에, PC·태블릿은 창을 연 뒤 날짜를 배치한다.
@@ -68,8 +67,8 @@ export function initBookingCalendar(panel, state, render, dismiss) {
         if (calendar.open && !calendar.contains(target) && !trigger.contains(target)) finish(calendar);
     });
 
-    detail.querySelector('.sheet-detail__back').addEventListener('click', () => closeSheet());
-    detail.querySelector('.sheet-detail__close').addEventListener('click', () => closeSheet(true));
+    detail.querySelector('.sheet-detail__back').addEventListener('click', closeSheet);
+    detail.querySelector('.sheet-detail__close').addEventListener('click', closeSheet);
     function syncMode() {
         if (mobile.matches && calendar.open) finish(calendar);
         if (!mobile.matches) closeSheet();
