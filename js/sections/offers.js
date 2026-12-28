@@ -6,7 +6,6 @@ function initOffers(list) {
 
     // 상품 번호는 1부터 시작하고 전체 개수는 실제 마크업에서 읽는다.
     const track = list.closest('.offers').querySelector('.offers__track');
-    list.dataset.total = String(items.length);
     updateProgress(items[0]);
     if (items.length < 2) return;
 

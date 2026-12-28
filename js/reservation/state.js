@@ -1,6 +1,6 @@
 import { addDays, calculateNights, getToday } from './utils.js';
 
-export const propertyNames = Object.freeze({ hotel: '부영호텔', resort: '부영리조트' });
+const propertyNames = Object.freeze({ hotel: '부영호텔', resort: '부영리조트' });
 
 function validate(values) {
     if (!Object.hasOwn(propertyNames, values.property)) {
@@ -15,7 +15,7 @@ function validate(values) {
     }
 }
 
-// 예약 패널과 달력, 확인 창이 공유할 확정값은 페이지를 열 때 한 번 만든다.
+// 예약 패널과 달력이 공유할 확정값은 페이지를 열 때 한 번 만든다.
 export function createReservationState() {
     const today = getToday();
     let confirmed = Object.freeze({
