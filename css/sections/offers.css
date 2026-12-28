@@ -233,7 +233,8 @@
     .offers__controls {
         --arrow-size: 44px;
         --arrow-gap: 12px;
-        width: min(100%, 50% + 112px);
+        /* 양쪽에 고정 버튼 여백(7vw)과 버튼 폭(44px), 간격(8px)을 확보 */
+        width: min(50% + 112px, 100% + 2 * var(--page-margin) - 14vw - 104px);
         margin-top: 12px;
     }
 
