@@ -99,14 +99,11 @@ body {
 .button--underline svg {
     width: 2em;
     height: 1.5em;
-    transition: transform var(--transition-base) var(--ease-default);
-    transform: var(--arrow-shift, none);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .button--underline:hover {
         color: var(--color-ocean);
-        --arrow-shift: translate(3px, -3px);
     }
 }
 
@@ -114,7 +111,6 @@ body {
     color: var(--color-ocean);
     outline-offset: 5px;
     box-shadow: 0 0 0 5px var(--color-white);
-    --arrow-shift: translate(3px, -3px);
 }
 
 .button--underline:active {
@@ -123,10 +119,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .button--underline,
-    .button--underline svg {
+    .button--underline {
         transition: none;
-        transform: none;
     }
 }
 
