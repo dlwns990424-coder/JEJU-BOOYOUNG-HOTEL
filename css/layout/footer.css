@@ -284,9 +284,15 @@
 
 /* 낮은 가로 화면에서는 로고와 패밀리사이트를 같은 열에 배치한다. */
 @media (orientation: landscape) and (width < 768px) and (height <= 540px) {
+    .footer,
+    .footer__inner .footer__address,
+    .footer__select { font-size: 0.75rem; }
+
+    .footer__copyright { font-size: 0.6875rem; }
+
     .footer__inner {
         min-height: auto;
-        padding-block: 12px;
+        padding-block: 16px;
         row-gap: 8px;
     }
 
@@ -305,8 +311,6 @@
             grid-template-areas: "links logo" "address controls" "copyright copyright";
             grid-template-columns: minmax(0, 1fr) clamp(116px, 24vw, 156px);
             align-items: center;
-            padding-block: 6px;
-            row-gap: 4px;
         }
     }
 }

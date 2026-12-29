@@ -331,3 +331,30 @@
         margin-right: calc(7vw + 36px);
     }
 }
+
+/* 낮은 휴대폰 화면에서는 지도 링크를 고정 버튼 반대편에 둔다. */
+@media (orientation: landscape) and (width < 768px) and (height <= 540px) {
+    @container location (width >= 29rem) {
+        .location__layout {
+            grid-template-columns: minmax(17.5rem, 45fr) minmax(0, 55fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .location__name { font-size: 1.125rem; margin-bottom: 8px; }
+        .location__details { font-size: 0.8125rem; }
+        .location__details > div { padding-block: 9px; }
+        .location__directions { gap: 6px; margin-top: 10px; }
+        .location__directions a {
+            font-size: 0.8125rem;
+            padding-inline: 4px;
+            gap: 4px;
+            min-height: 44px;
+        }
+        .location__directions svg:last-child { display: none; }
+        .location__map { max-width: 86svh; }
+        .location__map figcaption { text-align: left; margin-right: 0; }
+    }
+    @container location (29rem <= width < 43rem) {
+        .location__directions svg:first-child { display: none; }
+    }
+}
