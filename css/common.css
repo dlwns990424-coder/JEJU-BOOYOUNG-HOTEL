@@ -124,6 +124,14 @@ body {
     }
 }
 
+/* 휴대폰 가로 회전 시 일부 문단만 자동 확대되는 현상을 방지한다. */
+@media (orientation: landscape) and (width <= 1024px) and (height <= 540px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+}
+
 /* 키보드 접근성 */
 :where(html:not(.is-touch-input)) :focus-visible {
     outline: 3px solid var(--color-navy);

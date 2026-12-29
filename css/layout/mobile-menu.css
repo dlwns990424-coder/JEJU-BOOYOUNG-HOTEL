@@ -342,6 +342,13 @@ html:has(.mobile-menu:modal) {
     -webkit-text-fill-color: currentColor;
 }
 
+@media (orientation: landscape) and (width <= 1024px) and (height <= 540px) {
+    .mobile-menu__body { padding-top: 6px; }
+    .mobile-menu__trigger { min-height: 48px; font-size: 0.9375rem; }
+    .mobile-menu__submenu a { font-size: 0.875rem; }
+    .mobile-menu__submenu li:last-child { margin-bottom: 4px; }
+}
+
 @media (width < 768px) {
     .mobile-menu {
         --menu-padding: 20px;

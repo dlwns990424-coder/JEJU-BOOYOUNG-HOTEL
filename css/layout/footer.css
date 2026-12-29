@@ -321,6 +321,13 @@
 
 /* 고정 버튼 왼쪽으로 목록을 펼치고 상단 헤더 아래에 여유를 둔다. */
 @media (orientation: landscape) and (width <= 1024px) and (height <= 540px) {
+    .footer__address {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+    }
+
+    .footer__address :is(address, span) { font: inherit; }
+
     .footer__sites {
         right: max(52px, 7vw + 32px);
         max-height: clamp(58px, var(--sites-space, 60vh) - var(--header-height, 64px), 308px);

@@ -325,3 +325,9 @@
         padding-right: 0;
     }
 }
+
+@media (orientation: landscape) and (width <= 1024px) and (height <= 540px) {
+    .location__map figcaption {
+        margin-right: calc(7vw + 36px);
+    }
+}
