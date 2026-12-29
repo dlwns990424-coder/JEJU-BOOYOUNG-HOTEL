@@ -216,6 +216,18 @@
     }
 }
 
+@media (orientation: landscape) and (768px <= width <= 1024px) and (height <= 540px) {
+    .location__details > div:has(.location__address) {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 4px;
+    }
+    .location__details .location__address {
+        padding-right: 0;
+        gap: 0;
+        font-size: clamp(0.8125rem, 4.4cqi, 1rem);
+    }
+}
+
 /* 글자 확대 시 정보 영역이 좁아지면 지도와 세로로 배치한다. */
 .location > .container {
     container: location / inline-size;

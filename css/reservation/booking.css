@@ -251,6 +251,33 @@
     .booking__search { margin-top: auto; }
 }
 
+@media (orientation: landscape) and (width <= 1024px) and (height <= 540px) {
+    .booking {
+        padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    .booking__header { padding-block: 0; }
+    .booking__group { padding-block: clamp(2px, 6dvh - 20px, 12px); }
+    .booking__header + .booking__group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .booking__tabs { flex: 1; margin-top: 0; }
+    .booking .booking__dates { gap: 2px; }
+}
+
+@media (orientation: landscape) and (480px <= width < 768px) and (height <= 360px) {
+    .booking { padding-bottom: max(1px, env(safe-area-inset-bottom)); }
+    .booking__tabs { padding-block: 0; }
+    .booking__group { padding-block: 0; }
+    .booking .booking__dates {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 12px;
+    }
+    .booking .booking__search { min-height: 44px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .booking[open] { animation: booking-in 380ms cubic-bezier(.22, .8, .3, 1); }
     .booking.is-closing { animation: booking-out 260ms ease-in forwards; }
