@@ -1,10 +1,10 @@
-// 첫 방문에만 표시하고, 저장소 접근이 제한되면 본문을 바로 보여 준다.
+// 탭 세션의 첫 방문에만 표시하고, 저장소 접근이 제한되면 본문을 바로 보여 준다.
 (() => {
     const intro = document.querySelector('.intro');
     const key = 'booyoung-jeju:intro-seen';
     try {
-        if (localStorage.getItem(key)) return;
-        localStorage.setItem(key, '1');
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
     } catch {
         return;
     }
